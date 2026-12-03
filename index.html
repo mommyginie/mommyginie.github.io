@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마미지니 도구함 · 영유아검진 커닝페이퍼 &amp; 달빛어린이병원 찾기</title>
+<meta name="description" content="8년 차 네이버 육아 인플루언서 마미지니가 아이 키우며 직접 만들고 매일 쓰는 두 가지 도구. 영유아 건강검진 1~8차 커닝페이퍼와 전국 달빛어린이병원 175곳 찾기.">
+<meta name="theme-color" content="#FFFBF6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마미지니 도구함">
+<meta property="og:description" content="소아과 대기실 커닝페이퍼, 밤에 아픈 아이 병원 찾기. 아이 키우며 만든 도구 두 개를 한곳에.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%B8%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FFFBF6;
+    --cream:#FFF4E8;
+    --ink:#332B26;
+    --sub:#7C6F66;
+    --line:#F0E4D8;
+    --mint:#3FA796;
+    --mint-deep:#25786C;
+    --mint-soft:#E6F5F1;
+    --coral:#EF6F52;
+    --coral-soft:#FFE8E0;
+    --navy:#0C1626;
+    --gold:#F5C97B;
+    --shadow:0 8px 26px rgba(120,90,60,.09);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    line-height:1.62;
+    letter-spacing:-.01em;
+    -webkit-text-size-adjust:100%;
+    background:
+      radial-gradient(120% 55% at 100% 0%, #FFF0E1 0%, rgba(255,240,225,0) 58%),
+      radial-gradient(90% 45% at 0% 26%, #EAF7F3 0%, rgba(234,247,243,0) 60%),
+      var(--ivory);
+    min-height:100vh;
+  }
+  h1,h2,h3,p,ul{margin:0}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:600px;margin:0 auto;padding:0 20px 56px}
+
+  /* topbar */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em}
+  .brand .mark{
+    width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:16px;
+    background:linear-gradient(150deg,#FFF1E4,#FFE3D3);border:1px solid #F7DCCB;
+  }
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:0}
+
+  /* hero */
+  .hero{padding:26px 0 6px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--mint-deep);
+    background:var(--mint-soft);border:1px solid #D3EDE6;
+    padding:6px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  h1{font-size:30px;line-height:1.34;font-weight:800;letter-spacing:-.035em}
+  h1 .accent{
+    background:linear-gradient(transparent 62%, #FFE7A8 62%);
+  }
+  .hero p{margin-top:12px;color:var(--sub);font-size:15px;font-weight:500}
+
+  /* cards */
+  .cards{display:grid;gap:16px;margin-top:26px}
+  .card{
+    display:block;position:relative;border-radius:24px;padding:22px 20px 20px;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card:active{transform:scale(.985);box-shadow:0 4px 14px rgba(120,90,60,.10)}
+  .card .badge{
+    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+    font-size:23px;margin-bottom:14px;
+  }
+  .card .kicker{font-size:11.5px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+  .card h2{font-size:19.5px;font-weight:800;line-height:1.42;letter-spacing:-.03em}
+  .card p{margin-top:8px;font-size:13.5px;color:var(--sub);line-height:1.66}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{
+    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;
+    background:#FAF2E9;color:#6B5C51;border:1px solid #F1E4D6;
+  }
+  .go{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+    font-size:14px;font-weight:800;
+  }
+  .go .arrow{transition:transform .16s ease}
+  .card:active .go .arrow{transform:translateX(3px)}
+
+  .card.checkup .badge{background:var(--mint-soft);border:1px solid #D3EDE6}
+  .card.checkup .kicker{color:var(--mint-deep)}
+  .card.checkup .go{color:var(--mint-deep)}
+
+  .card.moon{
+    background:linear-gradient(165deg,#12203A 0%, #0C1626 62%, #0A1322 100%);
+    border:1px solid rgba(245,201,123,.22);color:#EAF1FA;
+    box-shadow:0 14px 34px rgba(12,22,38,.28);
+  }
+  .card.moon .badge{background:rgba(245,201,123,.12);border:1px solid rgba(245,201,123,.3)}
+  .card.moon .kicker{color:var(--gold)}
+  .card.moon p{color:#A6B6CD}
+  .card.moon .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:#C8D5E6}
+  .card.moon .go{color:var(--gold)}
+
+  /* about */
+  .about{
+    margin-top:34px;padding:24px 20px;border-radius:24px;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);
+  }
+  .about h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .about p{margin-top:10px;font-size:13.5px;color:#5C5048;line-height:1.78}
+  .about .sig{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--sub)}
+
+  /* links */
+  .links{margin-top:22px}
+  .links .label{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:10px;padding-left:4px}
+  .link-row{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;border-radius:16px;background:#fff;
+    border:1px solid var(--line);margin-bottom:9px;font-size:14px;font-weight:700;
+    transition:transform .16s ease;
+  }
+  .link-row:active{transform:scale(.985)}
+  .link-row .ico{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:0 0 auto;
+  }
+  .link-row .txt{flex:1;min-width:0}
+  .link-row .txt small{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:1px}
+  .link-row .arrow{color:#C6B6A8;font-size:15px}
+  .ico.ig{background:linear-gradient(140deg,#FFE0EC,#FFD9C7)}
+  .ico.blog{background:#E9F7EE}
+  .ico.infl{background:#EAF3E4}
+
+  footer{margin-top:30px;text-align:center;font-size:11.5px;color:#9C8E83;line-height:1.8}
+  footer strong{color:#7C6F66}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="./">
+      <span class="mark">🧸</span>
+      <span>마미지니<small>@mommy_ginie</small></span>
+    </a>
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">🌿 매일 쓰는 육아 도구</span>
+    <h1>아이 키우다<br><span class="accent">진짜 필요해서</span> 만든 것들</h1>
+    <p>소아과 대기실에서, 아픈 밤 11시에. 제가 먼저 쓰려고 만들었으니 편하게 쓰세요.</p>
+  </section>
+
+  <div class="cards">
+
+    <a class="card checkup" href="/checkup/">
+      <div class="badge">🌿</div>
+      <div class="kicker">영유아 건강검진</div>
+      <h2>1~8차 커닝페이퍼</h2>
+      <p>우리 아이 차수만 누르면 문진표 질문, 발달 포인트, K-DST 자가점검, 항목별 집콕 놀이, 의사 선생님께 물어볼 것까지 한 화면에.</p>
+      <div class="chips">
+        <span class="chip">건강검진 1~8차</span>
+        <span class="chip">구강검진 1~4차</span>
+        <span class="chip">2026년 공단 기준</span>
+      </div>
+      <span class="go">대기실에서 30초 확인 <span class="arrow">→</span></span>
+    </a>
+
+    <a class="card moon" href="/moonlight/">
+      <div class="badge">🌙</div>
+      <div class="kicker">밤에 아픈 아이</div>
+      <h2>전국 달빛어린이병원<br>175곳 찾기</h2>
+      <p>밤 12시까지 아이를 봐주는 병원, 우리 동네에도 있을까요. 시·도별 진료시간·전화번호·위치를 바로 확인하고 전화 한 통으로 물어보세요.</p>
+      <div class="chips">
+        <span class="chip">전국 175곳</span>
+        <span class="chip">16개 시·도</span>
+        <span class="chip">2026년 운영지침</span>
+      </div>
+      <span class="go">우리 지역 병원 찾기 <span class="arrow">→</span></span>
+    </a>
+
+  </div>
+
+  <section class="about">
+    <h2>마미지니는</h2>
+    <p>8년 차 네이버 육아 인플루언서예요. 7살 터울 남매를 키우면서 겪은 것들을 정리해 두고, 다른 엄마 아빠들이 같은 곳에서 덜 헤매면 좋겠다는 마음으로 만들어요.</p>
+    <p class="sig">김진아 · @mommy_ginie</p>
+  </section>
+
+  <div class="links">
+    <div class="label">다른 곳에서 만나기</div>
+    <a class="link-row" href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">
+      <span class="ico ig">📷</span>
+      <span class="txt">인스타그램<small>@mommy_ginie · 릴스로 만나는 육아 놀이</small></span>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="link-row" href="https://blog.naver.com/0129jk" target="_blank" rel="noopener">
+      <span class="ico blog">📝</span>
+      <span class="txt">네이버 블로그<small>자세한 후기와 정보는 여기에</small></span>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="link-row" href="https://in.naver.com/lunashome" target="_blank" rel="noopener">
+      <span class="ico infl">🌱</span>
+      <span class="txt">네이버 인플루언서<small>육아 콘텐츠 모아보기</small></span>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <footer>
+    <strong>마미지니 도구함</strong><br>
+    검진·병원 정보는 참고용이에요. 진료와 처방은 꼭 의료진과 상담해 주세요.
+  </footer>
+
+</div>
+</body>
+</html>

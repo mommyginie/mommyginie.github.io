@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영유아 건강검진 1~8차 커닝페이퍼 · 마미지니</title>
+<meta name="description" content="소아과 대기실에서 30초. 영유아 건강검진 1~8차와 구강검진 1~4차의 시기, 문진표 질문에 직접 체크, K-DST 발달 자가점검 점수 환산, 대근육·소근육·언어 등 항목별 집콕 놀이까지 한 화면에. 2026년 국민건강보험공단 기준.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영유아 건강검진 1~8차 커닝페이퍼 · 마미지니">
+<meta property="og:description" content="우리 아이 차수만 누르면 문진표 질문·발달 포인트·의사에게 물어볼 것까지. 소아과 대기실 커닝페이퍼.">
+<meta name="theme-color" content="#FFFBF6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FFFBF6;
+    --cream:#FFF4E8;
+    --ink:#332B26;
+    --sub:#7C6F66;
+    --line:#F0E4D8;
+    --mint:#3FA796;
+    --mint-deep:#25786C;
+    --mint-soft:#E6F5F1;
+    --coral:#EF6F52;
+    --coral-soft:#FFE8E0;
+    --butter:#FFE7A8;
+    --shadow:0 6px 20px rgba(120,90,60,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 100% 0%, #FFF0E1 0%, rgba(255,240,225,0) 55%),
+      radial-gradient(90% 50% at 0% 30%, #EAF7F3 0%, rgba(234,247,243,0) 55%),
+      var(--ivory);
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px 40px}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 2px;
+    background:rgba(255,251,246,.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(240,228,216,.9);
+  }
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--coral-soft);display:grid;place-items:center;font-size:14px}
+  .brand small{display:block;font-size:11px;color:var(--sub);font-weight:600;letter-spacing:0}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:10px 14px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .icon-btn:active{transform:scale(.97)}
+
+  .hero{padding:26px 2px 6px}
+  .eyebrow{font-size:12.5px;font-weight:800;color:var(--mint-deep);letter-spacing:.01em}
+  .hero h1{
+    margin-top:8px;
+    font-size:clamp(31px,8.4vw,42px);
+    line-height:1.24;letter-spacing:-.035em;font-weight:900;
+  }
+  .hero h1 span{
+    background:linear-gradient(transparent 60%, var(--butter) 60%);
+    padding-bottom:2px;
+  }
+  .lede{margin-top:14px;font-size:15.5px;color:#5C514A;max-width:34em}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hero-badges span{
+    font-size:11.5px;font-weight:700;color:#6B5B4E;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+  }
+  .hero-cta{display:flex;gap:8px;margin-top:18px}
+  .hero-cta a{
+    flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:15px;
+    padding:14px 10px;border-radius:16px;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 18px rgba(239,111,82,.24)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .hero-cta a:active{transform:scale(.985)}
+
+  .brand-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .brand-links a{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    text-decoration:none;font-size:13px;font-weight:700;color:#5C514A;
+    background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:12px;padding:9px 8px;
+  }
+  .brand-links a:active{background:#fff}
+
+  .section{margin-top:38px;scroll-margin-top:74px}
+  .substep{display:flex;align-items:center;gap:7px;margin:18px 0 8px;font-size:12.5px;font-weight:900;color:#6B5B4E;letter-spacing:.01em}
+  #chartPicker{scroll-margin-top:74px}
+  .substep .s-badge{width:21px;height:21px;border-radius:7px;background:var(--mint-soft);color:var(--mint-deep);display:grid;place-items:center;font-size:11px;font-weight:900}
+  .section > .substep:first-of-type{margin-top:4px}
+  .sec-head{display:flex;align-items:center;gap:10px}
+  .num{
+    flex:none;width:32px;height:32px;border-radius:50%;
+    background:var(--coral);color:#fff;font-weight:900;font-size:13px;
+    display:grid;place-items:center;letter-spacing:.02em;
+  }
+  .sec-head h2{font-size:21px;letter-spacing:-.025em;font-weight:900;line-height:1.3}
+  .sec-desc{margin:8px 0 14px 42px;font-size:13.5px;color:var(--sub)}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:18px;
+  }
+  #finder{scroll-margin-top:74px}
+
+  /* finder */
+  .finder{min-width:0;max-width:100%;overflow:hidden}
+  .finder label{display:block;font-size:13px;font-weight:800;color:#6B5B4E;margin-bottom:7px}
+  /* iOS Safari는 date 인풋에 내재 최소 폭을 잡아 카드 밖으로 넘치는 경우가 있어
+     appearance를 끄고 폭을 카드에 고정한다. (입력 전·후 모두 동일) */
+  .finder input[type=date]{
+    display:block;width:100%;max-width:100%;min-width:0;
+    -webkit-appearance:none;appearance:none;
+    margin:0;height:54px;line-height:1.45;
+    font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);
+    padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--ivory);
+    text-align:left;overflow:hidden;
+  }
+  .finder input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  .finder input[type=date]::-webkit-datetime-edit{padding:0;min-width:0}
+  .finder input[type=date]::-webkit-inner-spin-button{display:none;-webkit-appearance:none}
+  .finder input[type=date]:focus{outline:3px solid var(--mint-soft);border-color:var(--mint)}
+  .hint{margin-top:8px;font-size:12px;color:#9A8D83}
+  .found{margin-top:14px}
+
+  .result{
+    border-radius:16px;padding:14px;background:var(--mint-soft);
+    border:1px solid #CDEBE4;
+  }
+  .result.warm{background:var(--cream);border-color:#F4E3CF}
+  .result .r-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--mint-deep)}
+  .result.warm .r-top{color:#9A6B33}
+  .result h3{font-size:19px;letter-spacing:-.02em;margin-top:6px;font-weight:900}
+  .result .r-period{font-size:13.5px;color:#5E6B66;margin-top:3px}
+  .result .r-dday{
+    display:inline-block;margin-top:9px;font-size:12.5px;font-weight:800;
+    background:#fff;border-radius:999px;padding:4px 10px;color:var(--mint-deep);
+  }
+  .result.warm .r-dday{color:#9A6B33}
+  .result .r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .r-btn{
+    border:0;border-radius:12px;padding:11px 14px;min-height:44px;font-size:13.5px;font-weight:800;cursor:pointer;
+    background:var(--mint);color:#fff;
+  }
+  .r-btn.alt{background:#fff;color:var(--mint-deep);border:1.5px solid #CDEBE4}
+  .r-btn:active{transform:scale(.98)}
+  .found-empty{font-size:13.5px;color:var(--sub);background:var(--ivory);border:1px dashed #E8D8C9;border-radius:14px;padding:14px}
+
+  /* tabs */
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .tab{
+    position:relative;
+    border:1.5px solid var(--line);background:#fff;border-radius:14px;
+    padding:10px 4px;cursor:pointer;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    min-height:60px;transition:transform .12s ease, background .12s ease;
+  }
+  .tab .t{font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .tab .m{font-size:10.5px;font-weight:700;color:#9A8D83;letter-spacing:-.01em}
+  .tab[data-now="1"]::after{content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+  .tab[aria-selected=true]::after{background:#fff}
+  .dtab[data-now="1"]{border-color:var(--coral);box-shadow:0 0 0 1.5px rgba(239,111,82,.25) inset}
+  .tab[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 14px rgba(239,111,82,.22)}
+  .tab[aria-selected=true] .m{color:#FFEFE9}
+  .tab:active{transform:scale(.97)}
+  .tabs.dental{margin-top:8px}
+  .dtab{
+    border:1.5px solid #CDEBE4;background:#F7FCFA;border-radius:999px;
+    padding:9px 4px;font-size:12.5px;font-weight:800;color:var(--mint-deep);cursor:pointer;
+  }
+  .dtab[aria-selected=true]{background:var(--mint);border-color:var(--mint);color:#fff}
+  .dtab small{display:block;font-size:9.5px;font-weight:700;color:#7BA69D;letter-spacing:-.02em}
+  .dtab[aria-selected=true] small{color:#D9F3ED}
+  .legend{margin:9px 0 0;font-size:11.5px;font-weight:700;color:var(--coral)}
+  .dental-label{margin:14px 0 6px;font-size:12px;font-weight:900;color:var(--mint-deep)}
+
+  /* detail */
+  .detail{margin-top:12px;scroll-margin-top:74px}
+  .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .d-badge{
+    display:inline-block;background:var(--coral-soft);color:#B94A32;
+    font-size:12px;font-weight:900;border-radius:999px;padding:4px 10px;
+  }
+  .d-badge.dental{background:var(--mint-soft);color:var(--mint-deep)}
+  .detail h3{font-size:24px;letter-spacing:-.03em;font-weight:900;margin-top:8px;line-height:1.3}
+  .d-period{font-size:13.5px;color:var(--sub);margin-top:4px;font-weight:600}
+  .block{margin-top:20px}
+  .block h4{
+    font-size:13.5px;font-weight:900;color:var(--mint-deep);letter-spacing:.01em;
+    display:flex;align-items:center;gap:6px;margin-bottom:9px;
+  }
+  .block h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:var(--mint-soft);color:#26796D;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 10px}
+  .edu{font-size:14px;color:#5C514A;background:var(--ivory);border-radius:12px;padding:11px 13px}
+  .qna{padding:11px 0;border-bottom:1px dashed #EEE0D3}
+  .qna:last-child{border-bottom:0;padding-bottom:0}
+  .qna .q{font-size:15px;font-weight:800;line-height:1.5}
+  .qna .q .qn{color:var(--coral);margin-right:5px;font-weight:900}
+  .qna .a{font-size:13px;color:var(--sub);margin-top:3px;line-height:1.55}
+  .dev-lead{font-size:14.5px;color:#4E443E}
+  .tick{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+  .tick li{position:relative;padding-left:23px;font-size:14px;color:#4E443E}
+  .tick li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    width:17px;height:17px;border-radius:50%;background:var(--mint-soft);color:var(--mint-deep);
+    font-size:11px;font-weight:900;display:grid;place-items:center;
+  }
+  .ask{list-style:none;padding:0;margin:0;counter-reset:a;display:grid;gap:9px}
+  .ask li{
+    counter-increment:a;position:relative;padding:11px 12px 11px 40px;
+    background:var(--cream);border-radius:13px;font-size:14.2px;font-weight:700;line-height:1.5;
+  }
+  .ask li::before{
+    content:counter(a);position:absolute;left:11px;top:10px;
+    width:21px;height:21px;border-radius:50%;background:var(--coral);color:#fff;
+    font-size:11.5px;font-weight:900;display:grid;place-items:center;
+  }
+  .callout{
+    margin-top:14px;border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.6;
+    background:var(--mint-soft);color:#256B60;border:1px solid #CDEBE4;
+  }
+  .callout.warm{background:var(--cream);color:#8A5A2B;border-color:#F0DEC8}
+  .note{margin-top:16px;font-size:12px;color:#9A8D83;line-height:1.55}
+
+  /* checklist */
+  .check-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .check-top .for{font-size:12px;font-weight:800;color:var(--mint-deep)}
+  .check-top .count{font-size:13px;font-weight:900;color:var(--ink)}
+  .bar{height:10px;background:#F3E7DC;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#86D8C9,#3FA796);border-radius:999px;transition:width .25s ease}
+  .bar-msg{font-size:12.5px;color:var(--sub);margin-top:7px;min-height:19px}
+  .checks{margin-top:12px;display:grid;gap:8px}
+  .check{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 12px;
+    border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;
+    font-size:14.5px;font-weight:600;line-height:1.45;
+  }
+  .check:active{background:var(--ivory)}
+  .check input{
+    appearance:none;-webkit-appearance:none;margin:0;flex:none;
+    width:23px;height:23px;border:2px solid #E1D0C1;border-radius:8px;background:#fff;
+    cursor:pointer;transition:background .12s,border-color .12s;
+  }
+  .check input:checked{
+    background-color:var(--mint);border-color:var(--mint);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.4 4.4L19 7.6' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size:15px 15px;background-position:center;background-repeat:no-repeat;
+  }
+  .check input:checked + span{color:#A79C93;text-decoration:line-through}
+  .check input:focus-visible{outline:3px solid var(--mint-soft)}
+  .reset{
+    margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:11px;
+    padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;
+  }
+
+  /* ask / tips */
+  .stack{display:grid;gap:10px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}
+  .mini h3{font-size:15.5px;font-weight:900;letter-spacing:-.015em;margin-bottom:8px}
+  .mini p{font-size:13.5px;color:#5C514A}
+  .mini ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+  .mini ul li{position:relative;padding-left:15px;font-size:13.5px;color:#4E443E}
+  .mini ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+  .q3{display:grid;gap:9px}
+  .q3 .item{background:var(--cream);border-radius:13px;padding:12px 13px}
+  .q3 .item b{display:block;font-size:14.5px;letter-spacing:-.01em}
+  .q3 .item span{display:block;font-size:12.5px;color:#8A6A4D;margin-top:3px}
+  .levels{display:grid;gap:7px}
+  .level{display:flex;gap:10px;align-items:flex-start;background:var(--ivory);border-radius:12px;padding:10px 12px}
+  .level b{flex:none;font-size:12px;font-weight:900;border-radius:999px;padding:3px 9px;background:#fff;border:1px solid var(--line)}
+  .level.fast b{color:#2F7D6F;border-color:#CDEBE4}
+  .level.ok b{color:#2F7D6F;border-color:#CDEBE4}
+  .level.watch b{color:#A5762F;border-color:#F0DEC8}
+  .level.deep b{color:#B94A32;border-color:#F3CFC5}
+  .level span{font-size:12.8px;color:#5C514A;line-height:1.5}
+
+  .tips{display:grid;gap:9px}
+  .tip{
+    display:flex;gap:11px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:14px;box-shadow:var(--shadow);
+  }
+  .tip .ico{
+    flex:none;width:34px;height:34px;border-radius:11px;background:var(--mint-soft);
+    display:grid;place-items:center;font-size:17px;
+  }
+  .tip h3{font-size:14.5px;font-weight:900;letter-spacing:-.015em;line-height:1.4}
+  .tip p{font-size:13px;color:#5C514A;margin-top:4px;line-height:1.6}
+  .tip p b{color:var(--mint-deep);font-weight:800}
+
+  .src{background:rgba(255,255,255,.6);border:1px dashed #E8D8C9;border-radius:16px;padding:15px}
+  .src h3{font-size:13.5px;font-weight:900;color:#6B5B4E;margin-bottom:8px}
+  .src ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .src li{font-size:12.2px;color:#7C6F66;line-height:1.55}
+  .src a{color:var(--mint-deep);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+  .disclaimer{margin-top:13px;font-size:12px;color:#8C8078;line-height:1.65}
+  .disclaimer b{color:#6B5B4E}
+
+  /* ===== 문진표 직접 체크 ===== */
+  .qna-lead{font-size:12.8px;color:#8A7C72;line-height:1.55;margin:-1px 0 9px}
+  .qna-lead b{color:#6B5B4E;font-weight:800}
+  .tri{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .tri-btn{
+    border:1.5px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 13px;min-height:38px;font-size:13px;font-weight:800;color:#6B5B4E;cursor:pointer;
+    transition:background .12s ease,border-color .12s ease,color .12s ease;
+  }
+  .tri-btn:active{transform:scale(.97)}
+  .tri-btn:focus-visible{outline:3px solid var(--mint-soft)}
+  .tri-btn[aria-pressed="true"]{color:#fff}
+  .tri-btn[aria-pressed="true"][data-ans="yes"]{background:var(--mint);border-color:var(--mint)}
+  .tri-btn[aria-pressed="true"][data-ans="no"]{background:#9A8D83;border-color:#9A8D83}
+  .tri-btn[aria-pressed="true"][data-ans="ask"]{background:var(--coral);border-color:var(--coral);box-shadow:0 4px 10px rgba(239,111,82,.22)}
+
+  /* ===== 질문 메모 ===== */
+  .memo-block{border:1.5px dashed #E8D8C9;background:var(--cream);border-radius:16px;padding:14px}
+  .memo-block h4{color:#9A6B33}
+  .memo-block h4::before{background:#E0A970}
+  .memo-count{
+    margin-left:auto;flex:none;font-size:11.5px;font-weight:900;color:#B4744A;
+    background:#fff;border-radius:999px;padding:2px 9px;border:1px solid #F0DEC8;
+  }
+  .memo-lead{font-size:12.5px;color:#8A6A4D;line-height:1.55;margin-bottom:9px}
+  .memo-lead b{color:#7A4B28}
+  .memo-empty{font-size:12.8px;color:#A59384;background:rgba(255,255,255,.72);border-radius:12px;padding:11px 12px;line-height:1.5}
+  .memo-empty b{color:#8A6A4D}
+  .memo-item{
+    display:flex;align-items:flex-start;gap:8px;background:#fff;border-radius:12px;
+    padding:10px 11px;font-size:13.2px;font-weight:700;line-height:1.45;color:#4E443E;
+  }
+  .memo-item + .memo-item{margin-top:6px}
+  .memo-item .mq{flex:none;color:var(--coral);font-weight:900;font-size:12px;padding-top:1px}
+  .memo-item .mt{flex:1}
+  .memo-x{
+    flex:none;border:0;background:#F6EDE4;color:#9A8D83;border-radius:999px;
+    width:24px;height:24px;font-size:14px;line-height:1;font-weight:900;cursor:pointer;
+  }
+  .memo-x:active{background:#EEDFD0}
+  .memo-label{display:block;margin:12px 0 5px;font-size:12px;font-weight:800;color:#8A6A4D}
+  .memo-input{
+    width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);
+    border:1.5px solid #EAD8C4;border-radius:12px;padding:10px 12px;background:#fff;
+    resize:vertical;min-height:56px;line-height:1.5;
+  }
+  .memo-input:focus{outline:3px solid #FBEEDF;border-color:#E0B98E}
+  .memo-actions{display:flex;justify-content:flex-end;margin-top:9px}
+  .memo-copy{
+    border:1.5px solid #E0B98E;background:#fff;color:#9A6B33;border-radius:999px;
+    padding:8px 14px;min-height:38px;font-size:12.5px;font-weight:800;cursor:pointer;
+  }
+  .memo-copy:active{transform:scale(.97)}
+
+  /* ===== 발달 자가점검 (K-DST / 관찰 체크) ===== */
+  .kdst{
+    margin-top:20px;border:1.5px solid #CDEBE4;border-radius:18px;padding:15px;
+    background:linear-gradient(180deg,#F7FCFA 0%,#FFFFFF 60%);
+  }
+  .kd-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kd-head b{font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.4}
+  .kd-tag{
+    flex:none;font-size:11px;font-weight:900;color:var(--mint-deep);
+    background:#fff;border:1px solid #CDEBE4;border-radius:999px;padding:3px 9px;
+  }
+  .kd-lead{font-size:12.5px;color:#5E7B75;line-height:1.62;margin-top:8px}
+  .kd-lead b{color:#2F6F65}
+  .kd-area{margin-top:14px;border-top:1px solid #E3F0EC;padding-top:10px}
+  .kd-aname{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--mint-deep)}
+  .kd-aname small{font-size:10.5px;font-weight:700;color:#8FB3AB}
+  .kd-item{padding-top:10px}
+  .kd-q{font-size:13.4px;font-weight:700;line-height:1.5;color:#3F4A47}
+  .kd-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+  .kd-opt{
+    border:1.5px solid #CDEBE4;background:#fff;border-radius:10px;
+    padding:6px 2px 5px;font-size:10.8px;font-weight:800;color:#2F7D6F;
+    line-height:1.25;cursor:pointer;letter-spacing:-.02em;min-height:48px;word-break:keep-all;
+  }
+  .kd-opt b{display:block;font-size:10px;font-weight:700;color:#8FB3AB;margin-top:1px}
+  .kd-opt[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#fff}
+  .kd-opt[aria-pressed="true"] b{color:#D9F3ED}
+  .kd-opt[aria-pressed="true"][data-kv="0"],.kd-opt[aria-pressed="true"][data-kv="1"]{background:#A9907A;border-color:#A9907A}
+  .kd-opt[aria-pressed="true"][data-kv="0"] b,.kd-opt[aria-pressed="true"][data-kv="1"] b{color:#F3E9DF}
+  .kd-opt:active{transform:scale(.97)}
+  .kd-res{margin-top:16px;border-top:2px solid #E3F0EC;padding-top:13px}
+  .kd-score-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .kd-total{font-size:12.5px;font-weight:800;color:#5E7B75}
+  .kd-total strong{font-size:23px;font-weight:900;color:var(--mint-deep);letter-spacing:-.03em;margin:0 1px 0 4px}
+  .kd-cnt{font-size:11.5px;font-weight:800;color:#8FB3AB}
+  .kd-row{margin-top:11px}
+  .kd-row .rl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.6px}
+  .kd-row .rn{font-weight:800;color:#3F4A47;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .kd-row .rs{font-weight:800;color:#8FB3AB;font-size:11.5px;flex:none}
+  .kd-bar{height:8px;background:#E9F3F0;border-radius:999px;overflow:hidden;margin-top:5px}
+  .kd-bar i{display:block;height:100%;border-radius:999px;background:var(--mint);transition:width .25s ease}
+  .kd-row.fast .kd-bar i{background:#5CC4B0}
+  .kd-row.watch .kd-bar i{background:#E8B04B}
+  .kd-row.deep .kd-bar i{background:var(--coral)}
+  .lt{font-style:normal;font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;background:var(--mint-soft);color:var(--mint-deep)}
+  .lt.fast{background:#E4F7F2;color:#1F8B7A}
+  .lt.watch{background:#FFF3DC;color:#A5762F}
+  .lt.deep{background:#FFE8E0;color:#B94A32}
+  .kd-verdict{margin-top:13px;border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.62;background:var(--mint-soft);color:#256B60;border:1px solid #CDEBE4}
+  .kd-verdict b{display:block;font-size:14px;font-weight:900;margin-bottom:3px;letter-spacing:-.01em}
+  .kd-verdict.watch{background:#FFF7E7;color:#8A5A2B;border-color:#F0DEC8}
+  .kd-verdict.deep{background:#FFEDE7;color:#A8412B;border-color:#F3CFC5}
+  .kd-verdict.plain{background:#F7FCFA;color:#5E7B75;border-color:#CDEBE4}
+  .kd-worst{display:block;margin-top:6px;font-size:12px;font-weight:700;color:inherit;opacity:.92}
+  .kd-note{margin-top:10px;font-size:11.8px;color:#8C8078;line-height:1.6}
+  .kd-warn{margin-top:10px;font-size:11.5px;color:#9A8D83;line-height:1.6;border-left:3px solid #E3C9AE;padding-left:9px}
+  .kd-actions{display:flex;justify-content:flex-end;margin-top:10px}
+  .kd-reset{border:1px solid #CDEBE4;background:#fff;color:#5E7B75;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
+  .obs-item{padding-top:10px}
+  .obs-item .on{
+    display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;
+    background:#E3F0EC;color:#2F7D6F;font-size:10.5px;font-weight:900;margin-right:5px;vertical-align:1px;
+  }
+  .obs-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .obs-opt{border:1.5px solid #CDEBE4;background:#fff;border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:800;color:#2F7D6F;cursor:pointer}
+  .obs-opt[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#fff}
+  .obs-opt[data-v="no"][aria-pressed="true"]{background:#9A8D83;border-color:#9A8D83;color:#fff}
+
+  /* ===== 항목별 집콕 발달 놀이 ===== */
+  .play{
+    margin-top:18px;border:1.5px solid #F0DEC8;border-radius:18px;padding:15px;
+    background:linear-gradient(180deg,#FFF9F1 0%,#FFFFFF 62%);
+    scroll-margin-top:84px;
+  }
+  .play-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .play-head b{font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.4}
+  .play-tag{flex:none;font-size:11px;font-weight:900;color:#9A6B33;background:#fff;border:1px solid #F0DEC8;border-radius:999px;padding:3px 9px}
+  .play-lead{font-size:12.6px;color:#7A6A5C;line-height:1.62;margin-top:8px}
+  .play-hint{font-size:11.8px;color:#A59384;margin-top:10px;line-height:1.55}
+  .play-pri{margin-top:11px;border-radius:14px;padding:11px 12px;background:#FFF3E3;border:1px solid #F0D9BE;color:#8A5A2B;font-size:12.6px;line-height:1.6}
+  .play-pri > b{display:block;font-size:13.2px;font-weight:900;color:#B4682F;letter-spacing:-.01em;margin-bottom:2px}
+  .play-pri .pp-area{font-style:normal;font-weight:900;color:#B4682F}
+  .play-pri .pp-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pp-btn{border:1.5px solid #E0B98E;background:#fff;color:#9A6B33;border-radius:999px;padding:7px 12px;min-height:36px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+  .pp-btn:active{transform:scale(.97)}
+  .play-pri[hidden],.play-body[hidden]{display:none}
+  .play-list{margin-top:11px;display:grid;gap:8px}
+  .play-item{border:1.5px solid var(--line);border-radius:14px;background:#fff;scroll-margin-top:84px;transition:border-color .15s ease,box-shadow .15s ease}
+  .play-item.open{border-color:#E8CFAF;box-shadow:0 4px 12px rgba(196,150,96,.10)}
+  .play-item.flash{box-shadow:0 0 0 3px rgba(239,111,82,.22)}
+  .play-btn{width:100%;display:flex;align-items:center;gap:9px;padding:11px 12px;border:0;border-radius:14px;background:transparent;cursor:pointer;text-align:left;font-family:inherit;min-height:50px}
+  .play-btn .pi{flex:none;width:32px;height:32px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:16px}
+  .play-btn .pn{flex:1;min-width:0;font-size:14.4px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.35;word-break:keep-all}
+  .play-btn .pn .play-sub{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#A59384;letter-spacing:0;margin-top:2px}
+  .play-btn .pc{flex:none;font-size:11px;font-weight:900;color:#B4744A;background:var(--cream);border-radius:999px;padding:3px 8px}
+  .play-btn .pa{flex:none;font-size:13px;color:#C0AE9D;transition:transform .18s ease}
+  .play-item.open .play-btn .pa{transform:rotate(180deg)}
+  .play-body{padding:0 12px 12px}
+  .play-tips{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .play-tips li{background:var(--ivory);border-radius:12px;padding:10px 12px}
+  .play-tips b{display:block;font-size:13.4px;font-weight:900;color:#3F4A47;letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+  .play-tips span{display:block;font-size:12.5px;color:#5C514A;line-height:1.6;margin-top:3px}
+  .play-foot{margin-top:11px;font-size:11.3px;color:#A59384;line-height:1.6}
+  .play-jump{display:inline-flex;align-items:center;gap:6px;margin-top:11px;border:1.5px solid #F0D9BE;background:#FFF9F1;color:#9A6B33;border-radius:999px;padding:9px 13px;min-height:40px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .play-jump:active{transform:scale(.97)}
+  .kd-mini-row{margin-top:5px}
+  .kd-mini{border:1px solid #F0D9BE;background:#FFF9F1;color:#A9762F;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+  .kd-mini:active{transform:scale(.97)}
+  .kd-play{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border:1.5px solid #E0B98E;background:#fff;color:#A9762F;border-radius:999px;padding:8px 12px;min-height:38px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+  .kd-play:active{transform:scale(.97)}
+
+  /* ===== 검사 결과 PDF 만들기 · 공유 ===== */
+  .pdf-cta{margin-top:14px;border-top:2px dashed #D8ECE6;padding-top:14px}
+  .pdf-btn{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    border:0;border-radius:15px;padding:14px 12px;min-height:52px;
+    background:linear-gradient(180deg,#43AD9B 0%,#2E8A7B 100%);color:#fff;
+    font-family:inherit;font-size:14.2px;font-weight:900;letter-spacing:-.02em;line-height:1.34;
+    cursor:pointer;box-shadow:0 7px 18px rgba(63,167,150,.26);text-align:center;
+    word-break:keep-all;line-break:strict;
+  }
+  .pdf-btn:active{transform:scale(.985)}
+  .pdf-btn.alt{
+    background:#fff;color:var(--mint-deep);border:1.5px solid #CDEBE4;box-shadow:none;
+    font-size:13px;min-height:46px;font-weight:800;
+  }
+  .pdf-note{margin-top:9px;font-size:11.6px;color:#8C8078;line-height:1.6;text-align:center;word-break:keep-all;line-break:strict}
+  .pdf-row{display:flex;gap:8px;margin-top:8px}
+  .pdf-row .pdf-btn{flex:1}
+  .pdf-modal{position:fixed;inset:0;z-index:80;background:rgba(40,32,26,.55);display:flex;align-items:flex-end;justify-content:center}
+  .pdf-modal[hidden]{display:none}
+  .pdf-panel{width:100%;max-width:560px;max-height:92vh;background:var(--ivory);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.28)}
+  .pdf-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fff}
+  .pdf-panel-head b{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+  .pdf-close{border:0;background:#F4EBE1;color:#6B5B4E;border-radius:999px;padding:8px 13px;min-height:38px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .pdf-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:grid;gap:10px;background:#EFE6DA;min-height:120px}
+  .pdf-pages img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.16);background:#fff}
+  .pdf-panel-foot{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .pdf-panel-foot .pdf-btn{flex:1}
+  @media (min-width:600px){.pdf-modal{align-items:center;padding:20px}.pdf-panel{border-radius:22px}}
+
+  footer{margin-top:26px;text-align:center;font-size:12px;color:#9A8D83;line-height:1.8}
+  footer .f-links{display:flex;justify-content:center;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+  footer .f-links a{text-decoration:none;font-weight:800;color:var(--mint-deep);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px}
+  .print-btn{margin-top:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:800;color:#6B5B4E;cursor:pointer}
+
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+    background:#332B26;color:#fff;font-size:13px;font-weight:700;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;z-index:60;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .tabs{grid-template-columns:repeat(4,1fr);gap:6px}
+    .tab .m{font-size:9.5px}
+    .tab .t{font-size:14px}
+    .kd-opt{font-size:9.8px;min-height:44px;letter-spacing:-.04em}
+    .kd-opt b{font-size:9.4px}
+    .kd-q{font-size:12.8px}
+    .tri-btn{padding:8px 10px;font-size:12.5px}
+    .kd-total strong{font-size:20px}
+  }
+  @media (max-width:340px){
+    .kd-opts{grid-template-columns:1fr 1fr}
+    .kd-opt{min-height:38px;font-size:10.5px}
+    .kd-opt b{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff}
+    .topbar,.tabs,.dtab,.hero-cta,.brand-links,.finder,.substep,.legend,.checklist-area .reset,#toast,.print-btn,footer .f-links,.pdf-cta,.pdf-modal{display:none!important}
+    .tri,.kd-opts,.obs-opts,.memo-x,.memo-actions,.kd-actions,.memo-input,.memo-label{display:none!important}
+    .play-btn .pa,.play-hint,.play-jump,.kd-mini-row,.kd-play,.pp-btns{display:none!important}
+    .play{background:#fff;border:1px solid #ddd}
+    .play-body[hidden]{display:block!important}
+    .play-item{break-inside:avoid}
+    .kd-item[data-pick]:not([data-pick=""])::after,
+    .obs-item[data-pick]:not([data-pick=""])::after{
+      content:"→ " attr(data-pick);display:block;margin-top:2px;font-size:11px;font-weight:800;color:#333;
+    }
+    .wrap{max-width:none;padding:0}
+    .card,.mini,.tip{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+    .section{margin-top:22px}
+    .detail{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="dot">🌿</span>
+      <span>마미지니<small>@mommy_ginie</small></span>
+    </a>
+    <div style="display:flex;gap:6px">
+      <button class="icon-btn" id="shareTop" type="button">공유</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <p class="eyebrow">마미지니 (@mommy_ginie) · 8년 차 남매맘의 소아과 대기실 커닝페이퍼</p>
+      <h1>영유아 건강검진<br><span>1~8차 커닝페이퍼</span></h1>
+      <p class="lede">소아과 대기실에서 30초. 우리 아이 차수만 누르면 문진표 질문에 <b>직접 체크</b>하고, <b>K-DST 발달 자가점검 점수</b>까지 바로 환산해 볼 수 있어요. 점수가 낮게 나온 영역은 <b>집에서 바로 해볼 놀이</b>까지 이어서 볼 수 있어요.</p>
+      <div class="hero-badges">
+        <span>2026년 공단 기준</span>
+        <span>건강검진 8회</span>
+        <span>구강검진 4회</span>
+        <span>문진표 직접 체크</span>
+        <span>발달 자가점검</span>
+        <span>항목별 집콕 놀이</span>
+        <span>본인부담 0원</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#finder">내 아이 차수 찾기</a>
+        <a class="btn-ghost" href="#chartPicker">차수별로 보기</a>
+      </div>
+      <div class="brand-links">
+        <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">📷 인스타그램</a>
+        <a href="https://m.blog.naver.com/0129jk" target="_blank" rel="noopener">✏️ 네이버 블로그</a>
+      </div>
+    </section>
+
+    <section class="section" id="charts">
+      <div class="sec-head"><span class="num">01</span><h2>차수 찾고 바로 보기</h2></div>
+      <p class="sec-desc">생년월일로 찾거나, 차수 버튼을 한 번 누르면 바로 펼쳐져요. 구강검진은 소아과가 아니라 치과에서 받아요.</p>
+
+      <div class="substep"><span class="s-badge">A</span>생년월일로 찾기</div>
+      <div class="card finder" id="finder">
+        <label for="birth">아이 생년월일</label>
+        <input type="date" id="birth" autocomplete="off">
+        <p class="hint">입력한 생년월일은 이 화면에서만 계산하고, 어디에도 저장하지 않아요.</p>
+        <div class="found" id="found" aria-live="polite">
+          <p class="found-empty">생년월일을 넣으면 <b>지금 받을 건강검진·구강검진</b>과 기간이 여기에 떠요.</p>
+        </div>
+      </div>
+
+      <div class="substep" id="chartPicker"><span class="s-badge">B</span>차수로 찾기</div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="영유아 건강검진 차수"></div>
+      <p class="dental-label">🦷 구강검진 1~4차는 치과에서</p>
+      <div class="tabs dental" id="dtabs" role="tablist" aria-label="영유아 구강검진 차수"></div>
+      <p class="legend" id="legend" style="display:none">● 점이 찍힌 차수가 지금 받을 차수예요.</p>
+      <noscript><p class="callout warm">차수별 내용은 브라우저의 자바스크립트로 표시돼요. 자바스크립트를 켜고 다시 열어 주세요.</p></noscript>
+      <article class="card detail" id="detail" role="tabpanel" tabindex="-1"></article>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="sec-head"><span class="num">02</span><h2>소아과 가기 전 체크리스트</h2></div>
+      <p class="sec-desc">선택한 차수에 맞춰 준비물이 바뀌어요. 하나씩 눌러 보세요.</p>
+      <div class="card checklist-area">
+        <div class="check-top">
+          <span class="for" id="checkFor">1차 준비</span>
+          <span class="count" id="checkCount">0 / 8</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="준비 진행률"><i id="barFill"></i></div>
+        <p class="bar-msg" id="barMsg">하나씩 체크해 보세요.</p>
+        <div class="checks" id="checks"></div>
+        <button class="reset" id="resetChecks" type="button">체크 초기화</button>
+      </div>
+    </section>
+
+    <section class="section" id="ask">
+      <div class="sec-head"><span class="num">03</span><h2>의사 선생님께 물어볼 질문</h2></div>
+      <p class="sec-desc">차수별 질문은 위 커닝페이퍼에 있고, 여기엔 모든 검진에 통하는 것만 모았어요.</p>
+
+      <div class="stack">
+        <div class="mini">
+          <h3>어떤 검진이든 이 3가지는 물어보세요</h3>
+          <div class="q3">
+            <div class="item"><b>“지금 발달에서 꼭 지켜봐야 할 게 있을까요?”</b><span>결과지에 없는 ‘다음 단계’를 들을 수 있어요.</span></div>
+            <div class="item"><b>“집에서 이런 모습을 보여서 촬영했는데 보여드리면 더 정확할까요?”</b><span>짧은 영상이나 메모를 보여주면 진찰이 구체해져요.</span></div>
+            <div class="item"><b>“다음 검진까지 집에서 해볼 놀이나 습관이 있을까요?”</b><span>이번 차수 건강교육 주제와 연결해서 들어보세요.</span></div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <h3>질문은 이렇게 하면 잘 통해요</h3>
+          <ul>
+            <li>“요즘”보다 <b>“지난 2주 동안 밤에 세 번”</b>처럼 언제부터·얼마나 자주인지 붙여서 말해요.</li>
+            <li>한 번에 하나씩, 가장 걱정되는 것부터 물어요.</li>
+            <li>말로 설명하기 어려우면 집에서 찍은 10초 영상이 가장 정확해요.</li>
+          </ul>
+        </div>
+
+        <div class="mini">
+          <h3>K-DST가 보는 6개 영역</h3>
+          <div class="chips" style="margin-bottom:8px">
+            <span class="chip">대근육운동</span><span class="chip">소근육운동</span><span class="chip">인지</span><span class="chip">언어</span><span class="chip">사회성</span><span class="chip">자조</span>
+          </div>
+          <p style="font-size:12.5px;color:#8A7C72">몸 전체 움직임, 손과 손가락, 이해·기억, 말의 이해와 표현, 사람과의 상호작용, 스스로 하기를 봐요. 18개월 미만은 자조를 뺀 5개 영역이에요.</p>
+          <p style="margin-top:7px;font-size:12.5px;color:#6F8B85">영역별로 집에서 해볼 놀이는 각 차수 커닝페이퍼 아래 <b style="color:var(--mint-deep)">「이 시기 집콕 발달 놀이」</b>에 월령에 맞춰 정리해 두었어요.</p>
+        </div>
+
+        <div class="mini">
+          <h3>K-DST 결과지, 이렇게 읽어요</h3>
+          <p style="margin-bottom:9px">3차(9~12개월)부터 나오는 발달선별검사 결과예요. 영역별로 판정이 달라요.</p>
+          <div class="levels">
+            <div class="level fast"><b>빠른 수준</b><span>또래보다 조금 앞서요. 지금처럼 놀이와 상호작용을 이어가면 돼요.</span></div>
+            <div class="level ok"><b>또래 수준</b><span>같은 월령 아이들의 일반적인 범위예요. 다음 검진에서 다시 확인해요.</span></div>
+            <div class="level watch"><b>추적검사 요망</b><span>또래보다 늦은 편일 수 있어 지켜봐요. 그 영역 놀이를 늘리고 의사 안내대로 다시 확인해요.</span></div>
+            <div class="level deep"><b>심화평가 권고</b><span>발달 지연 가능성이 있어 정밀평가가 필요해요. 소아청소년과 상담 후 연계해요.</span></div>
+          </div>
+          <p style="margin-top:10px;font-size:12.5px;color:#6F8B85">차수 패널의 <b style="color:var(--mint-deep)">「발달 자가점검 &amp; 점수 환산」</b>에서 같은 흐름을 미리 체험해 볼 수 있어요. 영역별로 점수가 어떻게 나오는지 보면 결과지를 읽기가 훨씬 쉬워져요.</p>
+          <p style="margin-top:10px;font-size:12.5px;color:#8A7C72">선별검사라서 ‘심화평가 권고’가 곧 진단은 아니에요. 한 영역만 나와도 정밀검사비 지원 대상이 되니 결과지를 꼭 챙기세요.</p>
+        </div>
+
+        <div class="mini">
+          <h3>‘심화평가 권고’를 받았다면</h3>
+          <p><b>발달 정밀검사비 지원</b> — 건강보험 가입자 최대 20만 원, 차상위·의료급여 최대 40만 원이에요. 2024년부터 소득기준은 없어졌어요.</p>
+          <p style="margin-top:7px;font-size:12.5px;color:#8A7C72">검진일로부터 1년 이내에 정밀검사를 받고, 검사한 해의 다음 연도 6월 말까지 보건소나 정부24에 신청해요. 검진 결과 안내문·영수증을 챙기세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="sec-head"><span class="num">04</span><h2>검진 꿀팁</h2></div>
+      <p class="sec-desc">알고 가면 대기 시간이 줄고, 놓치는 항목도 없어요.</p>
+      <div class="tips">
+        <div class="tip">
+          <span class="ico">📱</span>
+          <div><h3>문진표는 앱에서 미리 써요</h3><p><b>건강보험25시</b> 앱(옛 The건강보험) → 자녀 건강 → 영유아 건강검진 → 문진표/발달선별검사지 작성. PC는 nhis.or.kr 건강iN에서 같은 메뉴로 써요. 마지막에 <b>제출</b>까지 꼭 누르세요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">🔢</span>
+          <div><h3>접수할 때 등록번호 한 마디</h3><p>온라인으로 쓰면 등록번호가 생겨요. 번호는 로그인한 인증서 주인의 <b>생일 4자리</b>예요. 접수처에 이 번호만 말하면 종이 문진표를 다시 쓰지 않아요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">👪</span>
+          <div><h3>아이가 내 건강보험증에 없으면</h3><p>‘영유아 보호자 관계 확인’을 먼저 신청하고 공단 지사 승인을 받아야 온라인 작성이 돼요. 승인에 시간이 걸리니 검진을 잡았다면 이것부터 신청하세요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">🧩</span>
+          <div><h3>K-DST는 검진일 월령으로 골라요</h3><p>검사지는 검진일 기준 월령으로 정해져요(예: 10개월에 받으면 10~11개월용). 며칠 관찰하고, 모르는 행동은 <b>직접 시켜 본 뒤</b> 체크하면 훨씬 정확해요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">🦷</span>
+          <div><h3>구강검진은 치과에서 따로</h3><p>기간이 건강검진과 달라요(18~29 / 30~41 / 42~53 / 54~65개월). 같은 날 <b>소아과 + 치과</b>를 연달아 잡으면 한 번에 끝나요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">⏰</span>
+          <div><h3>예약은 한 달 전부터</h3><p>검진기관에 따라 예약이 한 달 이상 걸려요. 검진은 <b>정해진 기간 안에만</b> 받을 수 있고, 지나면 그 차수는 받을 수 없어요. 기관은 건강iN → 검진기관/병원찾기 → 영유아에서 찾아요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">🍼</span>
+          <div><h3>조산아는 교정연령으로 봐요</h3><p>임신 37주 미만이면 생후 24개월까지 출산예정일 기준으로 평가해요. 문진표의 ‘미숙아’ 항목에 분만예정일이나 재태연령을 적어 주세요.</p></div>
+        </div>
+        <div class="tip">
+          <span class="ico">📌</span>
+          <div><h3>기간이 늘어날 수도 있어요</h3><p>2026년 6월 제4차 국가건강검진종합계획에 1차(생후 2개월까지)와 8차 기간 연장 <b>검토</b>가 담겼어요. 아직 시행 전이니 예약 전에 공단 공지를 한 번 확인하세요.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="source">
+      <div class="src">
+        <h3>출처 · 꼭 읽어 주세요</h3>
+        <ul>
+          <li>국민건강보험공단 「영유아 건강검진 안내」(2026) — <a href="https://www.nhis.or.kr/nhis/healthin/wbhaca04800m01.do" target="_blank" rel="noopener">nhis.or.kr</a></li>
+          <li>국민건강보험공단 「영유아 검진일자 조회 / 문진표 서식」 — <a href="https://www.nhis.or.kr/nhis/healthin/retrieveInfntExmdDtInq.do" target="_blank" rel="noopener">문진표 원문 보기</a></li>
+          <li>보건복지부 「건강검진」 — <a href="https://www.mohw.go.kr/menu.es?mid=a10706020200" target="_blank" rel="noopener">mohw.go.kr</a></li>
+          <li>보건복지부 고시 「건강검진 실시기준」(제2026-6호) 별표 3, 별지 제4호·제5호 서식</li>
+          <li>질병관리청 「한국 영유아 발달선별검사(K-DST) 사용지침서」(3.(개정판), 2020.12.21.)</li>
+          <li>발달 자가점검 문항은 위 사용지침서의 월령별 발달 이정표를 참고해 부모 눈높이로 <b>자체 서술한 참고용 문항</b>이에요. 공식 검사지 원문과는 다르고, 실제 K-DST는 영역마다 8문항으로 해요.</li>
+        </ul>
+        <p class="disclaimer"><b>이 페이지는 검진 준비를 돕는 참고 자료예요.</b> 의학적 진단이나 치료를 대신하지 않고, 아이마다 발달 속도는 달라요. 검진 시기·항목은 공단 안내가 우선이니 예약 전에 한 번 더 확인해 주세요. 기준일 2026년 12월.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="f-links">
+      <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">인스타그램 @mommy_ginie</a>
+      <a href="https://m.blog.naver.com/0129jk" target="_blank" rel="noopener">네이버 블로그</a>
+    </div>
+    <div>만든 사람 · 마미지니 (8년 차 남매맘)</div>
+    <div>우리 아이 검진 준비, 이 한 장으로 끝내세요 🌿</div>
+    <button class="print-btn" type="button" onclick="window.print()">전체 페이지 인쇄 · PDF로 저장</button>
+    <div style="margin-top:10px">© 2026 마미지니</div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="pdf-modal" id="pdfModal" hidden>
+  <div class="pdf-panel" role="dialog" aria-modal="true" aria-label="검사 결과 리포트 미리보기">
+    <div class="pdf-panel-head">
+      <b id="pdfModalTitle">검사 결과 리포트 미리보기</b>
+      <button class="pdf-close" type="button" data-pdf-close="1">닫기</button>
+    </div>
+    <div class="pdf-pages" id="pdfPages"></div>
+    <div class="pdf-panel-foot">
+      <button class="pdf-btn" type="button" data-pdf-share="1">공유하기</button>
+      <button class="pdf-btn alt" type="button" data-pdf-download="1">PDF 다운로드</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CHECKUPS = {
+    c1: {
+      tab: "1차", month: "14~35일", title: "1차 검진", period: "생후 14~35일",
+      tag: "태어나서 첫 검진",
+      items: ["문진 및 진찰", "신체계측(키·몸무게·머리둘레)", "청각·시각 문진", "건강교육"],
+      edu: ["영양(수유)", "수면 · 영아돌연사 예방", "안전사고 예방"],
+      forms: [
+        { q: "완전 모유수유를 하나요? 밤중수유는 하고 있나요?", a: "수유 횟수와 비타민D 보충 여부까지 함께 물어요." },
+        { q: "아이를 엎드려 재우거나 같은 잠자리에서 재우나요?", a: "전기장판·푹신한 요·인형·쿠션도 함께 확인하는 수면 문항이에요." },
+        { q: "신생아 대사이상 검사와 청각선별검사는 받았나요?", a: "결과지를 챙겨 가면 진찰이 빨라져요." },
+        { q: "아이의 대변 색깔은 어떤가요?", a: "회색·흰색 변은 담도 문제 신호라 꼭 확인하는 항목이에요." },
+        { q: "임신 말기 둔위·양수과소증이 있었나요? 가족 중 고관절 이형성증이 있나요?", a: "엉덩이 관절 초음파가 필요한지 판단해요." },
+        { q: "남아라면 생식기 진찰에 동의하나요?", a: "문진표 첫머리에서 선택해요. 동의하지 않으면 진찰을 생략할 수 있어요." }
+      ],
+      dev: {
+        lead: "큰 소리에 반응하는지, 눈을 맞추는지, 엎드렸을 때 고개를 잠깐 드는지 확인해요.",
+        list: ["큰 소리에 놀라거나 반응해요", "눈을 맞추고 따라봐요", "엎드리면 고개를 잠깐 들어요"]
+      },
+      ask: [
+        "황달이 아직 남아 있는지, 수유량이 충분한지 어떻게 알 수 있나요?",
+        "대변 색이 평소와 달라 보이는데 확인이 필요할까요?",
+        "머리 한쪽이 납작해 보이는데 자세를 어떻게 바꿔야 하나요?",
+        "엉덩이 관절 초음파를 따로 받아야 하나요?"
+      ],
+      prep: ["출생 시 키·몸무게·머리둘레 기록", "신생아 대사이상 검사 결과", "신생아 청각선별검사 결과"]
+    },
+    c2: {
+      tab: "2차", month: "4~6개월", title: "2차 검진", period: "생후 4~6개월",
+      tag: "이유식을 앞둔 시기",
+      items: ["문진 및 진찰", "신체계측(키·몸무게·머리둘레)", "청각·시각 문진", "건강교육"],
+      edu: ["안전사고 예방", "영양(이유식·철분)", "수면", "전자미디어 노출"],
+      forms: [
+        { q: "이유식은 언제 시작할 예정인가요? 철분은 어떻게 보충하나요?", a: "완전 모유수유라면 철분 부족을 특히 확인해요." },
+        { q: "뒤집기를 하나요? 깨어 있을 때 엎드려 놀게 하나요?", a: "납작머리 예방과 대근육 발달을 함께 봐요." },
+        { q: "분유병을 물린 채 자거나, 자다 깨면 다시 물리나요?", a: "충치와 수면 습관으로 이어지는 문항이에요." },
+        { q: "아이에게 전자미디어를 보여주나요? 하루 몇 시간인가요?", a: "만 2세 전에는 노출을 줄이는 게 권고예요." },
+        { q: "보행기를 사용하나요? 고관절 초음파를 받은 적이 있나요?", a: "보행기 사고 위험과 고관절 확인 항목이에요." }
+      ],
+      dev: {
+        lead: "목을 가누고 뒤집기가 시작되는지, 손을 뻗어 물건을 잡는지 봐요.",
+        list: ["목을 가눠요", "뒤집기를 시작해요", "손을 뻗어 물건을 잡아요", "옹알이를 하고 소리 내 웃어요"]
+      },
+      ask: [
+        "이유식은 언제, 무엇부터 시작하면 좋을까요?",
+        "철분제가 필요한 시기인가요?",
+        "밤중수유는 언제까지 해야 하나요?",
+        "뒤집기 시작했는데 침대에서 떨어질까 봐 걱정이에요."
+      ],
+      prep: ["이유식 시작 시기 메모", "철분·비타민D 보충 메모", "전자미디어 노출 시간 메모"]
+    },
+    c3: {
+      tab: "3차", month: "9~12개월", title: "3차 검진", period: "생후 9~12개월",
+      tag: "K-DST가 시작되는 시기",
+      kdst: true,
+      items: ["문진 및 진찰", "신체계측(키·몸무게·머리둘레)", "발달선별검사(K-DST)", "건강교육"],
+      edu: ["안전사고 예방", "영양", "구강", "정서 및 사회성"],
+      forms: [
+        { q: "이유식을 하루 3번 먹나요? 곡류·채소·과일·달걀·생선·고기가 들어가나요?", a: "알레르기로 피하는 음식이 있는지도 물어요." },
+        { q: "분유병을 떼고 컵으로 마시는 연습을 하나요?", a: "9개월부터 컵 사용을 권장해요." },
+        { q: "잇몸 밖으로 난 치아는 몇 개인가요? 하루 두 번 이상 닦아 주나요?", a: "첫 구강 교육이 시작되는 차수예요." },
+        { q: "12개월 전 꿀, 질식 위험 음식(포도·견과·작은 장난감)을 피하고 있나요?", a: "안전 문항이 본격적으로 늘어나요." },
+        { q: "아이 손이 닿는 곳에 자석·단추형 배터리가 있나요?", a: "삼키면 장 천공 위험이 있어요." }
+      ],
+      dev: {
+        lead: "혼자 앉기, 기기, 잡고 서기, 엄지와 검지로 집기, 까꿍 놀이와 낯가림을 봐요. 이 차수부터 K-DST가 시작돼요.",
+        list: ["혼자 앉아요", "기거나 잡고 서요", "엄지·검지로 작은 것을 집어요", "까꿍·낯가림 반응이 있어요", "옹알이·첫 단어가 나와요"]
+      },
+      ask: [
+        "잡고 서는데 아직 기지 않아도 괜찮을까요?",
+        "가끔 까치발로 서는데 지켜봐도 될까요?",
+        "옹알이가 적은 편인데 언어 발달이 괜찮은지 궁금해요.",
+        "이유식 양과 편식, 밤중수유를 어떻게 줄일까요?"
+      ],
+      prep: ["K-DST 검사지(검진일 월령)", "이유식 3회·식재료 메모", "치아 개수·양치 습관 메모"]
+    },
+    c4: {
+      tab: "4차", month: "18~24개월", title: "4차 검진", period: "생후 18~24개월",
+      tag: "구강검진 1차와 겹치는 시기",
+      kdst: true,
+      items: ["문진 및 진찰", "신체계측(키·몸무게·머리둘레)", "발달선별검사(K-DST)", "건강교육"],
+      dental: "구강검진 1차(18~29개월)는 치과에서 따로 받아요.",
+      edu: ["안전사고 예방", "영양", "대소변 가리기", "전자미디어 노출", "개인위생", "정서 및 사회성"],
+      forms: [
+        { q: "하루 세 끼 규칙적으로 먹나요? 분유병은 뗐나요?", a: "간과 주스·당분음료 횟수도 함께 물어요." },
+        { q: "대소변 신호를 알려주나요? 변기에 관심이 있나요?", a: "가리기를 시작했는지 묻는 차수예요." },
+        { q: "간단한 지시를 듣고 이해하나요? 그림을 말하면 가리키나요?", a: "언어·인지 발달을 확인하는 문항이에요." },
+        { q: "눈을 잘 맞추나요? 눈동자가 몰리거나 초점이 안 맞나요?", a: "사시·약시를 확인하는 시각 문항이에요." },
+        { q: "약·세제·날카로운 물건은 손이 닿지 않게 보관하나요?", a: "안전 문항이 한층 구체적으로 바뀌어요." }
+      ],
+      dev: {
+        lead: "걷기가 안정되고 달리기 시작해요. 단어가 늘고 두 단어를 붙이기 시작하며, 신체 부위와 그림을 가리켜요.",
+        list: ["혼자 걷고 달려요", "쓰는 단어가 늘고 두 단어를 붙여요", "그림책 그림을 가리켜요", "숟가락으로 스스로 먹어요"]
+      },
+      ask: [
+        "말이 늦는 편인데 기다려도 될까요?",
+        "이름을 불러도 가끔 안 쳐다보는데 괜찮을까요?",
+        "대소변 가리기는 언제 시작하면 좋을까요?",
+        "편식이 심한데 어떻게 넓혀야 할까요?"
+      ],
+      prep: ["K-DST 검사지", "구강검진 예약(치과)", "대소변 신호·변기 관심 메모"]
+    },
+    c5: {
+      tab: "5차", month: "30~36개월", title: "5차 검진", period: "생후 30~36개월",
+      tag: "체질량지수·누리과정 교육 시작",
+      kdst: true,
+      items: ["문진 및 진찰", "신체계측(체질량지수 포함)", "발달선별검사(K-DST)", "건강교육"],
+      dental: "구강검진 2차(30~41개월)는 치과에서 따로 받아요.",
+      edu: ["영양", "대소변 가리기", "정서 및 사회성", "취학 전 준비(누리과정)"],
+      forms: [
+        { q: "달리기와 점프를 둘 다 할 수 있나요?", a: "대근육 발달을 확인하는 문항이에요." },
+        { q: "짧은 이야기를 알아듣고, 말할 때 상대를 바라보나요?", a: "언어·사회성 문항이 함께 나와요." },
+        { q: "친구 놀이에 관심이 있고, 차례를 기다릴 수 있나요?", a: "사회성 발달을 보는 문항이에요." },
+        { q: "대소변을 가리나요? 변기를 잘 사용하나요?", a: "실수에 대한 두려움도 함께 물어요." },
+        { q: "하루 세 끼 먹고, 단 음식은 많이 먹나요?", a: "식습관·간식 문항이에요." },
+        { q: "어린이집·유치원에 다니기 시작한 건 몇 개월 때인가요?", a: "누리과정 준비 교육과 이어져요." }
+      ],
+      dev: {
+        lead: "두세 단어 문장으로 말하고, 뛰고 계단을 오르며, 역할놀이가 시작돼요.",
+        list: ["두세 단어 문장으로 말해요", "뛰고 계단을 올라가요", "역할놀이를 해요", "손을 씻고 옷을 벗으려 해요"]
+      },
+      ask: [
+        "말이 더듬거나 소리가 부정확한데 지켜봐도 될까요?",
+        "대소변 실수가 잦은데 어떻게 도와줄까요?",
+        "편식과 우유 양은 어느 정도가 좋을까요?",
+        "어린이집 적응과 낮잠은 어떻게 조정할까요?"
+      ],
+      prep: ["K-DST 검사지", "구강검진 예약(치과)", "어린이집 상담 내용 메모"]
+    },
+    c6: {
+      tab: "6차", month: "42~48개월", title: "6차 검진", period: "생후 42~48개월",
+      tag: "귓속말검사·시력검사가 더해져요",
+      kdst: true,
+      items: ["문진 및 진찰(귓속말검사)", "시력검사", "신체계측(체질량지수)", "발달선별검사(K-DST)", "건강교육"],
+      dental: "구강검진 3차(42~53개월)는 치과에서 따로 받아요.",
+      edu: ["안전사고 예방", "영양", "정서 및 사회성", "수면"],
+      forms: [
+        { q: "계단·창문 안전장치, 욕조·차도·자전거 헬멧은 확인했나요?", a: "안전 문항이 구체적으로 나와요." },
+        { q: "역할놀이, 또래 놀이, 협동놀이를 하나요?", a: "사회성 문항의 핵심이에요." },
+        { q: "일주일에 3일 이상 코를 고나요? 하루에 몇 시간 자나요?", a: "수면·코골이 문항은 이 차수에만 있어요." },
+        { q: "생우유를 하루 두 잔 정도 마시나요? 당분음료는 피하나요?", a: "영양 문항이에요." },
+        { q: "귓속말검사에서 모든 그림을 정확히 가리켰나요?", a: "6차에만 있는 청각 검사예요." }
+      ],
+      dev: {
+        lead: "3~4단어 문장으로 이야기하고, 가위·블록·그림을 즐기며 또래와 함께 놀아요.",
+        list: ["3~4단어 문장으로 말해요", "이야기를 듣고 이해해요", "또래와 함께 놀아요", "가위·블록을 써요"]
+      },
+      ask: [
+        "귓속말검사는 어떻게 준비하면 좋을까요?",
+        "시력검사 때 아이가 협조를 잘 못 하는데 괜찮을까요?",
+        "코를 고는데 병원에 따로 가야 할까요?",
+        "말소리가 부정확한데 교정이 필요할까요?"
+      ],
+      prep: ["K-DST 검사지", "구강검진 예약(치과)", "수면 시간·코골이 메모"]
+    },
+    c7: {
+      tab: "7차", month: "54~60개월", title: "7차 검진", period: "생후 54~60개월",
+      tag: "초등 준비를 시작하는 시기",
+      kdst: true,
+      items: ["문진 및 진찰", "시력검사", "신체계측(체질량지수)", "발달선별검사(K-DST)", "건강교육"],
+      dental: "구강검진 4차(54~65개월)는 치과에서 따로 받아요.",
+      edu: ["안전사고 예방", "영양", "전자미디어 노출"],
+      forms: [
+        { q: "자전거·인라인 탈 때 헬멧과 보호대를 쓰나요? 차도에서 놀 때가 있나요?", a: "안전 문항이에요." },
+        { q: "전자미디어로 무엇을 보는지 알고, 사용 규칙이 있나요?", a: "노출 시간과 규칙을 함께 물어요." },
+        { q: "아이 눈이 가끔 멍하거나 초점이 이상할 때가 있나요?", a: "시력 문항이에요." },
+        { q: "매일 유제품을 먹고, 물 대신 음료수를 찾나요?", a: "영양 문항이에요." },
+        { q: "하루 1시간 이상 뛰어 놀거나 운동을 하나요?", a: "신체 활동 문항이에요." }
+      ],
+      dev: {
+        lead: "자신의 이야기를 하고, 수를 세고, 규칙을 이해하며 친구 관계가 깊어져요.",
+        list: ["자신의 이야기를 해요", "수를 세고 글자에 관심을 보여요", "규칙을 이해해요", "친구와 역할을 나눠 놀아요"]
+      },
+      ask: [
+        "시력이 나빠지고 있는지 어떻게 알 수 있나요?",
+        "말이 또렷하지 않은데 교정이 필요할까요?",
+        "전자미디어 시간은 얼마가 적당할까요?",
+        "초등 준비로 집에서 무엇을 해야 할까요?"
+      ],
+      prep: ["K-DST 검사지", "구강검진 예약(치과)", "전자미디어 규칙 메모"]
+    },
+    c8: {
+      tab: "8차", month: "66~71개월", title: "8차 검진", period: "생후 66~71개월",
+      tag: "취학 전 마지막 검진",
+      kdst: true,
+      items: ["문진 및 진찰(예방접종 확인)", "시력검사", "신체계측(체질량지수)", "발달선별검사(K-DST)", "건강교육"],
+      edu: ["안전사고 예방", "영양", "취학 전 준비"],
+      forms: [
+        { q: "만 6세 이전 정기 예방접종을 모두 완료했나요?", a: "예방접종도우미 기록으로 확인해요." },
+        { q: "원활한 학교 생활을 위해 순음청력검사를 받았나요?", a: "8차에만 있는 청각 확인 항목이에요." },
+        { q: "아이가 자신의 말을 분명하고 조리 있게 하나요?", a: "언어·사회성 문항이에요." },
+        { q: "숫자를 20까지 세고, 한 자릿수 덧셈을 할 수 있나요?", a: "인지 문항이에요." },
+        { q: "한자리에 앉아 있고, 어른의 지시와 규칙을 따르나요?", a: "취학 전 준비 문항이에요." }
+      ],
+      dev: {
+        lead: "취학 전 마지막 검진이에요. 말로 생각을 표현하고, 규칙을 지키고, 스스로 몸가짐을 해요.",
+        list: ["생각을 말로 표현해요", "규칙을 지켜요", "대소변을 혼자 처리해요", "도움이 필요하면 요청해요"]
+      },
+      ask: [
+        "취학 전에 꼭 확인해야 할 게 있을까요?",
+        "예방접종이 빠진 게 없는지 어떻게 확인하나요?",
+        "순음청력검사는 따로 받아야 하나요?",
+        "산만하다는 말을 들었는데 검사가 필요할까요?"
+      ],
+      prep: ["K-DST 검사지", "예방접종 완료 확인", "순음청력검사 결과(있다면)"]
+    },
+    c9: {
+      tab: "구강 1차", month: "18~29개월", title: "구강검진 1차", period: "생후 18~29개월",
+      tag: "첫 구강검진",
+      dentalOnly: true,
+      items: ["구강문진 및 진찰", "치아검사", "구강보건교육"],
+      forms: [
+        { q: "지난 한 달 동안 치아가 아프다고 한 적이 있나요?", a: "통증·충치 의심 여부를 먼저 물어요." },
+        { q: "분유병을 뗐나요?", a: "분유병은 앞니 충치의 큰 원인이에요." },
+        { q: "단 간식과 주스·당분음료를 하루에 몇 번 먹나요?", a: "횟수가 중요해요. 양보다 자주 먹는 습관을 봐요." },
+        { q: "치약에 불소가 들어 있나요? 얼마나 쓰나요?", a: "쌀알 크기 정도가 기준이에요." },
+        { q: "보호자가 하루 두 번 이상 닦아 주나요?", a: "이 시기는 보호자가 마무리 닦기를 해야 해요." }
+      ],
+      dev: {
+        lead: "치과에서 구강문진·치아검사·구강보건교육을 받아요. 건강검진과 기간이 다르니 따로 예약해요.",
+        list: ["치아 개수와 충치를 확인해요", "양치 습관을 점검해요", "불소 치약 사용을 상담해요"]
+      },
+      ask: [
+        "충치가 생기지 않으려면 집에서 무엇을 가장 신경 써야 할까요?",
+        "불소도포는 언제부터 받으면 좋을까요?",
+        "손가락 빨기나 입으로 숨쉬는 습관이 치아에 영향을 주나요?",
+        "실란트는 언제 하는 게 좋을까요?"
+      ],
+      prep: ["치과 예약 확인", "구강검진 문진표", "양치·간식 습관 메모"]
+    },
+    c10: {
+      tab: "구강 2차", month: "30~41개월", title: "구강검진 2차", period: "생후 30~41개월",
+      tag: "유치 관리가 본격화되는 시기",
+      dentalOnly: true,
+      items: ["구강문진 및 진찰", "치아검사", "구강보건교육"],
+      forms: [
+        { q: "지난 1년간 구강검진이나 예방 목적으로 치과에 간 적이 있나요?", a: "정기 검진 주기를 함께 상담해요." },
+        { q: "현재 충치가 있다고 생각하나요?", a: "부모·형제의 충치 여부도 함께 물어요." },
+        { q: "단 간식과 당분음료를 하루에 몇 번 먹나요?", a: "간식 횟수를 줄이는 게 핵심이에요." },
+        { q: "치약 불소 여부와 사용량은 어떻게 되나요?", a: "삼켜도 되는 양인지 확인해요." },
+        { q: "하루에 몇 번, 언제 양치하나요?", a: "잠자기 전 양치가 가장 중요해요." }
+      ],
+      dev: {
+        lead: "유치가 거의 나는 시기예요. 충치와 치아 배열을 확인하고 양치 방법을 배워요.",
+        list: ["유치 상태와 충치를 확인해요", "양치 횟수·시간을 점검해요", "불소 사용을 상담해요"]
+      },
+      ask: [
+        "아이가 양치를 싫어하는데 어떻게 습관을 잡을까요?",
+        "치실은 언제부터 써야 하나요?",
+        "과일주스는 얼마나 마셔도 될까요?",
+        "정기 검진은 몇 개월마다 받아야 하나요?"
+      ],
+      prep: ["치과 예약 확인", "구강검진 문진표", "양치·간식 습관 메모"]
+    },
+    c11: {
+      tab: "구강 3차", month: "42~53개월", title: "구강검진 3차", period: "생후 42~53개월",
+      tag: "스스로 양치를 시작하는 시기",
+      dentalOnly: true,
+      items: ["구강문진 및 진찰", "치아검사", "구강보건교육"],
+      forms: [
+        { q: "현재 충치가 있다고 생각하나요?", a: "치아 색·모양 변화도 함께 확인해요." },
+        { q: "단 간식과 당분음료를 하루에 몇 번 먹나요?", a: "횟수를 세어 보면 습관이 보여요." },
+        { q: "아이가 스스로 양치한 뒤 보호자가 마무리하나요?", a: "이 시기엔 마무리 닦기가 필요해요." },
+        { q: "치약 양은 얼마나 쓰나요?", a: "완두콩 크기 정도가 적당해요." },
+        { q: "불소도포를 정기적으로 받고 있나요?", a: "예방 치료 이력도 함께 물어요." }
+      ],
+      dev: {
+        lead: "스스로 칫솔을 잡지만 아직 손끝이 서툴러요. 보호자의 마무리 닦기가 중요해요.",
+        list: ["충치와 치아 배열을 확인해요", "스스로 양치하는 습관을 봐요", "불소·실란트를 상담해요"]
+      },
+      ask: [
+        "아이가 이를 대충 닦는데 어떻게 확인해 줄까요?",
+        "실란트는 언제 하는 게 좋을까요?",
+        "이가 부딪혀 흔들릴 때 어떻게 해야 하나요?",
+        "영구치가 나기 시작하면 무엇이 달라지나요?"
+      ],
+      prep: ["치과 예약 확인", "구강검진 문진표", "양치·간식 습관 메모"]
+    },
+    c12: {
+      tab: "구강 4차", month: "54~65개월", title: "구강검진 4차", period: "생후 54~65개월",
+      tag: "초등 전 마지막 구강검진",
+      dentalOnly: true,
+      items: ["구강문진 및 진찰", "치아검사", "구강보건교육"],
+      forms: [
+        { q: "어제 하루 동안 언제 양치했나요?", a: "아침·점심·저녁·잠자기 전 중에서 모두 표시해요." },
+        { q: "지난 1년간 치과에 간 적이 있나요?", a: "정기 검진 습관을 확인해요." },
+        { q: "단 간식과 당분음료를 하루에 몇 번 먹나요?", a: "초등 입학 전에 습관을 잡아요." },
+        { q: "치약 불소 여부와 사용량은 어떻게 되나요?", a: "초등 저학년도 보호자 확인이 필요해요." },
+        { q: "불소도포를 정기적으로 받고 있나요?", a: "예방 중심으로 관리해요." }
+      ],
+      dev: {
+        lead: "유치 관리의 마지막 점검이에요. 영구치가 나기 시작하니 양치와 정기 검진 습관을 잡아요.",
+        list: ["유치와 영구치 상태를 확인해요", "하루 세 번 양치를 점검해요", "초등 전 치과 검진 습관을 만들어요"]
+      },
+      ask: [
+        "영구치가 나는데 유치가 빠지지 않으면 어떻게 하나요?",
+        "초등학교 가면 치과 검진은 어떻게 달라지나요?",
+        "실란트와 불소도포 중 무엇을 먼저 해야 하나요?",
+        "이갈이나 이 악무는 습관도 봐야 할까요?"
+      ],
+      prep: ["치과 예약 확인", "구강검진 문진표", "불소도포 이력 메모"]
+    }
+  };
+
+  var HEALTH_ORDER = ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"];
+  var DENTAL_ORDER = ["c9", "c10", "c11", "c12"];
+
+  var HEALTH_RANGES = [
+    { id: "c1", type: "days", start: 14, end: 35 },
+    { id: "c2", sm: 4, em: 6 },
+    { id: "c3", sm: 9, em: 12 },
+    { id: "c4", sm: 18, em: 24 },
+    { id: "c5", sm: 30, em: 36 },
+    { id: "c6", sm: 42, em: 48 },
+    { id: "c7", sm: 54, em: 60 },
+    { id: "c8", sm: 66, em: 71 }
+  ];
+  var DENTAL_RANGES = [
+    { id: "c9", sm: 18, em: 29 },
+    { id: "c10", sm: 30, em: 41 },
+    { id: "c11", sm: 42, em: 53 },
+    { id: "c12", sm: 54, em: 65 }
+  ];
+
+  var DAY = 86400000;
+  var currentId = "c1";
+  var checked = Object.create(null);
+
+  /* 체크 상태 (화면 안에서만 기억해요) */
+  var formAns = Object.create(null);   // formAns[차수][문항] = "yes" | "no" | "ask"
+  var memoText = Object.create(null);  // formAns[차수] = 직접 적은 메모
+  var kdstAns = Object.create(null);   // kdstAns[차수][영역-문항] = 0~3
+  var obsAns = Object.create(null);    // obsAns[차수][문항] = "yes" | "no"
+  var playState = Object.create(null); // playState[차수] = { open: { 영역번호: true } }
+
+  function $(sel) { return document.querySelector(sel); }
+
+  /* ================== 문진표 직접 체크 · 질문 메모 ================== */
+
+  var TRI_OPTS = [["yes", "예"], ["no", "아니오"], ["ask", "선생님께 질문"]];
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function triHtml(id, qi) {
+    var st = formAns[id] || {};
+    var h = '<div class="tri" role="group" aria-label="문진표 ' + (qi + 1) + '번 답">';
+    TRI_OPTS.forEach(function (o) {
+      h += '<button type="button" class="tri-btn" data-ans="' + o[0] + '" data-qi="' + qi + '" aria-pressed="' +
+        (st[qi] === o[0] ? "true" : "false") + '">' + o[1] + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function memoBlockHtml(id) {
+    var who = CHECKUPS[id].dentalOnly ? "치과 선생님" : "의사 선생님";
+    return '<div class="block memo-block">' +
+      '<h4>' + who + '께 물어볼 내 질문 메모 <span class="memo-count" id="askMemoCount">0개</span></h4>' +
+      '<p class="memo-lead">문진표에서 <b>[선생님께 질문]</b>을 누른 항목이 여기 자동으로 모여요. 대기실에서 이 화면을 그대로 보여 주세요.</p>' +
+      '<div id="askMemoBody" aria-live="polite"></div>' +
+      '<label class="memo-label" for="memoInput">직접 적고 싶은 질문</label>' +
+      '<textarea id="memoInput" class="memo-input" rows="2" data-memo-input placeholder="예) 밤에 두세 번 깨는데 괜찮을까요?">' + esc(memoText[id] || "") + '</textarea>' +
+      '<div class="memo-actions"><button type="button" class="memo-copy" data-copy-memo="1">질문 메모 복사</button></div>' +
+      '</div>';
+  }
+
+  function renderMemo(id) {
+    var body = document.getElementById("askMemoBody");
+    if (!body) return;
+    var st = formAns[id] || {};
+    var items = [];
+    CHECKUPS[id].forms.forEach(function (f, i) {
+      if (st[i] === "ask") items.push({ i: i, q: f.q });
+    });
+    var html = "";
+    if (!items.length) {
+      html = '<p class="memo-empty">아직 담은 질문이 없어요. 문진표 항목에서 <b>[선생님께 질문]</b>을 누르면 여기에 하나씩 모여요.</p>';
+    } else {
+      items.forEach(function (it) {
+        html += '<div class="memo-item"><span class="mq">Q' + (it.i + 1) + '</span><span class="mt">' + it.q + '</span>' +
+          '<button type="button" class="memo-x" data-memo-del="' + it.i + '" aria-label="메모에서 빨기">×</button></div>';
+      });
+    }
+    body.innerHTML = html;
+    var cnt = document.getElementById("askMemoCount");
+    if (cnt) cnt.textContent = items.length + "개";
+  }
+
+  function copyMemo(id) {
+    var st = formAns[id] || {};
+    var lines = ["[" + CHECKUPS[id].title + "] 의사·치과 선생님께 물어볼 질문"];
+    var n = 0;
+    CHECKUPS[id].forms.forEach(function (f, i) {
+      if (st[i] === "ask") { n++; lines.push(n + ". " + f.q); }
+    });
+    if (!n) lines.push("(문진표에서 표시한 질문은 아직 없어요)");
+    var memo = (memoText[id] || "").trim();
+    if (memo) { lines.push(""); lines.push("직접 적은 메모: " + memo); }
+    var txt = lines.join("\n");
+
+    function done() { toast("질문 메모를 복사했어요"); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { toast("화면을 길게 눌러 복사해 주세요"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ================== 발달 자가점검 (K-DST 참고용) ================== */
+
+  var KD_OPTS = [
+    { v: 0, t: "전혀 못함", p: "0점" },
+    { v: 1, t: "못하는 편", p: "1점" },
+    { v: 2, t: "할 수 있는 편", p: "2점" },
+    { v: 3, t: "잘함", p: "3점" }
+  ];
+
+  var KDST = {
+    c3: {
+      label: "9~12개월",
+      note: "18개월 미만은 자조 영역을 빼고 5개 영역으로 봐요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "가구를 잡고 서서 1~2초 정도 스스로 버틴다",
+          "배를 바닥에서 떼고 기어서 다른 방까지 이동한다",
+          "가구를 짚고 옆으로 한두 발짝 옮겨 걷는다"
+        ]},
+        { name: "소근육운동", items: [
+          "엄지와 검지로 작은 과자 같은 것을 집어 든다",
+          "블록 두 개를 두 손으로 마주 잡아 부딪친다",
+          "컵이나 통 속에 물건을 넣었다가 다시 꺼낸다"
+        ]},
+        { name: "인지", items: [
+          "눈앞에서 숨긴 장난감을 찾아낸다",
+          "손가락으로 가리키는 곳을 쳐다본다",
+          "까꿍 놀이를 예상하고 먼저 웃거나 찾는다"
+        ]},
+        { name: "언어", items: [
+          "옹알이로 ‘바바바’처럼 긴 소리 묶음을 낸다",
+          "자기 이름을 부르면 돌아본다",
+          "‘안 돼’ 같은 말의 표정과 억양을 알아듣는다"
+        ]},
+        { name: "사회성", items: [
+          "낯선 사람과 익숙한 사람을 구분해 반응이 다르다",
+          "손뼉 치기 같은 동작을 따라 한다",
+          "엄마·아빠가 방을 나가면 찾거나 울어 본다"
+        ]}
+      ]
+    },
+    c4: {
+      label: "18~24개월",
+      note: "18개월부터는 자조 영역이 더해져 6개 영역이에요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "혼자서 안정적으로 걷는다",
+          "걷다가 속도를 내 달리듯 움직인다",
+          "공을 발로 차거나 두 손으로 던진다"
+        ]},
+        { name: "소근육운동", items: [
+          "블록 3개를 쌓는다",
+          "숟가락을 쥐고 스스로 입까지 가져간다",
+          "크레용을 쥐고 종이에 끄적거린다"
+        ]},
+        { name: "인지", items: [
+          "그림책에서 아는 그림을 손가락으로 가리킨다",
+          "신체 부위 2~3곳(눈·코·입)을 가리킨다",
+          "통에 물건을 넣었다 쏟아 내는 놀이를 즐긴다"
+        ]},
+        { name: "언어", items: [
+          "쓰는 단어가 5개 이상이다",
+          "‘엄마 물’처럼 두 단어를 붙여 말한다",
+          "‘공 가져와’ 같은 한 가지 지시를 알아듣고 따른다"
+        ]},
+        { name: "사회성", items: [
+          "이름을 부르면 눈을 맞추거나 돌아본다",
+          "다른 아이 옆에서 함께 논다(각자 놀이도 괜찮아요)",
+          "인형을 안아 주는 흉내를 낸다"
+        ]},
+        { name: "자조", items: [
+          "숟가락으로 스스로 먹으려 한다",
+          "모자나 양말을 벗으려 한다",
+          "손 씻기·양치를 흉내 낸다"
+        ]}
+      ]
+    },
+    c5: {
+      label: "30~36개월",
+      note: "18개월부터는 자조 영역이 더해져 6개 영역이에요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "두 발을 모아 제자리에서 점프한다",
+          "계단을 한 발씩 올라간다(손을 잡아 주면 더 확실해요)",
+          "공을 위로 던지거나 앞으로 차 본다"
+        ]},
+        { name: "소근육운동", items: [
+          "블록 6개 이상을 쌓는다",
+          "크레용으로 위아래 선을 긋는다",
+          "작은 물건을 손끝으로 집어 좁은 구멍에 넣는다"
+        ]},
+        { name: "인지", items: [
+          "빨강·파랑 같은 색 두 가지를 구별한다",
+          "큰 것과 작은 것을 골라낸다",
+          "1~3까지 수를 세는 흉내를 낸다"
+        ]},
+        { name: "언어", items: [
+          "두세 단어를 이어 문장처럼 말한다",
+          "자기 이름을 말한다",
+          "짧은 질문에 말로 대답한다(‘뭐 먹었어?’)"
+        ]},
+        { name: "사회성", items: [
+          "또래 아이에게 관심을 보이고 곁에서 논다",
+          "차례를 기다리는 놀이를 해 본다",
+          "엄마·아빠 흉내를 내는 역할놀이를 한다"
+        ]},
+        { name: "자조", items: [
+          "대소변을 보면 알려 주거나 변기에 앉으려 한다",
+          "컵을 들고 스스로 마신다",
+          "신발이나 바지를 벗으려 한다"
+        ]}
+      ]
+    },
+    c6: {
+      label: "42~48개월",
+      note: "18개월부터는 자조 영역이 더해져 6개 영역이에요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "한 발로 1~2초 서 있다",
+          "세발자전거 페달을 밟아 움직인다",
+          "굴러오는 공을 두 손으로 받는다"
+        ]},
+        { name: "소근육운동", items: [
+          "가위로 종이를 자른다",
+          "동그라미를 흉내 내 그린다",
+          "블록으로 다리나 탑을 만든다"
+        ]},
+        { name: "인지", items: [
+          "네 가지 색을 구별한다",
+          "1부터 10까지 세는 흉내를 낸다",
+          "두 단계 지시를 순서대로 따른다(‘방에 가서 신발 가져와’)"
+        ]},
+        { name: "언어", items: [
+          "3~4단어로 된 문장을 말한다",
+          "‘왜?’라는 질문에 이유를 붙여 대답한다",
+          "짧은 이야기를 듣고 다음에 무슨 일이 생길지 말한다"
+        ]},
+        { name: "사회성", items: [
+          "친구와 역할을 나눠 함께 논다",
+          "간단한 규칙이 있는 놀이를 이해하고 따른다",
+          "차례를 기다렸다가 양보한다"
+        ]},
+        { name: "자조", items: [
+          "숟가락·포크로 혼자 먹는다",
+          "화장실에 혼자 가서 볼일을 본다",
+          "이를 닦으려고 칫솔을 쥐고 흉내 낸다"
+        ]}
+      ]
+    },
+    c7: {
+      label: "54~60개월",
+      note: "18개월부터는 자조 영역이 더해져 6개 영역이에요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "한 발로 5초 정도 서 있다",
+          "계단을 한 발씩 번갈아 내려간다",
+          "공을 튀기며 받거나 자전거를 탄다"
+        ]},
+        { name: "소근육운동", items: [
+          "가위로 직선을 따라 자른다",
+          "사람 그림에 머리와 몸을 나눠 그린다",
+          "글자를 흉내 내 써 본다"
+        ]},
+        { name: "인지", items: [
+          "10까지 수를 세고 개수를 맞춘다",
+          "두 가지 조건을 함께 따져 고른다(‘빨간 큰 공’)",
+          "일이 일어난 순서를 앞뒤로 말한다"
+        ]},
+        { name: "언어", items: [
+          "오늘 있었던 일을 이야기로 풀어 말한다",
+          "4~5단어 문장으로 생각을 표현한다",
+          "이야기를 듣고 줄거리를 말한다"
+        ]},
+        { name: "사회성", items: [
+          "친구와 역할을 정해 함께 놀이를 이어 간다",
+          "놀이 규칙을 지키고, 지키지 않으면 말한다",
+          "화가 나도 말로 표현하려 한다"
+        ]},
+        { name: "자조", items: [
+          "옷을 혼자 입고 단추를 채운다",
+          "화장실을 혼자 다녀오고 마무리한다",
+          "양치를 스스로 하고 마무리는 보호자가 확인해 준다"
+        ]}
+      ]
+    },
+    c8: {
+      label: "66~71개월",
+      note: "18개월부터는 자조 영역이 더해져 6개 영역이에요.",
+      areas: [
+        { name: "대근육운동", items: [
+          "한 발로 10초 정도 서 있거나 한 발로 뛴다",
+          "공을 이어서 튀기며 받는다",
+          "보조바퀴 없이 자전거를 타려고 시도한다"
+        ]},
+        { name: "소근육운동", items: [
+          "가위로 곡선을 따라 자른다",
+          "자기 이름 글자를 따라 쓴다",
+          "그림에 표정·옷 같은 세부를 그려 넣는다"
+        ]},
+        { name: "인지", items: [
+          "20까지 수를 세고 간단한 더하기를 한다",
+          "요일이나 하루의 순서를 이해한다",
+          "그림에서 빠진 것을 찾아 말한다"
+        ]},
+        { name: "언어", items: [
+          "자신의 생각을 조리 있게 이어 말한다",
+          "‘왜냐하면’을 넣어 이유를 설명한다",
+          "이야기를 듣고 질문에 답한다(누가·언제·왜)"
+        ]},
+        { name: "사회성", items: [
+          "친구와 협동해 놀이를 만든다",
+          "이기고 지는 규칙 있는 게임을 한다",
+          "속상한 감정을 말로 풀어낸다"
+        ]},
+        { name: "자조", items: [
+          "씻고 옷 입는 일을 혼자 해낸다",
+          "식사 예절을 지키며 혼자 먹는다",
+          "가방·소지품을 스스로 챙긴다"
+        ]}
+      ]
+    }
+  };
+
+  var OBS = {
+    c1: {
+      label: "14~35일",
+      lead: "1차 검진은 아직 K-DST를 하지 않아요. 대신 이 시기에 꼭 보는 신호만 예·아니오로 확인해 보세요.",
+      items: [
+        "대변 색이 노란색·황금색이다(회색·흰색이 아니다)",
+        "하루에 소변 기저귀가 6장 이상 나올 만큼 먹고 있다",
+        "큰 소리에 놀라거나 반응한다",
+        "앉혀 안으면 눈을 맞추고 엄마 얼굴을 따라본다",
+        "엎드려 놓으면 고개를 잠깐 든다",
+        "신생아 청각선별검사에서 ‘통과’를 받았다"
+      ]
+    },
+    c2: {
+      label: "4~6개월",
+      lead: "2차 검진도 K-DST 대상은 아니에요. 이 시기 발달의 핵심 신호만 예·아니오로 확인해 보세요.",
+      items: [
+        "엎드려 있을 때 팔로 몸을 지탱하며 고개를 든다",
+        "목을 가누고, 세워 안으면 고개가 흔들리지 않는다",
+        "뒤집기를 한다(한 방향이라도 괜찮아요)",
+        "손을 뻗어 장난감을 잡는다",
+        "소리 내 웃고 옹알이를 한다",
+        "큰 소리가 나는 쪽을 쳐다본다"
+      ]
+    }
+  };
+
+  /* ================== 항목별 집콕 발달 놀이 ================== */
+  /* kd: K-DST 영역 이름과 연결 (낮게 나온 영역 바로가기용) */
+  var PLAY = {
+    c1: {
+      label: "14~35일",
+      lead: "K-DST를 하기 전이라 이때는 ‘놀이’보다 짧은 상호작용이 전부예요. 수유 30분 뒤 아이가 기분 좋을 때 1~2분이면 충분해요.",
+      areas: [
+        { icon: "🤸", name: "목 가누기·터미타임", kd: "대근육운동", tips: [
+          { t: "하루 3~5번, 1~2분씩 엎드려 놓기", d: "수유 30분 뒤 단단한 바닥이나 보호자 가슴 위에 엎드려 놓고 눈높이를 맞춰 이름을 불러 주세요. 고개를 들려고 버티는 것만으로 목·등 근육이 자극돼요. 짧게 자주, 싫어하면 바로 그만두면 돼요." },
+          { t: "기저귀 갈 때 다리 굽혔다 펴기", d: "다리를 부드럽게 구부렸다 펴고 발바닥을 살짝 눌러 주세요. 30초만 해도 다리 힘과 몸 감각이 깨어나요." },
+          { t: "잠들면 바로 눕혀 재우기", d: "터미타임은 깨어 있을 때만이에요. 졸리면 반드시 등을 대고 눕혀 재우세요(영아돌연사 예방)." }
+        ]},
+        { icon: "👀", name: "눈 맞추고 따라보기", kd: "사회성", tips: [
+          { t: "20~30cm 거리에서 얼굴 보여 주기", d: "이 시기 시력은 20~30cm예요. 수유할 때 얼굴을 그만큼 가까이 두고 천천히 미소 지어 주세요. 눈을 맞추면 그 자리에서 3초만 더 머물러 주면 돼요." },
+          { t: "흑백 그림 천천히 움직이기", d: "흑백 대비가 강한 카드나 손수건을 얼굴 옆에서 좌우로 천천히 움직여 보세요. 눈이 따라오는지가 포인트예요." },
+          { t: "다가갈 때 이름 먼저 부르기", d: "기저귀 갈러 갈 때도 ‘OO이 엄마 왔어’ 하고 소리를 먼저 내면 소리와 얼굴을 연결하는 연습이 돼요." }
+        ]},
+        { icon: "👂", name: "큰 소리 반응·옹알이", kd: "언어", tips: [
+          { t: "딸랑이를 좌우에서 흔들기", d: "귀에 너무 가까이 대지 말고 30cm 정도 떨어져 좌우·위아래로 흔들며 소리 나는 쪽을 쳐다보는지 봐요." },
+          { t: "아기 소리 따라 하기", d: "아기가 내는 소리와 비슷한 소리를 똑같이 따라 해 주고, 멈추면 3초 기다려 주세요. 첫 ‘주고받기 대화’예요." },
+          { t: "말 걸고 기다리기", d: "수유·목욕할 때 짧게 말을 걸고 기다리면 아기가 소리로 답하려는 시도를 해요." }
+        ]},
+        { icon: "✋", name: "손·발 움직임 깨우기", kd: "소근육운동", tips: [
+          { t: "손가락 쥐여 주기", d: "검지 손가락을 손바닥에 대면 쥐는 반사가 있어요. 쥐면 살짝 당겨 주고 천천히 빼 주세요." },
+          { t: "손바닥 마사지·손 씻기", d: "손 씻기며 엄지로 손바닥을 동그랗게 문질러 주면 감각 자극이 돼요." },
+          { t: "목욕 후 팔·다리 스트레칭", d: "팔을 벌렸다 모으고 다리를 자전거처럼 돌려 주세요. 몸을 알아가는 첫 단계예요." }
+        ]}
+      ]
+    },
+    c2: {
+      label: "4~6개월",
+      lead: "목을 가누고 뒤집기가 시작되는 때예요. 하루 5~10분, 바닥에 같이 누워 놀아 주면 대근육과 소근육이 함께 자라요.",
+      areas: [
+        { icon: "🤸", name: "뒤집기·목 가누기", kd: "대근육운동", tips: [
+          { t: "옆으로 굴러가기 유도", d: "바닥에 누워 있을 때 좋아하는 장난감을 옆·뒤쪽으로 천천히 옮기면 몸을 따라 돌리려고 해요. 엉덩이만 살짝 받쳐 주고 끝까지 굴려 주지는 마세요." },
+          { t: "엎드려 팔로 지탱하기", d: "가슴 아래에 수건을 둥글게 받쳐 주면 고개 들기가 쉬워져요. 하루 3~4번, 3분씩이면 충분해요." },
+          { t: "발 잡고 다리 들기", d: "기저귀 갈 때 발을 잡아 입으로 가져가게 해 주세요. 배와 다리 힘이 같이 붙어요." }
+        ]},
+        { icon: "✋", name: "손 뻗어 잡기", kd: "소근육운동", tips: [
+          { t: "손 닿는 거리에 장난감 두기", d: "딸랑이를 20cm 앞에서 흔들어 손을 뻗게 해 주세요. 잡으면 ‘잡았네!’ 하고 표정으로 크게 반응해 주세요." },
+          { t: "두 손으로 링 잡기", d: "링이나 블록을 두 손으로 마주 잡게 해 주면 양손 협응이 자라요." },
+          { t: "질감·소리 나는 천 탐색", d: "부드러운 천, 까슬한 천, 비닐 소리 나는 천을 손에 쥐여 주세요. 입에 넣으니 깨끗이 빨아 둔 것만 주세요." }
+        ]},
+        { icon: "🗣", name: "옹알이·소리 주고받기", kd: "언어", tips: [
+          { t: "소리 따라 하고 기다리기", d: "‘바바바’ 하면 똑같이 따라 하고 3초 기다려 주세요. 차례가 생기면 아이가 더 많이 소리 내요." },
+          { t: "이름 부르고 반응 보기", d: "2~3m 거리에서 이름을 부르고 돌아보는지 봐요. 소리만 내지 말고 표정과 손짓을 함께해 주세요." },
+          { t: "얼굴 마주 보고 그림책 읽기", d: "짧은 그림책을 얼굴이 보이게 들고 과장된 억양으로 읽어 주세요. 5분이면 충분해요." }
+        ]},
+        { icon: "🙌", name: "낯가림·까꿍", kd: "사회성", tips: [
+          { t: "까꿍 놀이", d: "손이나 수건으로 얼굴을 가렸다 ‘까꿍!’ 하고 보여 주세요. 아기가 먼저 웃으면 한 번 더 해 주면 돼요." },
+          { t: "거울 앞에서 이름 부르기", d: "아기를 안고 거울을 보며 ‘OO이 여기 있네’ 하고 말 걸어 주세요." },
+          { t: "낯선 사람은 품에서 천천히", d: "낯가림은 정상 발달이에요. 무리하게 안기지 말고 보호자 품에 안은 채 2~3분 적응하게 해 주세요." }
+        ]}
+      ]
+    },
+    c3: {
+      label: "9~12개월",
+      lead: "K-DST가 시작되는 차수예요. ‘잡고 서기’와 ‘집게잡기’가 폭발하는 때라, 바닥에 앉아 10분 같이 노는 것만으로도 자극이 돼요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "쿠션 장애물 넘기", d: "바닥에 쿠션 2~3개를 늘어놓고 반대편에 좋아하는 장난감을 두세요. 기어서 넘어오는 동안 팔·다리·몸통 힘이 다 붙어요." },
+          { t: "소파 짚고 옆으로 걷기", d: "소파나 낮은 탁자를 짚고 서면 장난감을 조금씩 옆으로 옮겨 두 발짝씩 걷게 해 주세요. 손은 잡지 말고 뒤에서 대기해 주세요." },
+          { t: "무릎 태우고 통통", d: "보호자 무릎에 앉혀 다리를 살짝 올렸다 내리며 ‘통통’ 놀이를 하면 앉은 자세에서 중심 잡는 연습이 돼요." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "떡뻥·작은 간식 집게잡기", d: "엄지와 검지로 집어 먹는 연습이에요. 손을 씻기고 작은 조각을 접시에 담아 스스로 집게 해 주세요." },
+          { t: "컵 포개기·넣고 빼기", d: "플라스틱 컵 3개를 포개 보게 하고, 통에 블록을 넣었다 쏟아 내게 해 주세요." },
+          { t: "휴지 뽑기·구멍 넣기", d: "빈 티슈 상자에 천 조각을 넣어 두면 뽑아 내는 재미에 손끝 힘이 자라요. 삼킬 만한 작은 물건은 치워 주세요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "숨긴 장난감 찾기", d: "수건 밑에 장난감을 숨기고 ‘어디 갔지?’ 하고 물어보세요. 기억하고 찾아내는 힘이에요." },
+          { t: "가리키는 곳 같이 보기", d: "아이가 손가락으로 가리키면 그 방향을 같이 보고 이름을 말해 주세요. ‘같이 보기’가 인지와 언어를 함께 키워요." },
+          { t: "그림책에서 그림 찾기", d: "‘강아지 어디 있지?’ 하고 묻고 아기가 가리키면 크게 반응해 주세요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "옹알이에 맞장구치기", d: "아이가 ‘바바바’ 하면 똑같이 따라 하고, 멈추면 기다려 주세요. 대화 차례를 배워요." },
+          { t: "사물 이름 붙여 주기", d: "‘맘마’, ‘까까’, ‘멍멍’처럼 쉬운 소리로 이름을 붙여 주고 같은 상황에서 반복해 주세요." },
+          { t: "표정·억양으로 ‘안 돼’", d: "위험한 것에는 낮은 목소리와 단호한 표정으로 ‘안 돼’를 짧게 말해 주세요. 말보다 표정을 먼저 알아들어요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "손뼉·빠이빠이 따라 하기", d: "마주 앉아 손뼉을 치고 ‘짝짝’ 하면 따라 해요. 동작 모방이 사회성의 시작이에요." },
+          { t: "나갔다 들어오는 까꿍", d: "‘엄마 다녀올게’ 하고 문 밖으로 나갔다 3초 만에 다시 들어오기. 떨어져도 돌아온다는 걸 몸으로 배워요." },
+          { t: "낯가림은 품에서 천천히", d: "낯선 사람 앞에서 울면 무리하게 안기지 말고 품에 안은 채 2~3분 지켜보게 해 주세요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", kdLabel: "18개월부터 검사 시작", tips: [
+          { t: "컵으로 물 마시기", d: "작은 컵에 물을 조금만 따라 손을 잡고 입으로 가져가게 해 주세요. 흘려도 괜찮아요." },
+          { t: "숟가락 쥐여 주기", d: "보호자 숟가락과 아이 숟가락을 하나씩. 아이 손에 쥐여 스스로 입까지 가게 해 주세요." },
+          { t: "양말·모자 벗기 놀이", d: "‘벗어 볼까?’ 하고 양말 끝을 살짝 벗겨 주면 스스로 벗기 시작해요." }
+        ]}
+      ]
+    },
+    c4: {
+      label: "18~24개월",
+      lead: "걷고 달리기 시작하고 단어가 늘어나는 때예요. 하루 15분, 아이가 고른 놀이를 같이 해 주는 게 가장 좋은 자극이에요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "공 차기·던지기", d: "부드러운 공을 벽에 대고 발로 차고, 두 손으로 던지게 해 주세요. 굴러간 공을 따라 달리면 달리기 연습도 돼요." },
+          { t: "계단 한 칸씩 오르기", d: "손을 잡고 ‘하나, 둘’ 세며 한 발씩 오르세요. 내려올 때는 보호자가 아래에서 받아 주세요." },
+          { t: "베개 징검다리 걷기", d: "바닥에 베개를 늘어놓고 위를 걸어 보게 해 주세요. 균형 감각이 자라요." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "블록 3개 쌓기", d: "큰 블록을 쌓아 보게 하고 무너뜨리는 것도 놀이예요. ‘더 높이!’ 하고 같이 기뻐해 주세요." },
+          { t: "크레용 끄적이기", d: "큰 종이에 굵은 크레용으로 마음껏 긋게 해 주세요. 무엇을 그렸는지 물어보면 말이 늘어요." },
+          { t: "병뚜껑 열고 닫기", d: "빈 통의 뚜껑을 돌려 열고 닫기. 손목을 돌리는 힘이 자라요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "그림책 그림 가리키기", d: "‘사과 어디?’, ‘신발 어디?’ 하고 물어보세요. 아는 그림이 늘면 말도 같이 늘어요." },
+          { t: "신체 부위 짚기", d: "눈·코·입을 짚으며 ‘코는 어디?’ 놀이를 해 주세요. 거울 앞에서 하면 더 재미있어요." },
+          { t: "같은 것 짝짓기", d: "같은 공 두 개, 같은 컵 두 개를 골라 보게 해 주세요. 분류의 시작이에요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "말 끝을 받아 문장으로", d: "아이가 ‘물’ 하면 ‘물 마시고 싶구나’ 하고 한 단어 더 붙여 되돌려 주세요." },
+          { t: "두 단어 붙이기", d: "‘엄마 물’, ‘까까 줘’처럼 두 단어를 붙여 말해 주고 따라 하게 해 주세요." },
+          { t: "같은 동요 매일 반복", d: "한 곡을 매일 같이 부르면 곧 따라 부르기 시작해요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "옆에서 각자 놀이", d: "또래 옆에서 각자 노는 것만으로도 사회성이에요. 억지로 같이 놀게 하지 마세요." },
+          { t: "인형 돌보기 흉내", d: "인형을 안아 주고 밥을 먹이는 흉내를 같이 내 보세요." },
+          { t: "이름 부르고 눈 맞추기", d: "부르면 눈을 맞추는 연습을 해 주세요. 무언가를 들고 있을 때 부르면 반응이 더 잘 와요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", tips: [
+          { t: "숟가락 스스로", d: "흘려도 그냥 두고 한 번은 스스로 먹게 해 주세요. 숟가락은 짧고 손잡이가 두꺼운 것이 좋아요." },
+          { t: "양말·모자 벗기", d: "‘벗어 볼까?’ 하고 스스로 벗게 해 주세요. 신발 벗기도 함께요." },
+          { t: "손 씻기·양치 흉내", d: "비누 거품 만지기부터 시작해요. 양치는 아이가 먼저, 마무리는 보호자가 해 주세요." }
+        ]}
+      ]
+    },
+    c5: {
+      label: "30~36개월",
+      lead: "두세 단어로 말하고 뛰는 때예요. ‘왜?’가 많아지는 시기라 질문에 짧게라도 답해 주는 것만으로 언어가 자라요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "제자리 점프 놀이", d: "바닥에 테이프나 신발로 선을 표시하고 ‘여기서 여기로’ 점프해요. 두 발 모아 뛰기를 반복하면 돼요." },
+          { t: "계단 한 발씩 오르기", d: "손을 잡고 한 발씩 오르세요. ‘하나, 둘’ 소리를 붙여 주면 수 세기도 같이 돼요." },
+          { t: "베개·쿠션 점프", d: "낮은 쿠션 위에서 뛰어내리기. 착지할 때 무릎을 굽히게 해 주세요." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "블록 6개 탑 쌓기", d: "높이 쌓기와 무너뜨리기를 반복해요. 색을 말해 주며 쌓으면 색 이름도 배워요." },
+          { t: "위아래 선 긋기", d: "크레용으로 위에서 아래로 긋기. ‘비가 내려요’ 하며 놀이로 만들어 주세요." },
+          { t: "스티커 붙이고 떼기", d: "큰 스티커를 종이에 붙이고 떼기. 손끝 조절이 자라요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "색 두 가지 구별", d: "빨강·파랑 공을 나눠 담기. ‘빨간 공 주세요’처럼 부탁해 보세요." },
+          { t: "큰 것·작은 것 고르기", d: "같은 물건의 큰 것과 작은 것을 나란히 두고 ‘큰 것’을 골라 보게 해 주세요." },
+          { t: "1~3 세기", d: "계단을 오르며 ‘하나, 둘, 셋’. 손가락으로 짚어 가며 세면 더 좋아요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "질문하고 3초 기다리기", d: "‘뭐 먹었어?’ 하고 3초는 기다려 주세요. 대답이 나오면 그대로 받아 문장으로 만들어 주세요." },
+          { t: "이름·나이 말하기", d: "거울을 보며 ‘OO이 이름은?’ 놀이를 해 주세요. 매일 물어보면 곧 스스로 말해요." },
+          { t: "책 읽고 다음 장 예상하기", d: "그림을 보고 ‘다음엔 누가 나올까?’ 하고 물어보세요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "차례 기다리기", d: "공 주고받기처럼 짧은 차례 놀이부터 시작해요. ‘이번엔 엄마’ 하고 말로 알려 주세요." },
+          { t: "역할놀이", d: "엄마·아빠 흉내, 병원놀이를 같이 해 주세요. 아이가 상황을 만들어 가게 두는 게 포인트예요." },
+          { t: "감정에 이름 붙여 주기", d: "화날 때 ‘속상했구나’ 하고 말해 주면 자기 감정을 말로 표현하게 돼요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", tips: [
+          { t: "대소변 알려 주기", d: "기저귀가 젖었을 때 ‘쉬 했구나’ 하고 말해 주세요. 변기는 놀이처럼 앉아 보기부터 시작해요." },
+          { t: "컵으로 마시기", d: "뚜껑 없는 컵에 조금씩 따라 두 손으로 잡게 해 주세요." },
+          { t: "바지·신발 벗기", d: "입히는 것보다 벗기는 게 먼저 쉬워요. ‘벗어 볼까?’ 하고 스스로 해 보게 해 주세요." }
+        ]}
+      ]
+    },
+    c6: {
+      label: "42~48개월",
+      lead: "이야기가 길어지고 친구와 노는 게 시작되는 때예요. ‘왜?’ 질문에 답해 주고, 가위·블록으로 손을 써 주세요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "한 발 서기·한 발 뛰기", d: "‘홍학처럼’ 한 발로 1~2초 서기. 세며 놀이로 만들면 금방 늘어요." },
+          { t: "세발자전거·킥보드", d: "페달 밟기 연습을 해 주세요. 안전모는 꼭 쓰고 해요." },
+          { t: "공 튀기며 받기", d: "큰 공을 바닥에 튀겨 두 손으로 받기. 못 받아도 웃으며 반복해 주세요." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "가위로 한 번 자르기", d: "얇은 종이를 길게 잘라 한 번에 싹둑. 어린이용 둥근 가위로 해 주세요." },
+          { t: "동그라미 그리기", d: "큰 동그라미를 따라 그려 보기. ‘해를 그려 볼까?’ 하면 더 좋아해요." },
+          { t: "블록 다리 만들기", d: "블록 두 개를 세우고 위에 하나를 얹어 문을 만들어 주세요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "네 가지 색 구별", d: "색 블록을 같은 색 상자에 나눠 담기." },
+          { t: "1~10 세기", d: "계단·과자를 손가락으로 짚어 가며 세요. 개수와 이름이 연결돼요." },
+          { t: "두 단계 지시 따르기", d: "‘방에 가서 신발 가져와’처럼 두 단계. 처음엔 한 단계로 시작해 늘려 가세요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "3~4단어 문장으로 늘려 주기", d: "아이 말을 한 단어 더 붙여 되돌려 주세요. ‘공 줘’ → ‘빨간 공 줘’." },
+          { t: "‘왜?’에 이유 붙여 답하기", d: "같은 질문이 반복돼도 짧게 이유를 붙여 답해 주세요." },
+          { t: "이야기 다음 예상하기", d: "책을 읽다 ‘이 다음엔 어떻게 될까?’ 하고 멈춰 물어보세요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "역할 나눠 놀이", d: "병원놀이에서 의사·환자 역할을 정해 보세요. 역할을 바꿔도 해 봐요." },
+          { t: "규칙 있는 놀이", d: "숨바꼭질·보드게임으로 순서를 기다리는 연습을 해 주세요." },
+          { t: "친구에게 먼저 말 걸기", d: "‘같이 놀까?’ 한마디를 집에서 연습해 보세요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", tips: [
+          { t: "숟가락·포크 쓰기", d: "포크로 찍어 먹기를 연습해요. 흘려도 괜찮다고 말해 주세요." },
+          { t: "화장실 혼자 가기", d: "문을 닫고 혼자 볼일 보기. 닦는 건 아직 도와주세요." },
+          { t: "칫솔 쥐고 스스로 닦기", d: "아이가 먼저 닦고 보호자가 마무리해 주세요." }
+        ]}
+      ]
+    },
+    c7: {
+      label: "54~60개월",
+      lead: "이야기를 하고 규칙을 이해하는 때예요. 초등 준비의 시작이라 ‘스스로 해 보기’를 조금씩 늘려 주세요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "한 발로 5초 서기", d: "한 발 서기 대결을 해 보세요. 양발을 번갈아 하면 균형이 고루 자라요." },
+          { t: "계단 번갈아 내려가기", d: "한 발씩 번갈아 내려가기. 손은 꼭 잡아 주세요." },
+          { t: "자전거·줄넘기 시도", d: "보조바퀴 자전거, 줄넘기 한 번씩. 잘돼도 안 돼도 재미로 끝내 주세요." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "가위로 직선 자르기", d: "직선을 그린 종이를 따라 자르기. 선을 따라가는 것만으로 손 조절이 늘어요." },
+          { t: "사람 그림 그리기", d: "머리·몸·팔·다리 순서로 그려 보기. ‘팔은 어디에 붙을까?’ 물어보세요." },
+          { t: "글자 흉내 내기", d: "자기 이름을 따라 써 보기. 순서보다 재미가 먼저예요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "10까지 세고 개수 맞추기", d: "과자 10개를 세어 접시에 담기. 개수와 숫자가 연결돼요." },
+          { t: "두 조건 함께 고르기", d: "‘빨간 큰 공’처럼 두 가지를 함께 말해 주세요." },
+          { t: "일어난 순서 말하기", d: "아침에 뭘 했는지 순서대로 이야기하게 해 주세요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "오늘 있었던 일 이야기", d: "저녁에 ‘오늘 뭐 했어?’ 묻고 끝까지 들어 주세요." },
+          { t: "4~5단어 문장", d: "아이 문장을 한 번 더 길게 되돌려 주세요." },
+          { t: "‘왜냐하면’ 붙이기", d: "‘왜 그랬어?’ 하고 물어 이유를 붙여 말하게 해 주세요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "역할 정해 놀이 이어 가기", d: "놀이를 10분 이상 이어 가게 해 보세요. 중간에 역할을 바꿔도 좋아요." },
+          { t: "규칙 지키고 말하기", d: "규칙을 어겼을 때 ‘이건 규칙이야’ 하고 말로 알려 주세요." },
+          { t: "화난 감정 말로 풀기", d: "화날 때 ‘화나’라고 말하게 해 주세요. 대신 때리지는 않기로 약속해요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", tips: [
+          { t: "옷 입고 단추 채우기", d: "큰 단추부터. 아침에 5분 여유를 두고 기다려 주세요." },
+          { t: "화장실 혼자 마무리", d: "닦기·변기 물 내리기까지 스스로." },
+          { t: "양치 스스로", d: "스스로 닦고 보호자는 확인만 해 주세요." }
+        ]}
+      ]
+    },
+    c8: {
+      label: "66~71개월",
+      lead: "취학 전 마지막 차수예요. 한자리에 앉기, 스스로 챙기기, 생각을 말로 표현하기를 놀이로 연습해 주세요.",
+      areas: [
+        { icon: "🤸", name: "대근육", kd: "대근육운동", tips: [
+          { t: "한 발로 10초·한 발 뛰기", d: "한 발로 뛰며 ‘몇 걸음’ 세기. 양발 번갈아 해 주세요." },
+          { t: "공 이어서 튀기기", d: "바닥에 튀겨 연속으로 받기. 횟수를 세면 더 재미있어요." },
+          { t: "자전거·줄넘기", d: "보조바퀴 없이 시도해 보기, 줄넘기 1~2회." }
+        ]},
+        { icon: "✋", name: "소근육", kd: "소근육운동", tips: [
+          { t: "가위로 곡선 자르기", d: "구불구불한 선을 따라 자르기. 직선보다 손목을 돌려야 해서 더 자극이 돼요." },
+          { t: "이름 따라 쓰기", d: "점선 이름을 따라 쓰기. 바른 자세로 앉는 것부터 같이 해 주세요." },
+          { t: "그림에 세부 그리기", d: "표정·옷·배경을 더 그려 보게 해 주세요." }
+        ]},
+        { icon: "🧩", name: "인지", kd: "인지", tips: [
+          { t: "20까지 세기·한 자릿수 더하기", d: "손가락과 블록으로 ‘3 더하기 2’를 눈으로 보여 주세요." },
+          { t: "요일·하루의 순서", d: "달력에 그림을 붙이며 오늘·내일을 짚어 주세요." },
+          { t: "빠진 것 찾기", d: "그림에서 빠진 부분을 찾아 말하게 해 주세요." }
+        ]},
+        { icon: "🗣", name: "언어", kd: "언어", tips: [
+          { t: "생각 조리 있게 말하기", d: "‘네 생각은 어때?’ 하고 묻고 이유까지 들어 주세요." },
+          { t: "‘왜냐하면’으로 설명하기", d: "규칙을 왜 지켜야 하는지 아이가 설명해 보게 해 주세요." },
+          { t: "이야기 듣고 답하기", d: "짧은 이야기를 들려주고 누가·언제·왜를 물어보세요." }
+        ]},
+        { icon: "🙌", name: "사회성", kd: "사회성", tips: [
+          { t: "협동 놀이", d: "블록으로 함께 성을 쌓기. 역할을 나눠야 완성되게 해 주세요." },
+          { t: "이기고 지는 게임", d: "보드게임을 해 보세요. 지면 아쉬워해도 괜찮다고 말해 주세요." },
+          { t: "속상한 감정 말로 풀기", d: "속상한 일을 말로 설명하게 해 주세요." }
+        ]},
+        { icon: "🧦", name: "자조", kd: "자조", tips: [
+          { t: "씻고 옷 입기", d: "혼자 씻고 입기. 준비물만 미리 꺼내 두고 기다려 주세요." },
+          { t: "식사 예절", d: "앉아서 먹기, 젓가락 도전. 한 가지씩만 목표로 해요." },
+          { t: "가방 스스로 챙기기", d: "다음 날 준비물을 그림 목록으로 붙여 두고 체크하게 해 주세요." }
+        ]}
+      ]
+    }
+  };
+
+  var VERDICT = {
+    fast: { t: "또래보다 조금 빠른 흐름이에요", d: "체크한 항목은 또래 아이들보다 앞선 편이에요. 지금 하던 놀이와 말 걸기를 그대로 이어 가면 돼요." },
+    ok: { t: "또래 흐름이에요", d: "또래 아이들과 비슷한 범위예요. 지금처럼 놀이와 상호작용을 이어 가고, 검진 때 의사 선생님께 한 번 더 확인하면 돼요." },
+    watch: { t: "조금 지켜보면 좋아요", d: "일부 영역이 또래보다 늦은 편으로 체크됐어요. 그 영역 놀이를 조금 늘려 보고, 검진 때 이 화면을 보여 주면서 ‘추적 확인이 필요할까요?’ 하고 물어보세요." },
+    deep: { t: "소아과 상담을 권해요", d: "일부 영역에서 또래보다 많이 늦은 편으로 체크됐어요. 검진 때 반드시 의사 선생님께 말씀하시고, 필요하면 ‘심화평가 권고’와 발달 정밀검사비 지원까지 함께 상담받으세요." }
+  };
+
+  function levelOf(avg) {
+    if (avg >= 2.5) return { key: "fast", label: "빠른 편" };
+    if (avg >= 1.7) return { key: "ok", label: "또래 흐름" };
+    if (avg >= 1.0) return { key: "watch", label: "지켜보기" };
+    return { key: "deep", label: "상담 권장" };
+  }
+
+  /* ================== 항목별 집콕 발달 놀이 ================== */
+
+  /* 받침에 따라 ‘이/가’ */
+  function ega(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return "가";
+    return (c - 0xAC00) % 28 > 0 ? "이" : "가";
+  }
+
+  function playIdx(id, kdName) {
+    var p = PLAY[id];
+    if (!p) return -1;
+    for (var i = 0; i < p.areas.length; i++) {
+      if (p.areas[i].kd === kdName) return i;
+    }
+    return -1;
+  }
+
+  /* 자가점검에서 ‘지켜보기/상담 권장’으로 나온 영역 = 놀이 우선 추천 */
+  function lowPlayAreas(id) {
+    if (!KDST[id] || !PLAY[id]) return [];
+    var res = kdstScore(id);
+    var out = [];
+    res.areas.forEach(function (a) {
+      if (a.avg === null || a.n < 2 || a.avg >= 1.7) return;
+      var idx = playIdx(id, a.name);
+      if (idx < 0) return;
+      out.push({ idx: idx, name: PLAY[id].areas[idx].name, kd: a.name, avg: a.avg, s: a.s, max: a.n * 3 });
+    });
+    out.sort(function (x, y) { return x.avg - y.avg; });
+    return out;
+  }
+
+  function playPriorityHtml(id) {
+    var low = lowPlayAreas(id);
+    if (!low.length) return "";
+    var top = low[0];
+    var h = '<b>이 항목부터 같이 놀아보세요</b>';
+    h += '자가점검에서 <em class="pp-area">' + top.name + ega(top.name) + '</em> ' + top.s + ' / ' + top.max + '점으로 가장 낮게 나왔어요. 오늘은 아래 놀이 중 한 가지부터 해 보세요.';
+    h += '<div class="pp-btns">';
+    low.slice(0, 2).forEach(function (l) {
+      h += '<button type="button" class="pp-btn" data-play-open="' + l.idx + '">🧸 ' + l.name + ' 놀이 펼치기</button>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function playCardHtml(id) {
+    var spec = PLAY[id];
+    if (!spec) return "";
+    var st = playState[id] || (playState[id] = { open: {} });
+    var low = lowPlayAreas(id);
+    var h = '<div class="play" id="playGuide">';
+    h += '<div class="play-head"><b>🧸 이 시기 집콕 발달 놀이</b><span class="play-tag">' + spec.label + '</span></div>';
+    h += '<p class="play-lead">' + spec.lead + '</p>';
+    h += '<div class="play-pri" id="playPriority"' + (low.length ? '' : ' hidden') + '>' + playPriorityHtml(id) + '</div>';
+    h += '<p class="play-hint">궁금한 항목을 누르면 집에서 바로 해볼 놀이 2~3가지가 펼쳐져요. 점수를 매기지 않아도 볼 수 있어요.</p>';
+    h += '<div class="play-list">';
+    spec.areas.forEach(function (a, i) {
+      var open = !!st.open[i];
+      h += '<div class="play-item' + (open ? ' open' : '') + '" data-play-item="' + i + '">';
+      h += '<button type="button" class="play-btn" data-play-toggle="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="playBody' + i + '">';
+      h += '<span class="pi" aria-hidden="true">' + a.icon + '</span>';
+      h += '<span class="pn">' + a.name + (a.kdLabel ? '<em class="play-sub">' + a.kdLabel + '</em>' : '') + '</span>';
+      h += '<span class="pc">' + a.tips.length + '가지</span><span class="pa" aria-hidden="true">⌄</span>';
+      h += '</button>';
+      h += '<div class="play-body" id="playBody' + i + '"' + (open ? '' : ' hidden') + '><ul class="play-tips">';
+      a.tips.forEach(function (t) {
+        h += '<li><b>' + t.t + '</b><span>' + t.d + '</span></li>';
+      });
+      h += '</ul></div></div>';
+    });
+    h += '</div>';
+    h += '<p class="play-foot">놀이는 아이가 싫어하면 바로 멈춰 주세요. 이 가이드는 가정에서 해볼 수 있는 참고용 발달 자극이지, 진단이나 치료 지시가 아니에요.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderPlayPriority(id) {
+    var box = document.getElementById("playPriority");
+    if (!box) return;
+    var low = lowPlayAreas(id);
+    box.innerHTML = playPriorityHtml(id);
+    if (low.length) box.removeAttribute("hidden");
+    else box.setAttribute("hidden", "");
+  }
+
+  function openPlayArea(id, idx) {
+    var item = document.querySelector('#playGuide .play-item[data-play-item="' + idx + '"]');
+    if (!item) return;
+    var st = playState[id] || (playState[id] = { open: {} });
+    st.open[idx] = true;
+    var btn = item.querySelector(".play-btn");
+    var body = item.querySelector(".play-body");
+    item.classList.add("open");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    if (body) body.removeAttribute("hidden");
+    if (item.scrollIntoView) item.scrollIntoView({ behavior: "smooth", block: "center" });
+    item.classList.add("flash");
+    setTimeout(function () { item.classList.remove("flash"); }, 1400);
+  }
+
+  function kdstScore(id) {
+    var spec = KDST[id];
+    var st = kdstAns[id] || {};
+    var areas = [], sum = 0, answered = 0, count = 0;
+    spec.areas.forEach(function (a, ai) {
+      var s = 0, n = 0;
+      a.items.forEach(function (t, ii) {
+        count++;
+        var v = st[ai + "-" + ii];
+        if (typeof v === "number") { s += v; n++; }
+      });
+      sum += s; answered += n;
+      areas.push({ name: a.name, s: s, n: n, len: a.items.length, avg: n ? s / n : null });
+    });
+    return { areas: areas, sum: sum, answered: answered, count: count };
+  }
+
+  function kdstResultHtml(id) {
+    var res = kdstScore(id);
+    var rows = "", worst = null, bestAvg = null;
+    res.areas.forEach(function (a) {
+      var lv = a.avg === null ? null : levelOf(a.avg);
+      if (a.avg !== null && (bestAvg === null || a.avg > bestAvg)) bestAvg = a.avg;
+      if (lv && a.n >= 2 && (!worst || a.avg < worst.avg)) {
+        worst = { avg: a.avg, lv: lv, name: a.name, s: a.s, max: a.n * 3 };
+      }
+      var pIdx = (lv && (lv.key === "watch" || lv.key === "deep")) ? playIdx(id, a.name) : -1;
+      rows += '<div class="kd-row' + (lv ? " " + lv.key : "") + '">' +
+        '<div class="rl"><span class="rn">' + a.name + (lv ? ' <em class="lt ' + lv.key + '">' + lv.label + '</em>' : "") + '</span>' +
+        '<span class="rs">' + (a.n ? a.s + " / " + (a.n * 3) : "—") + '</span></div>' +
+        '<div class="kd-bar"><i style="width:' + (a.avg === null ? 0 : Math.round(a.avg / 3 * 100)) + '%"></i></div>' +
+        (pIdx >= 0 ? '<div class="kd-mini-row"><button type="button" class="kd-mini" data-play-open="' + pIdx + '">🧸 이 영역 집콕 놀이 보기</button></div>' : "") +
+        '</div>';
+    });
+
+    var h = '<div class="kd-score-row"><div class="kd-total">참고 총점 <strong>' + res.sum + '</strong> / ' + (res.answered * 3) + '점</div>' +
+      '<div class="kd-cnt">' + res.answered + ' / ' + res.count + '문항</div></div>';
+    h += rows;
+
+    if (res.answered === 0) {
+      h += '<div class="kd-verdict plain"><b>문항을 누르면 바로 채점돼요</b>영역별 점수와 환산 결과가 이 자리에서 실시간으로 바뀌어요. 평소에 안 해 본 행동은 아이에게 직접 시켜 본 뒤 눌러 주세요.</div>';
+    } else if (!worst) {
+      h += '<div class="kd-verdict plain"><b>조금 더 체크해 주세요</b>영역마다 2문항 이상 체크하면 환산 결과가 나와요. 지금은 ' + res.answered + '문항을 체크했어요.</div>';
+    } else {
+      var v = VERDICT[worst.lv.key];
+      var showWorst = worst.avg < bestAvg || worst.lv.key === "watch" || worst.lv.key === "deep";
+      h += '<div class="kd-verdict' + (worst.lv.key === "watch" || worst.lv.key === "deep" ? " " + worst.lv.key : "") + '">' +
+        '<b>' + v.t + '</b>' + v.d;
+      if (showWorst) {
+        h += '<span class="kd-worst">가장 낮게 나온 영역 · ' + worst.name + ' ' + worst.s + ' / ' + worst.max + '점</span>';
+      }
+      if (res.answered < res.count) {
+        h += '<span class="kd-worst">아직 ' + (res.count - res.answered) + '문항이 남았어요. 다 체크하면 결과가 더 정확해져요.</span>';
+      }
+      var wp = (worst.lv.key === "watch" || worst.lv.key === "deep") ? playIdx(id, worst.name) : -1;
+      if (wp >= 0 && PLAY[id]) {
+        h += '<button type="button" class="kd-play" data-play-open="' + wp + '">🧸 ' + PLAY[id].areas[wp].name + ' 집콕 놀이 보기</button>';
+      }
+      h += '</div>';
+    }
+
+    h += '<p class="kd-note">실제 K-DST는 영역마다 8문항을 0~3점으로 채점하고, 영역별 총점을 월령별 절단점(–2·–1·+1 표준편차)과 비교해 판정해요. 위 문항은 그 흐름을 부모 눈높이로 다시 쓴 것이라 공식 점수와 그대로 비교할 수는 없어요.</p>';
+    h += '<p class="kd-warn">본 점수는 공식 K-DST 절단점을 대체하지 않는 대기실 참고용 자가점검이며, 최종 판정은 소아과 검진 결과지를 따릅니다.</p>';
+    return h;
+  }
+
+  function kdstCardHtml(id) {
+    var spec = KDST[id];
+    var st = kdstAns[id] || {};
+    var h = '<div class="kdst">';
+    h += '<div class="kd-head"><b>🧠 발달 자가점검 &amp; 점수 환산</b><span class="kd-tag">' + spec.label + '</span></div>';
+    h += '<p class="kd-lead">이 시기 K-DST가 보는 핵심 발달을 부모 눈높이 문항으로 다시 썼어요. 실제 검사지는 영역마다 8문항이지만, 대기실에서 3분 안에 볼 수 있도록 <b>영역마다 3문항</b>만 골랐어요. ' + spec.note + ' 평소에 안 해 본 행동은 직접 시켜 본 뒤 눌러 주세요.</p>';
+    spec.areas.forEach(function (a, ai) {
+      h += '<div class="kd-area"><div class="kd-aname">' + a.name + '<small>' + a.items.length + '문항</small></div>';
+      a.items.forEach(function (t, ii) {
+        var cur = st[ai + "-" + ii];
+        var pick = typeof cur === "number" ? KD_OPTS[cur].t + " " + KD_OPTS[cur].p : "";
+        h += '<div class="kd-item" data-pick="' + pick + '"><p class="kd-q">' + t + '</p><div class="kd-opts" role="group" aria-label="' + a.name + ' ' + (ii + 1) + '번 문항">';
+        KD_OPTS.forEach(function (o) {
+          h += '<button type="button" class="kd-opt" data-kd="' + o.v + '" data-kv="' + o.v + '" data-ai="' + ai + '" data-ii="' + ii + '" aria-pressed="' +
+            (cur === o.v ? "true" : "false") + '">' + o.t + '<b>' + o.p + '</b></button>';
+        });
+        h += '</div></div>';
+      });
+      h += '</div>';
+    });
+    h += '<div class="kd-res" id="kdstOut">' + kdstResultHtml(id) + '</div>';
+    h += '<div class="kd-actions"><button type="button" class="kd-reset" data-kd-reset="1">자가점검 초기화</button></div>';
+    h += pdfCtaHtml(id, "kdst");
+    h += '</div>';
+    return h;
+  }
+
+  function obsResultHtml(id) {
+    var o = OBS[id];
+    var st = obsAns[id] || {};
+    var yes = 0, no = [], answered = 0;
+    o.items.forEach(function (t, i) {
+      var v = st[i];
+      if (v === "yes") { answered++; yes++; }
+      else if (v === "no") { answered++; no.push({ i: i, t: t }); }
+    });
+    var total = o.items.length;
+    var h = '<div class="kd-score-row"><div class="kd-total">예 <strong>' + yes + '</strong> / ' + total + '개</div>' +
+      '<div class="kd-cnt">' + answered + ' / ' + total + '문항</div></div>';
+    if (answered === 0) {
+      h += '<div class="kd-verdict plain"><b>하나씩 눌러 보세요</b>모두 ‘예’면 안심, ‘아니오’가 있으면 검진 때 꼭 말씀하도록 정리해 드려요.</div>';
+    } else if (answered < total) {
+      h += '<div class="kd-verdict plain"><b>' + (total - answered) + '문항 남았어요</b>남은 항목까지 체크하면 결과를 정리해 드려요.' +
+        (no.length ? '<span class="kd-worst">지금까지 ‘아니오’ · ' + no.length + '개</span>' : "") + '</div>';
+    } else if (no.length === 0) {
+      h += '<div class="kd-verdict"><b>이 시기 핵심 신호는 모두 잘 보여요</b>체크한 항목이 모두 ‘예’예요. 다음 검진 때도 이대로 확인하면 돼요. 집에서 아이와 눈을 맞추고 이야기 걸어 주는 것만으로 충분해요.</div>';
+    } else {
+      h += '<div class="kd-verdict watch"><b>진료 때 꼭 말씀하세요</b>‘아니오’로 체크한 항목이 ' + no.length + '개 있어요. 아래 항목을 의사 선생님께 그대로 보여 주세요.' +
+        no.map(function (n) { return '<span class="kd-worst">' + (n.i + 1) + '. ' + n.t + '</span>'; }).join("") +
+        '<span class="kd-worst">검진 결과지와 함께 이 화면을 보여 주면 상담이 빨라져요.</span></div>';
+    }
+    h += '<p class="kd-warn">관찰 체크는 의학적 판정이 아니에요. 아이마다 속도가 다르니 걱정되는 점은 검진 때 의사 선생님께 확인해 주세요.</p>';
+    return h;
+  }
+
+  function obsCardHtml(id) {
+    var o = OBS[id];
+    var st = obsAns[id] || {};
+    var h = '<div class="kdst obs">';
+    h += '<div class="kd-head"><b>👶 이 시기 핵심 관찰 체크</b><span class="kd-tag">' + o.label + '</span></div>';
+    h += '<p class="kd-lead">' + o.lead + '</p>';
+    o.items.forEach(function (t, i) {
+      var cur = st[i];
+      var pick = (cur === "yes" ? "예" : (cur === "no" ? "아니오" : ""));
+      h += '<div class="obs-item" data-pick="' + pick + '"><p class="kd-q"><span class="on">' + (i + 1) + '</span>' + t + '</p><div class="obs-opts" role="group" aria-label="관찰 체크 ' + (i + 1) + '번">' +
+        '<button type="button" class="obs-opt" data-obs="' + i + '" data-v="yes" aria-pressed="' + (cur === "yes" ? "true" : "false") + '">예</button>' +
+        '<button type="button" class="obs-opt" data-obs="' + i + '" data-v="no" aria-pressed="' + (cur === "no" ? "true" : "false") + '">아니오</button>' +
+        '</div></div>';
+    });
+    h += '<div class="kd-res" id="obsOut">' + obsResultHtml(id) + '</div>';
+    h += '<div class="kd-actions"><button type="button" class="kd-reset" data-obs-reset="1">관찰 체크 초기화</button></div>';
+    h += pdfCtaHtml(id, "obs");
+    h += '</div>';
+    return h;
+  }
+
+  function onDetailClick(e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest("button") : null;
+    if (!btn) return;
+    var id = currentId;
+
+    if (btn.hasAttribute("data-ans")) {
+      var qi = btn.getAttribute("data-qi");
+      var val = btn.getAttribute("data-ans");
+      var st = formAns[id] || (formAns[id] = {});
+      if (st[qi] === val) delete st[qi]; else st[qi] = val;
+      var grp = btn.parentNode;
+      Array.prototype.forEach.call(grp.querySelectorAll("button[data-ans]"), function (b) {
+        b.setAttribute("aria-pressed", st[qi] === b.getAttribute("data-ans") ? "true" : "false");
+      });
+      renderMemo(id);
+      if (st[qi] === "ask") toast("질문 메모에 담았어요");
+      return;
+    }
+
+    if (btn.hasAttribute("data-kd")) {
+      var kv = Number(btn.getAttribute("data-kd"));
+      var ai = btn.getAttribute("data-ai");
+      var ii = btn.getAttribute("data-ii");
+      var ks = kdstAns[id] || (kdstAns[id] = {});
+      var key = ai + "-" + ii;
+      if (ks[key] === kv) delete ks[key]; else ks[key] = kv;
+      Array.prototype.forEach.call(btn.parentNode.querySelectorAll("button[data-kd]"), function (b) {
+        b.setAttribute("aria-pressed", Number(b.getAttribute("data-kd")) === ks[key] ? "true" : "false");
+      });
+      var kItem = btn.closest(".kd-item");
+      if (kItem) {
+        kItem.setAttribute("data-pick", typeof ks[key] === "number" ? KD_OPTS[ks[key]].t + " " + KD_OPTS[ks[key]].p : "");
+      }
+      var out = document.getElementById("kdstOut");
+      if (out) out.innerHTML = kdstResultHtml(id);
+      renderPlayPriority(id);
+      return;
+    }
+
+    if (btn.hasAttribute("data-obs")) {
+      var oi = btn.getAttribute("data-obs");
+      var ov = btn.getAttribute("data-v");
+      var os = obsAns[id] || (obsAns[id] = {});
+      if (os[oi] === ov) { delete os[oi]; } else { os[oi] = ov; }
+      Array.prototype.forEach.call(btn.parentNode.querySelectorAll("button[data-obs]"), function (b) {
+        b.setAttribute("aria-pressed", os[oi] === b.getAttribute("data-v") ? "true" : "false");
+      });
+      var oItem = btn.closest(".obs-item");
+      if (oItem) {
+        oItem.setAttribute("data-pick", os[oi] === "yes" ? "예" : (os[oi] === "no" ? "아니오" : ""));
+      }
+      var oout = document.getElementById("obsOut");
+      if (oout) oout.innerHTML = obsResultHtml(id);
+      return;
+    }
+
+    if (btn.hasAttribute("data-memo-del")) {
+      var dq = btn.getAttribute("data-memo-del");
+      var dst = formAns[id];
+      if (dst) delete dst[dq];
+      var row = document.querySelector('#detail .qna[data-qi="' + dq + '"]');
+      if (row) {
+        Array.prototype.forEach.call(row.querySelectorAll("button[data-ans]"), function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+      }
+      renderMemo(id);
+      return;
+    }
+
+    if (btn.hasAttribute("data-copy-memo")) { copyMemo(id); return; }
+
+    if (btn.hasAttribute("data-pdf-report")) { exportPdf(btn.getAttribute("data-pdf-report")); return; }
+    if (btn.hasAttribute("data-pdf-preview")) { openPdfPreview(btn.getAttribute("data-pdf-preview")); return; }
+
+    if (btn.hasAttribute("data-play-toggle")) {
+      var pi = btn.getAttribute("data-play-toggle");
+      var ps = playState[id] || (playState[id] = { open: {} });
+      var pOn = !ps.open[pi];
+      if (pOn) ps.open[pi] = true; else delete ps.open[pi];
+      var pItem = btn.closest(".play-item");
+      if (pItem) {
+        pItem.classList.toggle("open", pOn);
+        btn.setAttribute("aria-expanded", pOn ? "true" : "false");
+        var pBody = pItem.querySelector(".play-body");
+        if (pBody) { if (pOn) pBody.removeAttribute("hidden"); else pBody.setAttribute("hidden", ""); }
+      }
+      return;
+    }
+
+    if (btn.hasAttribute("data-play-open")) {
+      openPlayArea(id, Number(btn.getAttribute("data-play-open")));
+      return;
+    }
+
+    if (btn.hasAttribute("data-play-jump")) {
+      var g = document.getElementById("playGuide");
+      if (g && g.scrollIntoView) g.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    if (btn.hasAttribute("data-kd-reset")) {
+      delete kdstAns[id];
+      renderDetail(id);
+      toast("자가점검을 초기화했어요");
+      return;
+    }
+
+    if (btn.hasAttribute("data-obs-reset")) {
+      delete obsAns[id];
+      renderDetail(id);
+      toast("관찰 체크를 초기화했어요");
+      return;
+    }
+  }
+
+  function startOfDay(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function addMonths(d, n) {
+    var y = d.getFullYear();
+    var m = d.getMonth() + n;
+    var day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function fmt(d) {
+    var m = String(d.getMonth() + 1);
+    var dd = String(d.getDate());
+    return d.getFullYear() + "." + (m.length < 2 ? "0" + m : m) + "." + (dd.length < 2 ? "0" + dd : dd);
+  }
+  function diffDays(a, b) {
+    return Math.round((startOfDay(b) - startOfDay(a)) / DAY);
+  }
+
+  function buildTabs() {
+    var tabs = $("#tabs");
+    var html = "";
+    HEALTH_ORDER.forEach(function (id) {
+      var c = CHECKUPS[id];
+      html += '<button class="tab" type="button" role="tab" id="tab-' + id + '" data-id="' + id + '" aria-selected="false" aria-controls="detail">' +
+        '<span class="t">' + c.tab + '</span><span class="m">' + c.month + '</span></button>';
+    });
+    tabs.innerHTML = html;
+
+    var dtabs = $("#dtabs");
+    var dhtml = "";
+    DENTAL_ORDER.forEach(function (id) {
+      var c = CHECKUPS[id];
+      dhtml += '<button class="dtab" type="button" role="tab" id="tab-' + id + '" data-id="' + id + '" aria-selected="false" aria-controls="detail">' +
+        c.tab + '<small>' + c.month + '</small></button>';
+    });
+    dtabs.innerHTML = dhtml;
+
+    function handler(e) {
+      var btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      selectChart(btn.getAttribute("data-id"), true);
+    }
+    tabs.addEventListener("click", handler);
+    dtabs.addEventListener("click", handler);
+
+    tabs.addEventListener("keydown", keyNav);
+    dtabs.addEventListener("keydown", keyNav);
+  }
+
+  function keyNav(e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var list = Array.prototype.slice.call(e.currentTarget.querySelectorAll("button[data-id]"));
+    var idx = list.indexOf(document.activeElement);
+    if (idx < 0) return;
+    e.preventDefault();
+    var next = e.key === "ArrowRight" ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length;
+    list[next].focus();
+    selectChart(list[next].getAttribute("data-id"), false);
+  }
+
+  function renderDetail(id) {
+    var c = CHECKUPS[id];
+    var isDental = !!c.dentalOnly;
+    var html = "";
+
+    html += '<div class="detail-head"><div>';
+    html += '<span class="d-badge' + (isDental ? " dental" : "") + '">' + (isDental ? "🦷 " : "") + c.tab + '</span>';
+    html += '<h3>' + c.title + '</h3>';
+    html += '<p class="d-period">' + c.period + (c.tag ? " · " + c.tag : "") + '</p>';
+    html += '</div></div>';
+
+    if (isDental) {
+      html += '<div class="callout">구강검진은 소아과가 아니라 <b>치과</b>에서 받아요. 건강검진과 기간이 다르니 따로 예약해 주세요. 본인부담은 없어요.</div>';
+    } else if (c.dental) {
+      html += '<div class="callout">🦷 ' + c.dental + '</div>';
+    }
+
+    html += '<div class="block"><h4>이 차수에서 하는 것</h4><div class="chips">';
+    c.items.forEach(function (it) { html += '<span class="chip">' + it + '</span>'; });
+    html += '</div></div>';
+
+    if (c.edu) {
+      html += '<div class="block"><h4>건강교육 주제</h4><p class="edu">' + c.edu.join(" · ") + '</p></div>';
+    }
+
+    html += '<div class="block"><h4>문진표에서 묻는 것</h4>';
+    html += '<p class="qna-lead">실제 문진표를 떠올리며 <b>[예]·[아니오]</b>를 눌러 보고, 궁금하거나 자신 없는 항목은 <b>[선생님께 질문]</b>을 눌러 두세요.</p>';
+    c.forms.forEach(function (f, i) {
+      html += '<div class="qna" data-qi="' + i + '"><p class="q"><span class="qn">Q' + (i + 1) + '</span>' + f.q + '</p><p class="a">' + f.a + '</p>' + triHtml(id, i) + '</div>';
+    });
+    html += '</div>';
+
+    html += memoBlockHtml(id);
+
+    html += '<div class="block"><h4>' + (isDental ? "구강 체크포인트" : "발달 체크포인트") + '</h4><p class="dev-lead">' + c.dev.lead + '</p><ul class="tick">';
+    c.dev.list.forEach(function (t) { html += '<li>' + t + '</li>'; });
+    html += '</ul>';
+    if (c.kdst) {
+      html += '<div class="callout">K-DST는 대근육·소근육·인지·언어·사회성·자조 6개 영역(18개월 미만은 5개 영역)을 보호자가 체크해요. 검진일 월령에 맞는 검사지를 쓰고, 모르는 행동은 직접 시켜 본 뒤 답해요.</div>';
+    }
+    if (PLAY[id]) {
+      html += '<button type="button" class="play-jump" data-play-jump="1">🧸 이 시기 집콕 발달 놀이 보기</button>';
+    }
+    html += '</div>';
+
+    if (KDST[id]) {
+      html += kdstCardHtml(id);
+    } else if (OBS[id]) {
+      html += obsCardHtml(id);
+    }
+
+    if (PLAY[id]) {
+      html += playCardHtml(id);
+    }
+
+    html += '<div class="block"><h4>' + (isDental ? "치과 선생님께 물어볼 질문" : "의사 선생님께 물어볼 질문") + '</h4><ol class="ask">';
+    c.ask.forEach(function (q) { html += '<li>' + q + '</li>'; });
+    html += '</ol></div>';
+
+    var noteTxt = isDental
+      ? "구강검진 문진표와 구강보건교육에서 다루는 내용을 부모 눈높이로 풀어 쓴 거예요. 아이마다 치아가 나는 속도가 다르니, 걱정되는 점은 치과 선생님께 꼭 물어보세요."
+      : (c.kdst
+        ? "이 시기 K-DST에서 확인하는 영역을 부모 눈높이로 풀어 쓴 거예요. 아이마다 속도가 다르니, 걱정되는 점은 검진 때 의사 선생님께 꼭 물어보세요."
+        : "이 시기 문진표와 건강교육에서 다루는 내용을 부모 눈높이로 풀어 쓴 거예요. 아이마다 속도가 다르니, 걱정되는 점은 검진 때 의사 선생님께 꼭 물어보세요.");
+    html += '<p class="note">' + noteTxt + '</p>';
+
+    $("#detail").innerHTML = html;
+    renderMemo(id);
+  }
+
+  function selectChart(id, scroll) {
+    if (!CHECKUPS[id]) return;
+    currentId = id;
+    renderDetail(id);
+    renderChecklist();
+
+    document.querySelectorAll('button[data-id]').forEach(function (b) {
+      var on = b.getAttribute("data-id") === id;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
+
+    if (history.replaceState) {
+      try { history.replaceState(null, "", "#" + id); } catch (err) {}
+    }
+
+    if (scroll) {
+      var el = $("#detail");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  var COMMON_HEALTH = [
+    "검진표(전자문서) 확인",
+    "문진표 작성 (앱·홈페이지 또는 당일)",
+    "예방접종도우미 기록 확인",
+    "기저귀·물·간식 챙기기",
+    "카시트·이동 시간 확인"
+  ];
+  var COMMON_DENTAL = [
+    "구강검진 안내문·문진표 확인",
+    "치과 예약 시간 확인",
+    "아이 양치하고 가기",
+    "기저귀·물·간식 챙기기",
+    "카시트·이동 시간 확인"
+  ];
+
+  function checklistItems() {
+    var isDental = !!CHECKUPS[currentId].dentalOnly;
+    var common = isDental ? COMMON_DENTAL : COMMON_HEALTH;
+    var prefix = isDental ? "d-" : "h-";
+    var list = common.map(function (t, i) {
+      return { key: "common-" + prefix + i, text: t };
+    });
+    CHECKUPS[currentId].prep.forEach(function (t, i) {
+      list.push({ key: currentId + "-" + i, text: t });
+    });
+    return list;
+  }
+
+  function renderChecklist() {
+    var items = checklistItems();
+    var box = $("#checks");
+    var html = "";
+    items.forEach(function (it) {
+      var on = !!checked[it.key];
+      html += '<label class="check"><input type="checkbox" data-key="' + it.key + '"' + (on ? " checked" : "") + '><span>' + it.text + '</span></label>';
+    });
+    box.innerHTML = html;
+    $("#checkFor").textContent = CHECKUPS[currentId].tab + " 준비";
+    updateProgress();
+
+    box.onchange = function (e) {
+      var input = e.target;
+      if (!input || input.type !== "checkbox") return;
+      checked[input.getAttribute("data-key")] = input.checked;
+      updateProgress();
+    };
+  }
+
+  function updateProgress() {
+    var items = checklistItems();
+    var done = 0;
+    items.forEach(function (it) { if (checked[it.key]) done++; });
+    var total = items.length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    $("#barFill").style.width = pct + "%";
+    var bar = document.querySelector(".bar");
+    bar.setAttribute("aria-valuemax", String(total));
+    bar.setAttribute("aria-valuenow", String(done));
+    $("#checkCount").textContent = done + " / " + total;
+    $("#barMsg").textContent = done === 0
+      ? "하나씩 체크해 보세요."
+      : (done === total ? "준비 완료! 이제 소아과만 가면 돼요 🎉" : "좋아요, " + (total - done) + "개만 더 챙기면 돼요.");
+  }
+
+  function findEntry(ranges, birth, months, daysTotal) {
+    var today = startOfDay(new Date());
+    var active = [];
+    var upcoming = null;
+
+    ranges.forEach(function (r) {
+      var sd, ed, isActive;
+      if (r.type === "days") {
+        sd = addDays(birth, r.start);
+        ed = addDays(birth, r.end);
+        isActive = daysTotal >= r.start && daysTotal <= r.end;
+      } else {
+        sd = addMonths(birth, r.sm);
+        ed = addDays(addMonths(birth, r.em + 1), -1);
+        isActive = months >= r.sm && months <= r.em;
+      }
+      if (isActive) {
+        active.push({ id: r.id, start: sd, end: ed });
+      } else if (sd > today && !upcoming) {
+        upcoming = { id: r.id, start: sd, end: ed };
+      }
+    });
+
+    return { active: active, upcoming: upcoming };
+  }
+
+  function resultHtml(data, birth, months, daysTotal) {
+    var health = findEntry(HEALTH_RANGES, birth, months, daysTotal);
+    var dental = findEntry(DENTAL_RANGES, birth, months, daysTotal);
+    var html = "";
+
+    html += '<div class="result">';
+    var ageTxt = months === 0
+      ? "생후 " + daysTotal + "일"
+      : (daysTotal - diffDays(birth, addMonths(birth, months)) === 0
+        ? "생후 " + months + "개월"
+        : "생후 " + months + "개월 " + (daysTotal - diffDays(birth, addMonths(birth, months))) + "일");
+    html += '<div class="r-top">📅 오늘 기준 ' + ageTxt + '</div>';
+
+    if (health.active.length) {
+      health.active.forEach(function (a) {
+        var c = CHECKUPS[a.id];
+        var left = diffDays(new Date(), a.end);
+        html += '<h3>' + c.title + ' 기간이에요</h3>';
+        html += '<p class="r-period">' + c.period + ' · ' + fmt(a.start) + ' ~ ' + fmt(a.end) + '</p>';
+        html += '<span class="r-dday">' + (left === 0 ? "오늘이 마지막 날이에요" : "마감까지 " + left + "일 남았어요") + '</span>';
+        html += '<div class="r-actions"><button class="r-btn" type="button" data-open="' + a.id + '">' + c.tab + ' 커닝페이퍼 열기</button></div>';
+      });
+    } else if (health.upcoming) {
+      var n = CHECKUPS[health.upcoming.id];
+      var until = diffDays(new Date(), health.upcoming.start);
+      html += '<h3>지금은 검진 기간이 아니에요</h3>';
+      html += '<p class="r-period">다음은 <b>' + n.title + '</b> · ' + fmt(health.upcoming.start) + ' ~ ' + fmt(health.upcoming.end) + '</p>';
+      html += '<span class="r-dday">시작까지 ' + until + '일 남았어요</span>';
+      html += '<div class="r-actions"><button class="r-btn alt" type="button" data-open="' + health.upcoming.id + '">' + n.tab + ' 미리 보기</button></div>';
+    } else {
+      html += '<h3>영유아 건강검진 대상 기간이 끝났어요</h3>';
+      html += '<p class="r-period">건강검진은 생후 71개월까지예요. 그 이후에는 학생 건강검진으로 이어져요.</p>';
+    }
+    html += '</div>';
+
+    if (dental.active.length) {
+      dental.active.forEach(function (a) {
+        var c = CHECKUPS[a.id];
+        var left = diffDays(new Date(), a.end);
+        html += '<div class="result warm" style="margin-top:10px">';
+        html += '<div class="r-top">🦷 구강검진</div>';
+        html += '<h3>' + c.title + ' 기간이에요</h3>';
+        html += '<p class="r-period">' + c.period + ' · ' + fmt(a.start) + ' ~ ' + fmt(a.end) + ' (치과)</p>';
+        html += '<span class="r-dday">' + (left === 0 ? "오늘이 마지막 날이에요" : "마감까지 " + left + "일 남았어요") + '</span>';
+        html += '<div class="r-actions"><button class="r-btn alt" type="button" data-open="' + a.id + '">' + c.tab + ' 열기</button></div>';
+        html += '</div>';
+      });
+    } else if (dental.upcoming && months >= 12 && months < 18) {
+      var d = CHECKUPS[dental.upcoming.id];
+      html += '<div class="result warm" style="margin-top:10px">';
+      html += '<div class="r-top">🦷 구강검진</div>';
+      html += '<h3>구강검진은 18개월부터 시작해요</h3>';
+      html += '<p class="r-period">첫 구강검진(18~29개월)은 ' + fmt(dental.upcoming.start) + '부터예요.</p>';
+      html += '</div>';
+    }
+
+    html += '<p class="hint">생년월일로 계산한 참고 기간이에요. 정확한 검진 기간은 공단 ‘영유아 검진일자 조회’나 1577-1000에서 확인하세요.</p>';
+    return html;
+  }
+
+  function markNow(ids) {
+    document.querySelectorAll("#tabs .tab, #dtabs .dtab").forEach(function (b) {
+      if (ids.indexOf(b.getAttribute("data-id")) >= 0) b.setAttribute("data-now", "1");
+      else b.removeAttribute("data-now");
+    });
+    var legend = $("#legend");
+    if (legend) legend.style.display = ids.length ? "block" : "none";
+  }
+
+  function handleBirth() {
+    var val = $("#birth").value;
+    var found = $("#found");
+    if (!val) {
+      found.innerHTML = '<p class="found-empty">생년월일을 넣으면 <b>지금 받을 건강검진·구강검진</b>과 기간이 여기에 떠요.</p>';
+      return;
+    }
+    var parts = val.split("-");
+    var birth = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var today = startOfDay(new Date());
+    if (isNaN(birth.getTime()) || birth > today) {
+      found.innerHTML = '<p class="found-empty">생년월일을 다시 확인해 주세요. 오늘 이후 날짜는 계산할 수 없어요.</p>';
+      return;
+    }
+    var daysTotal = diffDays(birth, today);
+    var months = (today.getFullYear() - birth.getFullYear()) * 12 + (today.getMonth() - birth.getMonth());
+    if (today.getDate() < birth.getDate()) months -= 1;
+    if (months < 0) months = 0;
+
+    found.innerHTML = resultHtml(null, birth, months, daysTotal);
+
+    var nowIds = [];
+    findEntry(HEALTH_RANGES, birth, months, daysTotal).active.forEach(function (a) { nowIds.push(a.id); });
+    findEntry(DENTAL_RANGES, birth, months, daysTotal).active.forEach(function (a) { nowIds.push(a.id); });
+    markNow(nowIds);
+
+    found.querySelectorAll("button[data-open]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-open");
+        selectChart(id, true);
+      });
+    });
+  }
+
+  /* ================== 검사 결과 PDF 리포트 (외부 라이브러리·CDN 없음) ================== */
+  /*
+    흐름: 문진표·K-DST 상태 → <canvas>에 결과지 그리기(시스템 한글 폰트)
+         → 캔버스를 JPEG로 굽고 → 순수 JS로 PDF 바이너리 조립
+         → iOS Safari는 navigator.share(files)로 공유 시트, 그 외는 .pdf 다운로드
+  */
+
+  var PDF_NAME = "마미지니_영유아검진_결과.pdf";
+  var PDF_BASE_W = 1240;      /* A4 150dpi 좌표계(px) */
+  var PDF_BASE_H = 1754;
+  var PDF_SCALE = 1.5;        /* 캔버스 렌더 배율 → 약 225dpi */
+  var PDF_MARGIN = 76;
+  var PDF_PT_W = 595.28, PDF_PT_H = 841.89;
+  var PDF_FONT = '"Apple SD Gothic Neo","AppleGothic","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+  var PDF_C = {
+    ink: "#2B2320", sub: "#6B5B4E", light: "#8C8078",
+    mint: "#3FA796", mintDeep: "#25786C", mintSoft: "#E6F5F1",
+    coral: "#EF6F52", line: "#EADFD4", ivory: "#FFFBF6", cream: "#FFF4E8",
+    white: "#FFFFFF"
+  };
+  var LEVEL_BADGE = {
+    fast: { bg: "#E4F7F2", fg: "#1F8B7A", bar: "#5CC4B0" },
+    ok: { bg: "#E6F5F1", fg: "#25786C", bar: "#3FA796" },
+    watch: { bg: "#FFF3DC", fg: "#A5762F", bar: "#E8B04B" },
+    deep: { bg: "#FFE8E0", fg: "#B94A32", bar: "#EF6F52" }
+  };
+  var VERDICT_STYLE = {
+    fast: { bg: "#E6F5F1", fg: "#256B60" },
+    ok: { bg: "#E6F5F1", fg: "#256B60" },
+    watch: { bg: "#FFF7E7", fg: "#8A5A2B" },
+    deep: { bg: "#FFEDE7", fg: "#A8412B" }
+  };
+  var pdfPreview = null;
+
+  function pdfF(size, weight) { return (weight || 400) + " " + size + "px " + PDF_FONT; }
+
+  function koDate(d) {
+    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+  }
+
+  function birthInfo() {
+    var el = $("#birth");
+    var v = (el && el.value) || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    var b = new Date(Number(v.slice(0, 4)), Number(v.slice(5, 7)) - 1, Number(v.slice(8, 10)));
+    if (isNaN(b.getTime())) return null;
+    var today = startOfDay(new Date());
+    if (b > today) return null;
+    var months = (today.getFullYear() - b.getFullYear()) * 12 + (today.getMonth() - b.getMonth());
+    if (today.getDate() < b.getDate()) months -= 1;
+    if (months < 0) months = 0;
+    var days = diffDays(b, today);
+    var dayPart = days - diffDays(b, addMonths(b, months));
+    return { date: b, iso: v, months: months, days: days, dayPart: dayPart };
+  }
+
+  /* 글자 단위(한글) 줄바꿈. 공백이 있으면 공백에서 끊어 단어가 덜 깨지게 한다. */
+  function pdfWrap(ctx, text, maxW) {
+    var out = [], line = "", chars = String(text == null ? "" : text).split("");
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (ch === "\n") { out.push(line); line = ""; continue; }
+      var test = line + ch;
+      if (ctx.measureText(test).width > maxW && line) {
+        var sp = line.lastIndexOf(" ");
+        if (sp > line.length * 0.55) { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; }
+        else { out.push(line); line = ch; }
+      } else line = test;
+    }
+    if (line || !out.length) out.push(line);
+    return out;
+  }
+
+  function pdfRound(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* -------- 캔버스 페이지 페인터: 넘치면 자동으로 다음 장 -------- */
+  function Painter() {
+    this.pages = [];
+    this.ctx = null;
+    this.y = 0;
+    this.runningTitle = "";
+    this.newPage();
+  }
+
+  Painter.prototype.newPage = function () {
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(PDF_BASE_W * PDF_SCALE);
+    cv.height = Math.round(PDF_BASE_H * PDF_SCALE);
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(PDF_SCALE, 0, 0, PDF_SCALE, 0, 0);
+    ctx.fillStyle = PDF_C.white;
+    ctx.fillRect(0, 0, PDF_BASE_W, PDF_BASE_H);
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = PDF_C.mint;
+    ctx.fillRect(0, 0, PDF_BASE_W, 9);
+    this.ctx = ctx;
+    this.pages.push(cv);
+    this.y = PDF_MARGIN;
+    if (this.pages.length > 1) {
+      ctx.font = pdfF(19, 700);
+      ctx.fillStyle = PDF_C.light;
+      ctx.fillText(this.runningTitle, PDF_MARGIN, 44);
+      ctx.textAlign = "right";
+      ctx.fillText("마미지니 @mommy_ginie", PDF_BASE_W - PDF_MARGIN, 44);
+      ctx.textAlign = "left";
+      this.y = 90;
+    }
+  };
+
+  Painter.prototype.limitY = function () { return PDF_BASE_H - PDF_MARGIN - 34; };
+  Painter.prototype.ensure = function (h) { if (this.y + h > this.limitY()) this.newPage(); };
+  Painter.prototype.space = function (h) { this.y += h; };
+  Painter.prototype.breakIfLess = function (h) { if (this.y + h > this.limitY()) this.newPage(); };
+
+  Painter.prototype.text = function (text, o) {
+    o = o || {};
+    var size = o.size || 24, lh = o.lh || 1.5, weight = o.weight || 400;
+    var x = o.x === undefined ? PDF_MARGIN : o.x;
+    var indent = o.indent || 0;
+    var w = o.w || (PDF_BASE_W - PDF_MARGIN * 2 - indent);
+    var ctx = this.ctx;
+    ctx.font = pdfF(size, weight);
+    var lines = pdfWrap(ctx, text, w);
+    var lhPx = size * lh;
+    var h = (o.gapBefore || 0) + lines.length * lhPx + (o.gapAfter || 0);
+    this.ensure(h);
+    ctx = this.ctx;
+    ctx.font = pdfF(size, weight);
+    ctx.fillStyle = o.color || PDF_C.ink;
+    var ty = this.y + (o.gapBefore || 0);
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x + indent, ty + i * lhPx);
+    this.y += h;
+  };
+
+  Painter.prototype.rule = function (o) {
+    o = o || {};
+    this.ensure((o.h || 2) + (o.gapAfter || 16) + 4);
+    var ctx = this.ctx;
+    ctx.fillStyle = o.color || PDF_C.line;
+    ctx.fillRect(PDF_MARGIN, this.y, PDF_BASE_W - PDF_MARGIN * 2, o.h || 2);
+    this.y += (o.h || 2) + (o.gapAfter === undefined ? 16 : o.gapAfter);
+  };
+
+  Painter.prototype.sectionTitle = function (num, title, minAfter) {
+    this.breakIfLess(minAfter || 180);
+    this.ensure(96);
+    var ctx = this.ctx;
+    var y = this.y + 16;
+    ctx.fillStyle = PDF_C.coral;
+    pdfRound(ctx, PDF_MARGIN, y + 5, 10, 32, 5);
+    ctx.fill();
+    ctx.font = pdfF(31, 900);
+    ctx.fillStyle = PDF_C.ink;
+    ctx.fillText(num + ". " + title, PDF_MARGIN + 24, y);
+    this.y = y + 46;
+  };
+
+  Painter.prototype.infoCard = function (rows) {
+    var padX = 30, padY = 24, labelW = 150, gapRow = 10, lhPx = 36;
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    var valueW = W - padX * 2 - labelW;
+    var ctx = this.ctx;
+    var heights = [], total = padY * 2;
+    rows.forEach(function (r, i) {
+      ctx.font = pdfF(24, 700);
+      var lines = pdfWrap(ctx, r[1], valueW);
+      var hh = lines.length * lhPx;
+      heights.push(hh);
+      total += hh + (i ? gapRow : 0);
+    });
+    this.ensure(total + 14);
+    ctx = this.ctx;
+    var x = PDF_MARGIN, y0 = this.y;
+    ctx.fillStyle = PDF_C.ivory;
+    ctx.strokeStyle = PDF_C.line;
+    ctx.lineWidth = 2;
+    pdfRound(ctx, x, y0, W, total, 22);
+    ctx.fill();
+    ctx.stroke();
+    var yy = y0 + padY;
+    rows.forEach(function (r, i) {
+      if (i) yy += gapRow;
+      ctx.font = pdfF(22, 800);
+      ctx.fillStyle = PDF_C.light;
+      ctx.fillText(r[0], x + padX, yy + 5);
+      ctx.font = pdfF(24, 700);
+      ctx.fillStyle = PDF_C.ink;
+      var lines = pdfWrap(ctx, r[1], valueW);
+      lines.forEach(function (l, li) { ctx.fillText(l, x + padX + labelW, yy + 5 + li * lhPx); });
+      yy += heights[i];
+    });
+    this.y = y0 + total + 8;
+  };
+
+  Painter.prototype.totalRow = function (label, big, sub, right) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    this.ensure(60);
+    var ctx = this.ctx, y = this.y + 4, x = PDF_MARGIN;
+    ctx.font = pdfF(22, 700);
+    ctx.fillStyle = PDF_C.sub;
+    ctx.fillText(label, x, y + 12);
+    var lw = ctx.measureText(label).width;
+    ctx.font = pdfF(38, 900);
+    ctx.fillStyle = PDF_C.mintDeep;
+    ctx.fillText(big, x + lw + 10, y);
+    var bw = ctx.measureText(big).width;
+    ctx.font = pdfF(22, 700);
+    ctx.fillStyle = PDF_C.sub;
+    ctx.fillText(sub, x + lw + 10 + bw + 6, y + 12);
+    ctx.font = pdfF(21, 800);
+    ctx.fillStyle = PDF_C.light;
+    ctx.textAlign = "right";
+    ctx.fillText(right, x + W, y + 12);
+    ctx.textAlign = "left";
+    this.y = y + 56;
+  };
+
+  Painter.prototype.areaRow = function (a) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    this.ensure(90);
+    var ctx = this.ctx, y = this.y, x = PDF_MARGIN;
+    ctx.font = pdfF(26, 800);
+    ctx.fillStyle = PDF_C.ink;
+    ctx.fillText(a.name, x, y + 4);
+    var nameW = ctx.measureText(a.name).width;
+    if (a.badge) {
+      ctx.font = pdfF(19, 800);
+      var tw = ctx.measureText(a.badge).width;
+      var bx = x + nameW + 14, by = y + 1;
+      ctx.fillStyle = a.badgeBg || PDF_C.mintSoft;
+      pdfRound(ctx, bx, by, tw + 26, 32, 16);
+      ctx.fill();
+      ctx.fillStyle = a.badgeFg || PDF_C.mintDeep;
+      ctx.fillText(a.badge, bx + 13, by + 6);
+    }
+    ctx.font = pdfF(24, 800);
+    ctx.fillStyle = PDF_C.sub;
+    ctx.textAlign = "right";
+    ctx.fillText(a.score, x + W, y + 5);
+    ctx.textAlign = "left";
+    var barY = y + 50, barH = 12;
+    ctx.fillStyle = "#EDF4F1";
+    pdfRound(ctx, x, barY, W, barH, barH / 2);
+    ctx.fill();
+    if (a.pct > 0) {
+      ctx.fillStyle = a.barColor || PDF_C.mint;
+      pdfRound(ctx, x, barY, Math.max(W * a.pct, barH), barH, barH / 2);
+      ctx.fill();
+    }
+    this.y = y + 84;
+  };
+
+  Painter.prototype.verdictBox = function (v) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2, padX = 28, padY = 24;
+    var ctx = this.ctx;
+    ctx.font = pdfF(26, 900);
+    var titleLines = pdfWrap(ctx, v.title, W - padX * 2);
+    ctx.font = pdfF(23, 500);
+    var bodyLines = pdfWrap(ctx, v.body, W - padX * 2);
+    var extraLines = [];
+    (v.extra || []).forEach(function (e) {
+      ctx.font = pdfF(22, 700);
+      pdfWrap(ctx, e, W - padX * 2).forEach(function (l) { extraLines.push(l); });
+    });
+    var h = padY * 2 + titleLines.length * 38 + 8 + bodyLines.length * 36 + (extraLines.length ? 10 + extraLines.length * 34 : 0);
+    this.ensure(h + 16);
+    ctx = this.ctx;
+    var y = this.y + 6, x = PDF_MARGIN;
+    ctx.fillStyle = v.bg || PDF_C.mintSoft;
+    pdfRound(ctx, x, y, W, h, 20);
+    ctx.fill();
+    var ty = y + padY;
+    ctx.fillStyle = v.fg || PDF_C.mintDeep;
+    ctx.font = pdfF(26, 900);
+    titleLines.forEach(function (l, i) { ctx.fillText(l, x + padX, ty + i * 38); });
+    ty += titleLines.length * 38 + 8;
+    ctx.font = pdfF(23, 500);
+    bodyLines.forEach(function (l, i) { ctx.fillText(l, x + padX, ty + i * 36); });
+    ty += bodyLines.length * 36 + 10;
+    if (extraLines.length) {
+      ctx.font = pdfF(22, 700);
+      extraLines.forEach(function (l, i) { ctx.fillText(l, x + padX, ty + i * 34); });
+    }
+    this.y = y + h + 12;
+  };
+
+  Painter.prototype.checkRow = function (i, text, v) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    var ctx = this.ctx;
+    ctx.font = pdfF(24, 600);
+    var lines = pdfWrap(ctx, (i + 1) + ". " + text, W - 120);
+    var h = Math.max(lines.length * 35, 40) + 8;
+    this.ensure(h);
+    ctx = this.ctx;
+    var y = this.y + 4, x = PDF_MARGIN;
+    ctx.font = pdfF(24, 600);
+    ctx.fillStyle = v === "no" ? "#A8412B" : PDF_C.ink;
+    lines.forEach(function (l, li) { ctx.fillText(l, x, y + li * 35); });
+    var mark = v === "yes" ? "예" : (v === "no" ? "아니오" : "미체크");
+    ctx.font = pdfF(21, 900);
+    ctx.fillStyle = v === "yes" ? "#25786C" : (v === "no" ? "#B94A32" : "#9A8D83");
+    ctx.textAlign = "right";
+    ctx.fillText(mark, x + W, y + 2);
+    ctx.textAlign = "left";
+    this.y = y + h;
+  };
+
+  Painter.prototype.qItem = function (n, text) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    var ctx = this.ctx;
+    ctx.font = pdfF(25, 600);
+    var lines = pdfWrap(ctx, text, W - 66);
+    var innerH = Math.max(lines.length * 37, 44);
+    this.ensure(innerH + 16);
+    ctx = this.ctx;
+    var y = this.y + 6, x = PDF_MARGIN;
+    ctx.fillStyle = PDF_C.cream;
+    pdfRound(ctx, x, y, 46, 44, 14);
+    ctx.fill();
+    ctx.font = pdfF(21, 900);
+    ctx.fillStyle = "#A9762F";
+    ctx.fillText("Q" + n, x + 9, y + 11);
+    ctx.font = pdfF(25, 600);
+    ctx.fillStyle = PDF_C.ink;
+    lines.forEach(function (l, i) { ctx.fillText(l, x + 66, y + 2 + i * 37); });
+    this.y = y + innerH + 12;
+  };
+
+  Painter.prototype.playItem = function (it) {
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+    var ctx = this.ctx;
+    ctx.font = pdfF(26, 900);
+    var headLines = pdfWrap(ctx, it.head, W - 36);
+    ctx.font = pdfF(23, 800);
+    var tipTitle = pdfWrap(ctx, it.tip, W - 38);
+    ctx.font = pdfF(22, 500);
+    var tipBody = pdfWrap(ctx, it.body, W - 38);
+    var h = 16 + headLines.length * 38 + 6 + tipTitle.length * 34 + 2 + tipBody.length * 34 + 12;
+    this.ensure(h + 10);
+    ctx = this.ctx;
+    var y = this.y, x = PDF_MARGIN;
+    ctx.fillStyle = "#FFFCF6";
+    ctx.strokeStyle = "#F3E3CE";
+    ctx.lineWidth = 2;
+    pdfRound(ctx, x, y, W, h, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#E8B04B";
+    ctx.fillRect(x, y + 16, 6, h - 32);
+    ctx.font = pdfF(26, 900);
+    ctx.fillStyle = "#9A5C1E";
+    headLines.forEach(function (l, i) { ctx.fillText(l, x + 22, y + 16 + i * 38); });
+    var ty = y + 16 + headLines.length * 38 + 6;
+    ctx.font = pdfF(23, 800);
+    ctx.fillStyle = PDF_C.ink;
+    tipTitle.forEach(function (l, i) { ctx.fillText(l, x + 22, ty + i * 34); });
+    ty += tipTitle.length * 34 + 2;
+    ctx.font = pdfF(22, 500);
+    ctx.fillStyle = "#5C514A";
+    tipBody.forEach(function (l, i) { ctx.fillText(l, x + 22, ty + i * 34); });
+    this.y = y + h + 12;
+  };
+
+  Painter.prototype.finish = function () {
+    var n = this.pages.length;
+    this.pages.forEach(function (cv, i) {
+      var ctx = cv.getContext("2d");
+      ctx.setTransform(PDF_SCALE, 0, 0, PDF_SCALE, 0, 0);
+      ctx.font = pdfF(19, 700);
+      ctx.fillStyle = PDF_C.light;
+      ctx.textAlign = "center";
+      ctx.fillText((i + 1) + " / " + n, PDF_BASE_W / 2, PDF_BASE_H - 44);
+      ctx.textAlign = "left";
+    });
+  };
+
+  function askItems(id) {
+    var st = formAns[id] || {};
+    var out = [];
+    CHECKUPS[id].forms.forEach(function (f, i) { if (st[i] === "ask") out.push(f.q); });
+    return out;
+  }
+
+  function obsScore(id) {
+    var o = OBS[id], st = obsAns[id] || {};
+    var yes = 0, no = [], answered = 0;
+    o.items.forEach(function (t, i) {
+      var v = st[i];
+      if (v === "yes") { answered++; yes++; }
+      else if (v === "no") { answered++; no.push({ i: i, t: t }); }
+    });
+    return { total: o.items.length, yes: yes, no: no, answered: answered };
+  }
+
+  /* -------- 결과지 레이아웃 -------- */
+  function composeReport(id) {
+    var c = CHECKUPS[id];
+    var isDental = !!c.dentalOnly;
+    var who = isDental ? "치과" : "의사";
+    var today = new Date();
+    var binfo = birthInfo();
+    var kd = KDST[id] ? kdstScore(id) : null;
+    var ob = OBS[id] ? obsScore(id) : null;
+    var asks = askItems(id);
+    var memo = (memoText[id] || "").trim();
+    var low = lowPlayAreas(id);
+    var st = formAns[id] || {};
+    var answeredForms = 0;
+    c.forms.forEach(function (f, i) { if (st[i]) answeredForms++; });
+    var W = PDF_BASE_W - PDF_MARGIN * 2;
+
+    var p = new Painter();
+    p.runningTitle = c.tab + " 검진 결과 리포트 · " + koDate(today);
+
+    p.space(12);
+    p.text("마미지니 · 영유아검진 커닝페이퍼", { size: 22, weight: 800, color: PDF_C.mint, lh: 1.3, gapAfter: 12 });
+    p.text("우리 아이 영유아검진 결과 리포트", { size: 50, weight: 900, color: "#241D1A", lh: 1.24, gapAfter: 8 });
+    p.text(c.title + " · " + c.period + (c.tag ? " · " + c.tag : ""), { size: 25, weight: 700, color: PDF_C.sub, lh: 1.4, gapAfter: 4 });
+    p.text("작성일 " + koDate(today) + (binfo ? " · 생년월일 " + koDate(binfo.date) : ""), { size: 22, weight: 600, color: PDF_C.light, lh: 1.4, gapAfter: 20 });
+    p.rule({ h: 2, gapAfter: 22 });
+
+    var birthTxt = binfo
+      ? koDate(binfo.date) + " (오늘 기준 생후 " + binfo.months + "개월" + (binfo.dayPart ? " " + binfo.dayPart + "일" : "") + ")"
+      : "입력하지 않음 · 위 ‘생년월일로 찾기’에 넣으면 함께 인쇄돼요";
+    var checkTxt = c.forms.length + "문항 중 " + answeredForms + "개 체크 · 질문 메모 " + (asks.length + (memo ? 1 : 0)) + "개";
+    var selfTxt;
+    if (kd) selfTxt = kd.answered + " / " + kd.count + "문항 체크 · 참고 총점 " + kd.sum + " / " + (kd.answered * 3) + "점";
+    else if (ob) selfTxt = "관찰 체크 " + ob.answered + " / " + ob.total + "문항 · ‘예’ " + ob.yes + "개";
+    else selfTxt = "이 차수는 자가점검 문항이 없어요";
+
+    p.infoCard([
+      ["검진 차수", c.title + " · " + c.period],
+      ["생년월일", birthTxt],
+      ["문진표", checkTxt],
+      ["자가점검", selfTxt]
+    ]);
+
+    /* ── 1. 자가점검 ── */
+    var sec = 1;
+    if (kd) {
+      p.sectionTitle(String(sec++), "발달 자가점검 결과 (K-DST 참고용)", 400);
+      p.text("영역마다 3문항, 0~3점. 국민건강보험공단 K-DST 6개 영역의 흐름을 부모 눈높이로 다시 쓴 참고용 문항이에요.", { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 14 });
+      p.totalRow("참고 총점", String(kd.sum), "/ " + (kd.answered * 3) + "점", kd.answered + " / " + kd.count + "문항");
+      p.space(4);
+      kd.areas.forEach(function (a) {
+        var lv = a.avg === null ? null : levelOf(a.avg);
+        var stl = lv ? LEVEL_BADGE[lv.key] : null;
+        p.areaRow({
+          name: a.name,
+          badge: lv ? lv.label : "미체크",
+          badgeBg: stl ? stl.bg : "#F1EDE8",
+          badgeFg: stl ? stl.fg : "#9A8D83",
+          score: a.n ? a.s + " / " + (a.n * 3) + "점" : "—",
+          pct: a.avg === null ? 0 : a.avg / 3,
+          barColor: stl ? stl.bar : "#D8D2CB"
+        });
+      });
+      var worst = null, bestAvg = null;
+      kd.areas.forEach(function (a) {
+        if (a.avg === null) return;
+        if (bestAvg === null || a.avg > bestAvg) bestAvg = a.avg;
+        if (a.n >= 2 && (!worst || a.avg < worst.avg)) worst = { avg: a.avg, name: a.name, s: a.s, max: a.n * 3, lv: levelOf(a.avg) };
+      });
+      p.space(6);
+      if (worst) {
+        var v = VERDICT[worst.lv.key];
+        var extra = [];
+        if (worst.avg < bestAvg || worst.lv.key === "watch" || worst.lv.key === "deep") {
+          extra.push("가장 낮게 나온 영역 · " + worst.name + " " + worst.s + " / " + worst.max + "점");
+        }
+        if (kd.answered < kd.count) extra.push("아직 " + (kd.count - kd.answered) + "문항이 남았어요. 다 체크하면 결과가 더 정확해져요.");
+        p.verdictBox({ title: v.t, body: v.d, extra: extra, bg: VERDICT_STYLE[worst.lv.key].bg, fg: VERDICT_STYLE[worst.lv.key].fg });
+      } else {
+        p.verdictBox({
+          title: "조금 더 체크해 주세요",
+          body: "영역마다 2문항 이상 체크하면 환산 결과가 나와요. 지금은 " + kd.answered + "문항을 체크했어요.",
+          bg: "#F7FCFA", fg: "#5E7B75"
+        });
+      }
+    } else if (ob) {
+      p.sectionTitle(String(sec++), "이 시기 핵심 관찰 체크", 380);
+      p.text(OBS[id].lead, { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 14 });
+      p.totalRow("‘예’ ", String(ob.yes), "/ " + ob.total + "개", ob.answered + " / " + ob.total + "문항");
+      p.space(2);
+      OBS[id].items.forEach(function (t, i) { p.checkRow(i, t, (obsAns[id] || {})[i]); });
+      p.space(4);
+      if (ob.answered === 0) {
+        p.verdictBox({ title: "아직 체크한 항목이 없어요", body: "검진 전에 이 화면에서 ‘예/아니오’를 눌러 두면 결과지에 함께 정리돼요.", bg: "#F7FCFA", fg: "#5E7B75" });
+      } else if (!ob.no.length) {
+        p.verdictBox({ title: "이 시기 핵심 신호는 모두 잘 보여요", body: "체크한 항목이 모두 ‘예’예요. 다음 검진 때도 이대로 확인하면 돼요.", bg: PDF_C.mintSoft, fg: "#256B60" });
+      } else {
+        p.verdictBox({
+          title: "진료 때 꼭 말씀하세요",
+          body: "‘아니오’로 체크한 항목이 " + ob.no.length + "개 있어요. 이 결과지를 보여 주면 상담이 빨라져요.",
+          extra: ob.no.map(function (n) { return (n.i + 1) + ". " + n.t; }),
+          bg: "#FFF7E7", fg: "#8A5A2B"
+        });
+      }
+    }
+
+    /* ── 질문 메모 ── */
+    p.sectionTitle(String(sec++), who + " 선생님께 물어볼 질문", 240);
+    if (asks.length) {
+      p.text("문진표에서 [선생님께 질문]으로 표시한 항목이에요. 대기실에서 이 종이를 그대로 보여 주세요.", { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 8 });
+      asks.forEach(function (q, i) { p.qItem(i + 1, q); });
+    } else {
+      p.text("아직 표시한 질문이 없어요. 검진 전에 ‘문진표에서 묻는 것’에서 [선생님께 질문]을 눌러 두면 여기에 정리돼요.", { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 10 });
+    }
+    if (memo) {
+      p.text("직접 적은 메모", { size: 22, weight: 800, color: "#8A6A4D", gapBefore: 10, gapAfter: 4 });
+      p.text(memo, { size: 24, weight: 600, color: PDF_C.ink, lh: 1.55, gapAfter: 6 });
+    }
+
+    /* ── 집콕 놀이 ── */
+    if (low.length) {
+      p.sectionTitle(String(sec++), "지금 같이 해볼 집콕 놀이", 360);
+      p.text("자가점검에서 낮게 나온 영역부터 골랐어요. 아이가 싫어하면 바로 멈춰 주세요.", { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 10 });
+      low.slice(0, 2).forEach(function (l) {
+        var spec = PLAY[id].areas[l.idx];
+        var tip = spec.tips[0];
+        p.playItem({ head: spec.name + " · " + l.s + " / " + l.max + "점", tip: tip.t, body: tip.d });
+      });
+    } else if (ob && PLAY[id]) {
+      p.sectionTitle(String(sec++), "이 시기 집콕 놀이", 360);
+      p.text("이 시기 발달을 자극하는 놀이 중에서 두 가지만 골랐어요.", { size: 21, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 10 });
+      PLAY[id].areas.slice(0, 2).forEach(function (spec) {
+        var tip = spec.tips[0];
+        p.playItem({ head: spec.name, tip: tip.t, body: tip.d });
+      });
+    }
+
+    /* ── 꼬리말 ── */
+    p.breakIfLess(300);
+    p.space(10);
+    p.rule({ h: 2, gapAfter: 16 });
+    p.text("이 리포트는 대기실에서 참고하도록 만든 자가점검 요약이에요. 공식 K-DST와 문진표를 대체하지 않고, 최종 판정은 " + who + " 선생님의 검진 결과지를 따릅니다.", { size: 20, weight: 500, color: PDF_C.light, lh: 1.5, gapAfter: 12 });
+    p.text("마미지니 · @mommy_ginie", { size: 23, weight: 900, color: PDF_C.mintDeep, gapAfter: 5 });
+    p.text("인스타그램 instagram.com/mommy_ginie · 네이버 블로그 m.blog.naver.com/0129jk", { size: 19, weight: 600, color: PDF_C.light, gapAfter: 4 });
+    p.text("만든 사람 · 마미지니 (8년 차 남매맘) · " + koDate(today), { size: 19, weight: 600, color: PDF_C.light });
+
+    p.finish();
+    return p.pages;
+  }
+
+  /* -------- 순수 JS PDF 조립(캔버스 JPEG 임베드) -------- */
+  function pdfStrBytes(s) {
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+    return out;
+  }
+
+  function pdfFromCanvases(canvases) {
+    var chunks = [], total = 0, offs = [];
+    function put(s) { var b = pdfStrBytes(s); chunks.push(b); total += b.length; }
+    function putB(u8) { chunks.push(u8); total += u8.length; }
+    function startObj(n) { offs[n] = total; put(n + " 0 obj\n"); }
+    function endObj() { put("endobj\n"); }
+
+    put("%PDF-1.4\n");
+    put("%\u00e2\u00e3\u00cf\u00d3\n");
+
+    var n = canvases.length;
+    var infoNum = 3 + n * 3;
+
+    startObj(1); put("<< /Type /Catalog /Pages 2 0 R >>\n"); endObj();
+    var kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
+    startObj(2); put("<< /Type /Pages /Count " + n + " /Kids [" + kids.join(" ") + "] >>\n"); endObj();
+
+    canvases.forEach(function (cv, idx) {
+      var pnum = 3 + idx * 3;
+      var b64 = cv.toDataURL("image/jpeg", 0.92).split(",")[1];
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+
+      startObj(pnum);
+      put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PDF_PT_W + " " + PDF_PT_H + "] /Resources << /ProcSet [/PDF /ImageC] /XObject << /Im0 " + (pnum + 2) + " 0 R >> >> /Contents " + (pnum + 1) + " 0 R >>\n");
+      endObj();
+
+      var content = pdfStrBytes("q\n" + PDF_PT_W + " 0 0 " + PDF_PT_H + " 0 0 cm\n/Im0 Do\nQ\n");
+      startObj(pnum + 1);
+      put("<< /Length " + content.length + " >>\nstream\n");
+      putB(content);
+      put("\nendstream\n");
+      endObj();
+
+      startObj(pnum + 2);
+      put("<< /Type /XObject /Subtype /Image /Width " + cv.width + " /Height " + cv.height +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bytes.length + " >>\nstream\n");
+      putB(bytes);
+      put("\nendstream\n");
+      endObj();
+    });
+
+    startObj(infoNum);
+    put("<< /Producer (Mommy Ginie Checkup Report) /Creator (Mommy Ginie) /Title (Mommy Ginie Checkup Result) >>\n");
+    endObj();
+
+    var xrefStart = total;
+    var size = infoNum + 1;
+    put("xref\n0 " + size + "\n");
+    put("0000000000 65535 f \n");
+    for (var o = 1; o < size; o++) {
+      put(("0000000000" + (offs[o] || 0)).slice(-10) + " 00000 n \n");
+    }
+    put("trailer\n<< /Size " + size + " /Root 1 0 R /Info " + infoNum + " 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF\n");
+
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  /* -------- 생성 · 공유 · 저장 -------- */
+  function buildPdfReport(id) {
+    if (!CHECKUPS[id]) id = currentId;
+    var canvases = composeReport(id);
+    var blob = pdfFromCanvases(canvases);
+    window.__lastPdf = { name: PDF_NAME, size: blob.size, pages: canvases.length, type: blob.type };
+    return { id: id, canvases: canvases, blob: blob, name: PDF_NAME };
+  }
+
+  function downloadPdfReport(r) {
+    var url = URL.createObjectURL(r.blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = r.name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 6000);
+  }
+
+  function sharePdfReport(r) {
+    var file = null;
+    try { file = new File([r.blob], r.name, { type: "application/pdf" }); } catch (e) { file = null; }
+    var can = false;
+    if (file && navigator.share && navigator.canShare) {
+      try { can = navigator.canShare({ files: [file] }); } catch (e2) { can = false; }
+    }
+    window.__lastShare = { canShareFiles: can };
+    if (!can) {
+      window.__lastShare.result = "download";
+      downloadPdfReport(r);
+      toast("PDF 파일을 저장했어요");
+      return;
+    }
+    navigator.share({
+      files: [file],
+      title: "우리 아이 영유아검진 결과 리포트",
+      text: "마미지니 영유아검진 결과 리포트 · " + CHECKUPS[r.id].tab + " 검진"
+    }).then(function () {
+      window.__lastShare.result = "shared";
+      toast("공유 창에서 카톡·파일로 보내세요");
+    }, function (err) {
+      window.__lastShare.result = "fallback:" + (err && err.name);
+      downloadPdfReport(r);
+      toast("PDF 파일을 저장했어요");
+    });
+  }
+
+  function reportHasData(id) {
+    var kd = KDST[id] ? kdstScore(id) : null;
+    var ob = OBS[id] ? obsScore(id) : null;
+    if (kd && kd.answered > 0) return true;
+    if (ob && ob.answered > 0) return true;
+    if (askItems(id).length) return true;
+    if ((memoText[id] || "").trim()) return true;
+    return false;
+  }
+
+  function emptyPdfToast() {
+    toast("문진표나 자가점검을 하나라도 체크하면 결과지를 만들 수 있어요");
+  }
+
+  function exportPdf(id) {
+    if (!reportHasData(id)) { emptyPdfToast(); return; }
+    var r = buildPdfReport(id);
+    sharePdfReport(r);
+  }
+
+  function openPdfPreview(id) {
+    if (!reportHasData(id)) { emptyPdfToast(); return; }
+    var r = buildPdfReport(id);
+    pdfPreview = r;
+    var box = $("#pdfPages");
+    box.innerHTML = "";
+    r.canvases.forEach(function (cv, i) {
+      var img = document.createElement("img");
+      img.src = cv.toDataURL("image/jpeg", 0.82);
+      img.alt = "검사 결과 리포트 " + (i + 1) + "장";
+      box.appendChild(img);
+    });
+    var t = $("#pdfModalTitle");
+    if (t) t.textContent = "검사 결과 리포트 미리보기 · " + r.canvases.length + "장";
+    $("#pdfModal").removeAttribute("hidden");
+    document.documentElement.style.overflow = "hidden";
+    var closeBtn = $("#pdfModal .pdf-close");
+    if (closeBtn && closeBtn.focus) closeBtn.focus();
+  }
+
+  function closePdfPreview() {
+    var m = $("#pdfModal");
+    if (m) m.setAttribute("hidden", "");
+    document.documentElement.style.overflow = "";
+    pdfPreview = null;
+  }
+
+  function pdfCtaHtml(id, kind) {
+    var label = kind === "obs" ? "우리 아이 관찰 결과 PDF 만들기 · 공유하기" : "우리 아이 검사 결과 PDF 만들기 · 공유하기";
+    var h = '<div class="pdf-cta" data-pdf-kind="' + kind + '">';
+    h += '<button type="button" class="pdf-btn" data-pdf-report="' + id + '">📄 ' + label + '</button>';
+    h += '<div class="pdf-row"><button type="button" class="pdf-btn alt" data-pdf-preview="' + id + '">결과지 미리보기</button></div>';
+    h += '<p class="pdf-note">선택한 차수 · 생년월일·생후 개월 · 영역별 점수와 막대 · 질문 메모 · 추천 놀이까지 A4 1~2장 요약지로 만들어 카톡이나 파일로 바로 보내요.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.className = "show";
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = ""; }, 2200);
+  }
+
+  function copyLink() {
+    var url = location.href.split("#")[0] + "#" + currentId;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast("링크를 복사했어요"); }, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast("링크를 복사했어요"); } catch (e) { toast("주소창의 링크를 복사해 주세요"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function share() {
+    var url = location.href.split("#")[0] + "#" + currentId;
+    if (navigator.share) {
+      navigator.share({
+        title: "영유아 건강검진 1~8차 커닝페이퍼",
+        text: "소아과 대기실에서 바로 보는 영유아검진 커닝페이퍼",
+        url: url
+      }).catch(function () {});
+    } else {
+      copyLink();
+    }
+  }
+
+  function init() {
+    buildTabs();
+
+    var hash = (location.hash || "").replace("#", "");
+    var startId = CHECKUPS[hash] ? hash : "c1";
+    selectChart(startId, false);
+
+    var today = new Date();
+    var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    $("#birth").setAttribute("max", iso);
+
+    $("#birth").addEventListener("change", handleBirth);
+    $("#birth").addEventListener("input", function () {
+      if ($("#birth").value && $("#birth").value.length === 10) handleBirth();
+    });
+
+    $("#shareTop").addEventListener("click", share);
+
+    var pdfModal = $("#pdfModal");
+    if (pdfModal) {
+      pdfModal.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t === pdfModal) { closePdfPreview(); return; }
+        var btn = t && t.closest ? t.closest("button") : null;
+        if (!btn) return;
+        if (btn.hasAttribute("data-pdf-close")) { closePdfPreview(); return; }
+        if (btn.hasAttribute("data-pdf-share")) {
+          var rs = pdfPreview || buildPdfReport(currentId);
+          closePdfPreview();
+          sharePdfReport(rs);
+          return;
+        }
+        if (btn.hasAttribute("data-pdf-download")) {
+          var rd = pdfPreview || buildPdfReport(currentId);
+          closePdfPreview();
+          downloadPdfReport(rd);
+          toast("PDF 파일을 저장했어요");
+          return;
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.key === "Esc") && !pdfModal.hasAttribute("hidden")) closePdfPreview();
+      });
+    }
+
+    var detailBox = $("#detail");
+    detailBox.addEventListener("click", onDetailClick);
+    detailBox.addEventListener("input", function (e) {
+      var el = e.target;
+      if (el && el.hasAttribute && el.hasAttribute("data-memo-input")) {
+        memoText[currentId] = el.value;
+      }
+    });
+
+    $("#resetChecks").addEventListener("click", function () {
+      var items = checklistItems();
+      items.forEach(function (it) { delete checked[it.key]; });
+      renderChecklist();
+      toast("체크를 초기화했어요");
+    });
+
+    window.addEventListener("hashchange", function () {
+      var id = (location.hash || "").replace("#", "");
+      if (CHECKUPS[id] && id !== currentId) selectChart(id, false);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

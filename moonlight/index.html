@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전국 달빛어린이병원 찾기 · 마미지니</title>
+<meta name="description" content="밤에 아픈 아이, 어디로 갈까? 전국 달빛어린이병원 175곳의 진료시간·전화번호·위치를 시/도·시군구별로 한 번에. 달빛병원과 일반 야간 소아과, 응급실의 차이까지 2026년 보건복지부 운영지침 기준으로 정리했습니다.">
+<meta name="theme-color" content="#0C1626">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전국 달빛어린이병원 찾기 · 마미지니">
+<meta property="og:description" content="밤 12시까지 아이를 봐주는 병원, 우리 동네에 있을까? 전국 175곳 진료시간·전화·지도 한 번에.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0C1626;
+    --navy-2:#111F35;
+    --card:#16263F;
+    --card-2:#1B2E4C;
+    --line:rgba(245,201,123,.16);
+    --line-2:rgba(255,255,255,.08);
+    --gold:#F5C97B;
+    --gold-deep:#E0A94F;
+    --cream:#FBF3E4;
+    --text:#EAF1FA;
+    --sub:#A6B6CD;
+    --mint:#49D8A4;
+    --violet:#B4A1F5;
+    --coral:#FF8F73;
+    --shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;letter-spacing:-.01em;
+    background:
+      radial-gradient(120% 55% at 92% -6%, rgba(245,201,123,.16) 0%, rgba(245,201,123,0) 60%),
+      radial-gradient(90% 45% at -10% 22%, rgba(90,126,200,.20) 0%, rgba(90,126,200,0) 60%),
+      var(--navy);
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
+  a{color:inherit}
+  button,select,input{font-family:inherit;font-size:inherit;color:inherit}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+
+  /* ── topbar ───────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 2px;background:rgba(12,22,38,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-2);
+  }
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:14px}
+  .brand .moon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;
+    background:linear-gradient(150deg,#263A5C,#16263F);border:1px solid var(--line);box-shadow:inset 0 0 12px rgba(245,201,123,.25)}
+  .brand small{display:block;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+  .call119{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:12.5px;
+    background:rgba(255,143,115,.14);color:#FFBFAE;border:1px solid rgba(255,143,115,.35);
+    padding:9px 12px;border-radius:999px;min-height:38px;
+  }
+
+  /* ── hero ─────────────────────────────── */
+  .hero{padding:26px 2px 10px;position:relative}
+  .eyebrow{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+  .hero h1{margin-top:10px;font-size:clamp(29px,7.8vw,40px);line-height:1.22;letter-spacing:-.04em;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .lede{margin-top:13px;font-size:15px;color:#C9D6E6;max-width:36em}
+  .clockline{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:#D6E2F0}
+  .pill.live{background:rgba(73,216,164,.12);border-color:rgba(73,216,164,.35);color:#9DF0D0}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(73,216,164,.18)}
+  .hero-cta{display:flex;gap:8px;margin-top:18px}
+  .hero-cta a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;padding:14px 10px;border-radius:15px}
+  .btn-gold{background:linear-gradient(180deg,#F8D28C,#E9B45C);color:#2A1E0C;box-shadow:0 8px 20px rgba(224,169,79,.25)}
+  .btn-line{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--cream)}
+  .statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:18px}
+  .stat{background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:13px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:17px;color:var(--gold);letter-spacing:-.02em}
+  .stat span{display:block;font-size:10.5px;color:var(--sub);margin-top:2px;line-height:1.3}
+
+  /* ── section ──────────────────────────── */
+  section{margin-top:26px;scroll-margin-top:64px}
+  #top{scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+  .sec-head h2{font-size:19px;letter-spacing:-.03em;font-weight:900}
+  .sec-head .num{font-size:11.5px;font-weight:900;color:var(--navy);background:var(--gold);border-radius:6px;padding:2px 6px;transform:translateY(-2px)}
+  .sec-head p{font-size:12px;color:var(--sub);font-weight:600}
+
+  /* ── compare ──────────────────────────── */
+  .cmp{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:14px 12px 12px}
+  .cmp-note{font-size:11.5px;color:var(--sub);margin-bottom:10px;display:flex;gap:6px;align-items:flex-start;line-height:1.55}
+  .cmp-note b{color:#FFDCA0}
+  .cmp-table{display:flex;flex-direction:column}
+  .crow{display:grid;grid-template-columns:64px 1.18fr 1fr 1fr;border-bottom:1px solid var(--line-2)}
+  .crow:last-child{border-bottom:0}
+  .clabel{font-size:11.5px;font-weight:800;color:var(--gold);padding:12px 8px 12px 4px;white-space:nowrap}
+  .cc{padding:12px 10px;font-size:12.2px;color:#D3DFEE;line-height:1.5}
+  .cc b{display:block;color:#fff;font-weight:800;font-size:12.4px;line-height:1.45}
+  .cc.moon{background:rgba(245,201,123,.055);color:#F0E3CE}
+  .cc.moon b{color:#FFEBC8}
+  .cc .small{display:block;font-size:10.8px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .cc.moon .small{color:#C6AE84}
+  .cc .tag{display:none}
+  .chead .cc{border-radius:12px 12px 0 0;background:rgba(255,255,255,.04)}
+  .chead .cc b{font-size:12.8px}
+  .chead .cc span{display:block;font-size:10.5px;font-weight:700;color:var(--sub);margin-top:2px}
+  .chead .cc.moon{background:linear-gradient(180deg,rgba(245,201,123,.22),rgba(245,201,123,.08))}
+  .chead .cc.moon b{color:#FFE3AD}
+  .chead .cc.moon span{color:#E0C089}
+  @media (max-width:559px){
+    .cmp{padding:12px 11px}
+    .cmp-table{gap:2px}
+    .crow{display:block;border-bottom:0;padding:9px 0 4px;border-top:1px solid var(--line-2)}
+    .crow:first-child{border-top:0;padding-top:0}
+    .clabel{padding:2px 2px 7px;font-size:12.5px;letter-spacing:-.01em}
+    .cc{border-radius:11px;padding:9px 11px;margin-bottom:5px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+    .cc .tag{display:inline-block;font-size:10px;font-weight:800;color:#8FA3BD;margin-bottom:3px;letter-spacing:.02em}
+    .cc.moon{background:rgba(245,201,123,.09);border-color:rgba(245,201,123,.28)}
+    .cc.moon .tag{color:#FFDCA0}
+    .cc b{font-size:12.6px}
+    .chead{display:none}
+  }
+  .three{display:grid;gap:8px;margin-top:12px}
+  .take{display:flex;gap:9px;background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:13px;padding:11px 12px}
+  .take .ico{font-size:16px;line-height:1.3}
+  .take b{display:block;font-size:13px;color:#fff;font-weight:800}
+  .take span{font-size:11.8px;color:var(--sub);line-height:1.5}
+
+  /* triage */
+  .triage{display:grid;gap:8px;margin-top:12px}
+  .tcard{border-radius:14px;padding:12px 13px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+  .tcard.red{background:rgba(255,143,115,.10);border-color:rgba(255,143,115,.32)}
+  .tcard.gold{background:rgba(245,201,123,.09);border-color:rgba(245,201,123,.30)}
+  .tcard.blue{background:rgba(120,160,235,.08);border-color:rgba(120,160,235,.26)}
+  .tcard h4{font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px}
+  .tcard p{font-size:11.8px;color:var(--sub);margin-top:5px;line-height:1.55}
+  .tcard .go{font-size:11px;font-weight:800;margin-top:7px;display:inline-block}
+  .tcard.red .go{color:#FFB8A5}
+  .tcard.gold .go{color:var(--gold)}
+  .tcard.blue .go{color:#A9C4F5}
+
+  /* ── finder ───────────────────────────── */
+  .searchbox{position:relative;margin-bottom:9px}
+  .searchbox input{
+    width:100%;padding:14px 40px 14px 40px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:14.5px;outline:none;
+  }
+  .searchbox input::placeholder{color:#7F91AA}
+  .searchbox input:focus{border-color:rgba(245,201,123,.6);box-shadow:0 0 0 3px rgba(245,201,123,.12)}
+  .searchbox .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7}
+  .searchbox .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--sub);font-size:16px;padding:8px;cursor:pointer;display:none}
+  .searchbox.has .clr{display:block}
+  .qfilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{
+    border:1px solid var(--line-2);background:rgba(255,255,255,.035);color:#CFDBEA;
+    border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;min-height:34px;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .chip.on{background:rgba(245,201,123,.16);border-color:rgba(245,201,123,.55);color:#FFE1A8}
+  .chip small{font-size:10.5px;opacity:.7;font-weight:700}
+  .sido-scroll{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .sido{
+    flex:0 0 auto;border:1px solid var(--line-2);background:rgba(255,255,255,.035);color:#CFDBEA;
+    border-radius:12px;padding:9px 11px;font-size:13px;font-weight:800;cursor:pointer;min-height:38px;text-align:center;line-height:1.15;
+  }
+  .sido .c{display:block;font-size:10px;font-weight:700;color:#8296B0;margin-top:2px}
+  .sido.on{background:linear-gradient(180deg,#F8D28C,#E9B45C);color:#2A1E0C;border-color:#F8D28C}
+  .sido.on .c{color:#6B4E1C}
+  .gu-wrap{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+  .gu-wrap .chip{font-size:12px;padding:7px 11px;min-height:32px}
+  .gu-wrap .morechip{color:#8FA3BD;border-style:dashed;background:transparent}
+  .listbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+  .count{font-size:12.5px;color:var(--sub);font-weight:700}
+  .count b{color:var(--gold);font-size:14px}
+  select.sort{
+    background:var(--card);border:1px solid var(--line-2);color:#CFDBEA;border-radius:10px;
+    padding:8px 10px;font-size:12px;font-weight:700;min-height:36px;
+  }
+
+  .card{
+    background:linear-gradient(180deg,var(--card),#132138);
+    border:1px solid var(--line-2);border-radius:17px;padding:13px 14px;margin-bottom:9px;
+    box-shadow:var(--shadow);
+  }
+  .card.opennow{border-color:rgba(73,216,164,.38)}
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card h3{font-size:15.5px;line-height:1.32;letter-spacing:-.02em;font-weight:900;color:#fff}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .b-now{background:rgba(73,216,164,.15);color:#8FF0CC;border-color:rgba(73,216,164,.4)}
+  .b-soon{background:rgba(255,143,115,.14);color:#FFB9A6;border-color:rgba(255,143,115,.38)}
+  .b-closed{background:rgba(255,255,255,.05);color:#93A6BF;border-color:var(--line-2)}
+  .b-night{background:rgba(245,201,123,.14);color:#FFDCA0;border-color:rgba(245,201,123,.35)}
+  .b-weekend{background:rgba(180,161,245,.14);color:#CFC2FF;border-color:rgba(180,161,245,.35)}
+  .b-er{background:rgba(255,143,115,.12);color:#FFC0B0;border-color:rgba(255,143,115,.3)}
+  .todayline{margin-top:9px;font-size:12.5px;background:rgba(245,201,123,.08);border:1px dashed rgba(245,201,123,.28);border-radius:10px;padding:8px 10px;color:#F0E2C9}
+  .todayline b{color:#FFDCA0;font-weight:900}
+  .addr{margin-top:9px;font-size:12.3px;color:var(--sub);line-height:1.5}
+  .addr .tel{display:block;margin-top:4px;color:#D8E4F2;font-weight:800;font-size:13px;letter-spacing:.02em}
+  .actions{display:flex;gap:6px;margin-top:11px}
+  .actions a{flex:1;text-align:center;text-decoration:none;font-size:12.5px;font-weight:800;padding:11px 6px;border-radius:11px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .a-tel{background:linear-gradient(180deg,#F8D28C,#E9B45C);color:#2A1E0C}
+  .a-map{background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:#D7E3F1}
+  .more{margin-top:9px}
+  .more summary{cursor:pointer;font-size:11.5px;color:#8FA3BD;font-weight:700;list-style:none;display:flex;align-items:center;gap:5px;padding:4px 0}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"▾";font-size:10px;transition:transform .15s}
+  .more[open] summary::after{transform:rotate(180deg)}
+  .hours{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.8px}
+  .hours th,.hours td{padding:6px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+  .hours th{width:66px;color:var(--sub);font-weight:700}
+  .hours td{color:#D6E2F0;font-weight:600}
+  .hours tr.today th,.hours tr.today td{background:rgba(245,201,123,.1);color:#FFE2AC}
+  .hours tr.off td{color:#7E90A8}
+  .depts{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+  .depts span{font-size:10.5px;color:#B7C7DA;background:rgba(255,255,255,.05);border:1px solid var(--line-2);border-radius:7px;padding:3px 7px}
+  .parking{font-size:11.5px;color:#93A6BF;margin-top:9px;line-height:1.5}
+  .parking a{color:#FFDCA0;font-weight:800;text-decoration:none}
+  .empty{text-align:center;padding:34px 10px;color:var(--sub);font-size:13.5px;line-height:1.7}
+  .empty b{color:var(--gold)}
+
+  /* ── footer ───────────────────────────── */
+  .disclaimer{margin-top:22px;background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-left:3px solid var(--coral);border-radius:12px;padding:13px 14px;font-size:11.8px;color:#B9C8DA;line-height:1.65}
+  .disclaimer b{color:#FFC4B4}
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:#7F91AA;line-height:1.8}
+  footer .f-links{display:flex;justify-content:center;gap:7px;margin:10px 0;flex-wrap:wrap}
+  footer .f-links a{text-decoration:none;font-weight:800;color:#D9C49A;background:rgba(245,201,123,.08);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:11.5px}
+  .src{font-size:10.5px;color:#6B7C94;margin-top:8px}
+  .src a{color:#93A6BF}
+  .toplink{display:inline-block;margin-top:14px;font-size:11.5px;color:#8FA3BD;text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 13px}
+
+  @media (min-width:900px){
+    .wrap{max-width:880px}
+    .sido-scroll{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 8px}
+    #list{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+    #list .card{margin-bottom:0}
+    .hero h1{font-size:44px}
+  }
+  @media (min-width:560px){
+    .statstrip{grid-template-columns:repeat(4,1fr);gap:9px}
+    .three{grid-template-columns:1fr 1fr 1fr}
+  }
+  @media (max-width:380px){
+    .hero h1{font-size:27px}
+    .stat b{font-size:15px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .card{transition:border-color .18s}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="#top">
+      <span class="moon">🌙</span>
+      <span>마미지니<small>@mommy_ginie · 네이버 공식 육아 인플루언서</small></span>
+    </a>
+    <a class="call119" href="tel:119">☎ 119</a>
+  </div>
+
+  <div id="top" class="hero">
+    <p class="eyebrow">아픈 밤, 우리 동네 병원</p>
+    <h1>전국 <em>달빛어린이병원</em><br>175곳 찾기</h1>
+    <p class="lede">밤 12시까지 아이를 봐주는 병원, 우리 동네에도 있을까요? 시·도별로 골라서 진료시간·전화번호·위치를 바로 확인하고, 전화 한 통으로 접수 가능한지 물어보세요.</p>
+    <div class="clockline">
+      <span class="pill live"><i class="dot"></i><span id="nowtext">지금 시각 확인 중</span></span>
+      <span class="pill" id="todaytext">오늘 운영시간 표시 중</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-gold" href="#finder">내 지역 병원 찾기</a>
+      <a class="btn-line" href="#compare">달빛병원이 뭔데?</a>
+    </div>
+    <div class="statstrip">
+      <div class="stat"><b id="s-total">175</b><span>전국 지정 병원</span></div>
+      <div class="stat"><b>16</b><span>시·도</span></div>
+      <div class="stat"><b id="s-night">127</b><span>밤 11시 이후</span></div>
+      <div class="stat"><b id="s-week">164</b><span>주말·공휴일</span></div>
+    </div>
+  </div>
+
+  <!-- ① 비교 -->
+  <section id="compare">
+    <div class="sec-head">
+      <h2>달빛병원 vs 야간 소아과 vs 응급실</h2>
+      <span class="num">1</span>
+    </div>
+    <p style="font-size:12.5px;color:#A6B6CD;margin:-4px 0 11px">2026년 보건복지부 <b style="color:#D9C49A">달빛어린이병원 운영지침</b> 기준으로 정리했어요. 같은 '밤에 하는 병원'이라도 제도가 다릅니다.</p>
+
+    <div class="cmp">
+      <div class="cmp-note">🌙 <span>달빛어린이병원은 <b style="color:#FFDCA0">응급실이 아닌 외래</b>로, 야간·휴일 소아 진료를 위해 나라가 지정한 병원이에요.</span></div>
+      <div class="cmp-table">
+        <div class="crow chead"><div class="clabel"></div><div class="cc moon"><b>🌙 달빛어린이병원</b><span>지정 야간·휴일 소아 진료</span></div><div class="cc"><b>일반 야간진료 소아과</b><span>그냥 늦게까지 하는 의원</span></div><div class="cc"><b>응급실</b><span>응급의료기관</span></div></div>
+        <div class="crow"><div class="clabel">지정</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>시·도가 공모·심사해 지정</b><span class="small">응급의료에 관한 법률 제34조의2 · 지정 2년 · 시군구당 1곳 원칙(18세 이하 5만 명마다 +1)</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>지정 없음</b><span class="small">병원이 자체적으로 야간 시간을 정함</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>응급의료기관 지정</b><span class="small">권역·지역응급의료센터 등</span></div></div>
+        <div class="crow"><div class="clabel">진료시간</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>평일 18~23시 (모범 18~24시)</b><span class="small">토·일·공휴일 10~18시(모범 09~22시) · 연 3일 이하만 휴진</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>병원마다 제각각</b><span class="small">21~22시 마감이 흔하고, 주말·공휴일은 닫는 곳도 많음</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>24시간 365일</b><span class="small">연중무휴</span></div></div>
+        <div class="crow"><div class="clabel">진료 대상</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>18세 이하 소아청소년</b><span class="small">소아청소년과 전문의가 야간·휴일 진료</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>연령 제한 없음</b><span class="small">소아 진료 여부는 병원별</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>응급환자</b><span class="small">중증도 분류 후 진료</span></div></div>
+        <div class="crow"><div class="clabel">비용</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>야간진료관리료 건강보험 적용</b><span class="small">의원 13,890~23,450원 · 병원 12,180~20,560원(주당 운영시간별), 본인부담은 그 일부. 응급의료관리료는 부과 불가</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>야간진료관리료 없음</b><span class="small">진찰료에 야간 가산이 붙더라도 별도 관리료는 없어 부담이 상대적으로 적을 수 있음</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>응급의료관리료 별도</b><span class="small">경증이면 대기가 길어 밤을 새우기 쉬움</span></div></div>
+        <div class="crow"><div class="clabel">약국</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>협력약국 연계</b><span class="small">야간조제관리료(4,310원) 적용 · 지정 약국에서 밤늦게 조제. 단 원내 조제는 안 됨</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>보장 없음</b><span class="small">문 닫은 약국이 대부분, 심야약국을 따로 찾아야 함</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>병원 안에서 처치·조제</b><span class="small">입원·수술 등 다음 단계로 바로 연결</span></div></div>
+        <div class="crow"><div class="clabel">접수·대기</div><div class="cc moon"><span class="tag">🌙 달빛</span><b>운영시간은 '접수 시각' 기준</b><span class="small">시간 안에 접수한 환자는 진료 거부 불가 · 다만 대기가 길면 진료가 늦어질 수 있어 출발 전 전화 필수</span></div><div class="cc"><span class="tag">🏥 야간 소아과</span><b>마감 전이라도 조기 마감·대기 가능</b><span class="small">전화 없이 가면 헛걸음할 수 있음</span></div><div class="cc"><span class="tag">🚑 응급실</span><b>중증도 분류</b><span class="small">경증은 뒤로 밀림</span></div></div>
+      </div>
+
+      <div class="three">
+        <div class="take"><span class="ico">🪙</span><div><b>응급실보다 훨씬 가벼운 비용</b><span>달빛병원 외래는 응급의료관리료를 받을 수 없어요. 지정 전보다 본인부담이 조금 오를 수는 있어요.</span></div></div>
+        <div class="take"><span class="ico">💊</span><div><b>밤에 약도 받을 수 있어요</b><span>협력약국이 지정돼 야간조제관리료로 늦은 시간 조제가 가능해요. 문 닫은 약국 걱정이 덜해요.</span></div></div>
+        <div class="take"><span class="ico">🕛</span><div><b>밤 11시 이후까지 127곳</b><span>평일 11시 이후까지 여는 곳이 127곳, 그중 자정까지 하는 곳은 20곳이에요. '지금 진료 중' 필터로 바로 확인하세요.</span></div></div>
+      </div>
+    </div>
+
+    <div class="triage">
+      <div class="tcard red">
+        <h4>🚑 지금 바로 119 / 응급실</h4>
+        <p>숨쉬기 힘들어하거나 입술이 파래질 때 · 경련 · 의식이 없을 때 · 3개월 미만 아기의 38도 이상 발열 · 물도 못 넘길 만큼 처질 때</p>
+        <span class="go">→ 판단이 애매하면 망설이지 말고 119</span>
+      </div>
+      <div class="tcard gold">
+        <h4>🌙 달빛어린이병원</h4>
+        <p>38도 이상 열 · 구토·설사 · 귀 통증 · 심한 기침 · 갑자기 생긴 발진. 아이가 보채지만 대화와 반응은 되는 상태</p>
+        <span class="go">→ 아래에서 우리 동네 병원 찾고 전화 먼저</span>
+      </div>
+      <div class="tcard blue">
+        <h4>🌤 다음 날 아침 단골 소아과</h4>
+        <p>가벼운 콧물과 미열 · 예방접종 상담 · 서류·진단서 · 성장 상담처럼 급하지 않은 일</p>
+        <span class="go">→ 밤에 응급실 갈 일은 아니에요</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 찾기 -->
+  <section id="finder">
+    <div class="sec-head">
+      <h2>우리 지역 달빛병원 찾기</h2>
+      <span class="num">2</span>
+    </div>
+    <p style="font-size:12.5px;color:#A6B6CD;margin:-4px 0 11px">시·도를 고르면 시·군·구가 나와요. 병원명이나 동네 이름으로 바로 검색해도 됩니다.</p>
+
+    <div class="searchbox" id="searchbox">
+      <span class="mag">🔍</span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="병원명 · 구 · 동으로 검색 (예: 다산, 해운대)" aria-label="병원명, 시군구, 동 검색">
+      <button class="clr" id="clr" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <div class="qfilter" id="qfilter">
+      <button class="chip" data-f="now" aria-pressed="false">🟢 지금 진료 중</button>
+      <button class="chip" data-f="night" aria-pressed="false">🌙 밤 11시 이후</button>
+      <button class="chip" data-f="weekend" aria-pressed="false">📅 주말·공휴일</button>
+      <button class="chip" data-f="er" aria-pressed="false">🚑 응급실 있는 곳</button>
+    </div>
+
+    <div class="sido-scroll" id="sidos" role="tablist" aria-label="시도 선택"></div>
+    <div class="gu-wrap" id="gus"></div>
+
+    <div class="listbar">
+      <span class="count" id="count"></span>
+      <select class="sort" id="sort" aria-label="정렬">
+        <option value="now">지금 열린 순</option>
+        <option value="close">마감 늦은 순</option>
+        <option value="name">이름순</option>
+      </select>
+    </div>
+
+    <div id="list"></div>
+  </section>
+
+  <div class="disclaimer">
+    <b>방문 전 꼭 전화하세요.</b> 진료시간은 보건복지부·중앙응급의료센터 E-Gen 공식 목록(2026년 12월 2일 기준)이고, 병원 사정으로 갑자기 바뀔 수 있어요. 운영시간은 '접수 시각' 기준이라 시간 안에 접수하면 진료를 거부할 수 없지만, 대기가 길면 실제 진료는 늦어질 수 있습니다. 주차 여부는 공식 자료에 없어 카드마다 지도 링크로 확인하실 수 있게 했어요. 아이 상태가 급하면 119에 먼저 연락하세요.
+  </div>
+
+  <footer>
+    <div class="f-links">
+      <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">📷 인스타 @mommy_ginie</a>
+      <a href="https://m.blog.naver.com/0129jk" target="_blank" rel="noopener">✏️ 네이버 블로그</a>
+      <a href="tel:119">🚑 119</a>
+    </div>
+    <div>마미지니 | 네이버 공식 육아 인플루언서 · 8년 차 남매맘의 육아 커닝페이퍼 🌙</div>
+    <div class="src">출처: 중앙응급의료센터 E-Gen 달빛어린이병원 목록 · 보건복지부 「2026년도 소아 야간·휴일 진료기관 운영지침」<br><a href="https://www.e-gen.or.kr/moonlight/main.do" target="_blank" rel="noopener">e-gen.or.kr 달빛어린이병원</a></div>
+    <a class="toplink" href="#top">↑ 맨 위로</a>
+  </footer>
+</div>
+
+<script>
+const MOON_DATA = {"sidos":[{"n":"서울","c":21},{"n":"경기","c":47},{"n":"인천","c":10},{"n":"부산","c":13},{"n":"대구","c":7},{"n":"대전","c":8},{"n":"광주·전남","c":13},{"n":"울산","c":3},{"n":"세종","c":1},{"n":"강원","c":6},{"n":"충북","c":6},{"n":"충남","c":6},{"n":"전북","c":8},{"n":"경북","c":8},{"n":"경남","c":14},{"n":"제주","c":4}],"gus":{"서울":[{"n":"강남구","c":2},{"n":"강서구","c":2},{"n":"서초구","c":2},{"n":"송파구","c":2},{"n":"양천구","c":2},{"n":"강동구","c":1},{"n":"광진구","c":1},{"n":"구로구","c":1},{"n":"노원구","c":1},{"n":"마포구","c":1},{"n":"성동구","c":1},{"n":"성북구","c":1},{"n":"영등포구","c":1},{"n":"은평구","c":1},{"n":"중구","c":1},{"n":"중랑구","c":1}],"부산":[{"n":"강서구","c":2},{"n":"금정구","c":1},{"n":"기장군","c":1},{"n":"남구","c":1},{"n":"동구","c":1},{"n":"동래구","c":1},{"n":"부산진구","c":1},{"n":"북구","c":1},{"n":"사하구","c":1},{"n":"수영구","c":1},{"n":"영도구","c":1},{"n":"해운대구","c":1}],"대구":[{"n":"달서구","c":2},{"n":"남구","c":1},{"n":"달성군","c":1},{"n":"동구","c":1},{"n":"북구","c":1},{"n":"수성구","c":1}],"인천":[{"n":"검단구","c":2},{"n":"미추홀구","c":2},{"n":"연수구","c":2},{"n":"계양구","c":1},{"n":"부평구","c":1},{"n":"서해구","c":1},{"n":"영종구","c":1}],"광주·전남":[{"n":"순천시","c":3},{"n":"북구","c":2},{"n":"여수시","c":2},{"n":"광산구","c":1},{"n":"광양시","c":1},{"n":"나주시","c":1},{"n":"남구","c":1},{"n":"목포시","c":1},{"n":"서구","c":1}],"대전":[{"n":"유성구","c":3},{"n":"서구","c":2},{"n":"대덕구","c":1},{"n":"동구","c":1},{"n":"중구","c":1}],"울산":[{"n":"남구","c":1},{"n":"북구","c":1},{"n":"울주군","c":1}],"세종":[{"n":"세종시","c":1}],"경기":[{"n":"김포시","c":3},{"n":"의정부시","c":3},{"n":"파주시","c":3},{"n":"평택시","c":3},{"n":"화성시 동탄구","c":3},{"n":"고양시 덕양구","c":2},{"n":"광명시","c":2},{"n":"남양주시","c":2},{"n":"성남시 분당구","c":2},{"n":"수원시 팔달구","c":2},{"n":"안산시 단원구","c":2},{"n":"오산시","c":2},{"n":"용인시 기흥구","c":2},{"n":"하남시","c":2},{"n":"고양시 일산서구","c":1},{"n":"광주시","c":1},{"n":"구리시","c":1},{"n":"부천시 소사구","c":1},{"n":"부천시 원미구","c":1},{"n":"수원시 권선구","c":1},{"n":"수원시 영통구","c":1},{"n":"수원시 장안구","c":1},{"n":"안성시","c":1},{"n":"안양시 동안구","c":1},{"n":"양주시","c":1},{"n":"용인시 수지구","c":1},{"n":"의왕시","c":1},{"n":"포천시","c":1}],"강원":[{"n":"강릉시","c":1},{"n":"속초시","c":1},{"n":"영월군","c":1},{"n":"원주시","c":1},{"n":"춘천시","c":1},{"n":"태백시","c":1}],"충북":[{"n":"청주시 흥덕구","c":2},{"n":"진천군","c":1},{"n":"청주시 상당구","c":1},{"n":"청주시 청원구","c":1},{"n":"충주시","c":1}],"충남":[{"n":"아산시","c":2},{"n":"천안시 서북구","c":2},{"n":"공주시","c":1},{"n":"서산시","c":1}],"전북":[{"n":"전주시 덕진구","c":2},{"n":"전주시 완산구","c":2},{"n":"군산시","c":1},{"n":"김제시","c":1},{"n":"남원시","c":1},{"n":"부안군","c":1}],"경북":[{"n":"구미시","c":3},{"n":"경산시","c":1},{"n":"경주시","c":1},{"n":"영천시","c":1},{"n":"포항시 남구","c":1},{"n":"포항시 북구","c":1}],"경남":[{"n":"거제시","c":2},{"n":"김해시","c":2},{"n":"거창군","c":1},{"n":"남해군","c":1},{"n":"밀양시","c":1},{"n":"사천시","c":1},{"n":"양산시","c":1},{"n":"진주시","c":1},{"n":"창원시 마산회원구","c":1},{"n":"창원시 성산구","c":1},{"n":"통영시","c":1},{"n":"함양군","c":1}],"제주":[{"n":"제주시","c":3},{"n":"서귀포시","c":1}]},"hospitals":[{"i":"A1100170","n":"의료법인우리아이들의료재단우리아이들병원","s":"서울","g":"구로구","d":"구로동","a":"서울특별시 구로구 새말로 15, 2~10층,11층 일부호 (구로동, 삼전 솔하임)","t":"02-858-0100","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","구강내과","내과","비뇨의학과","소아치과","안과","영상의학과"],"ph":true},{"i":"A1101174","n":"키즈웰소아청소년과의원","s":"서울","g":"중랑구","d":"묵동","a":"서울특별시 중랑구 동일로 932, 202동 210,211,302호 (묵동, 묵동자이아파트)","t":"02-972-7975","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","재활의학과","피부과"],"ph":true},{"i":"A1105874","n":"24시열린의원","s":"서울","g":"광진구","d":"자양동","a":"서울특별시 광진구 능동로 90, 3층 (자양동, 더클래식500)","t":"02-455-2475","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A1106273","n":"연세곰돌이소아청소년과의원","s":"서울","g":"서초구","d":"방배동","a":"서울특별시 서초구 방배로 226, 넥센강남타워 3층 (방배동)","t":"02-596-4585","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","비뇨의학과","안과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A1106556","n":"연세의원","s":"서울","g":"강서구","d":"화곡동","a":"서울특별시 강서구 화곡로 197, 1,2층 (화곡동)","t":"02-2601-3433","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A1116443","n":"365다움의원","s":"서울","g":"성동구","d":"행당동","a":"서울특별시 성동구 왕십리광장로 17, 왕십리민자역사 4층 (행당동)","t":"02-2297-1755","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","정신건강의학과","피부과"],"ph":true},{"i":"A1116904","n":"미즈아이프라자산부인과의원","s":"서울","g":"노원구","d":"상계동","a":"서울특별시 노원구 동일로 1669, 수락프라자 (상계동)","t":"02-931-5224","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1140],[540,1140],[540,1140]],"p":["소아청소년과","가정의학과","산부인과"],"ph":true},{"i":"A1116912","n":"24시열린의원","s":"서울","g":"양천구","d":"목동","a":"서울특별시 양천구 목동동로 233-1, 109호 (목동, 현대드림타워)","t":"02-2644-2475","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","병리과","응급의학과"],"ph":true},{"i":"A1117613","n":"24시열린의원","s":"서울","g":"송파구","d":"잠실동","a":"서울특별시 송파구 백제고분로 187, 2층 205,206호 (잠실동, 파크인수)","t":"02-415-2475","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[510,1440],[510,1440],[510,1440]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A1118816","n":"세곡달빛의원","s":"서울","g":"강남구","d":"세곡동","a":"서울특별시 강남구 헌릉로569길 27, 2층 (세곡동, 2층일부(201-2호,202호))","t":"02-459-0119","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1290],[540,1290],[540,1290]],"p":["소아청소년과","가정의학과","내과","응급의학과","정형외과"],"ph":true},{"i":"A1119959","n":"24시열린의원","s":"서울","g":"마포구","d":"상암동","a":"서울특별시 마포구 월드컵북로 396, 누리꿈스퀘어 지하층 B1095호 (상암동)","t":"02-2132-2475","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A1120080","n":"성북우리아이들병원","s":"서울","g":"성북구","d":"하월곡동","a":"서울특별시 성북구 동소문로46길 10 (하월곡동)","t":"02-912-0100","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","구강내과","구강병리과","구강악안면방사선과","구강안면외과","내과","비뇨의학과"],"ph":true},{"i":"A1120565","n":"서울삼육오의원","s":"서울","g":"영등포구","d":"영등포동8가","a":"서울특별시 영등포구 영중로 119, 리마크빌 영등포 2층 204-1호 (영등포동8가)","t":"02-2069-3650","k":"의원","h":[null,null,null,null,null,[540,1260],[540,1260],[540,1260]],"p":["소아청소년과","내과"],"ph":true},{"i":"A1122033","n":"기쁨병원","s":"서울","g":"서초구","d":"서초동","a":"서울특별시 서초구 서초중앙로 4, 기쁨병원 (서초동)","t":"02-570-1234","k":"지역응급의료기관 > 종합병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","산부인과","신경과","영상의학과"],"ph":true},{"i":"A1123773","n":"은평센트럴소아청소년과의원","s":"서울","g":"은평구","d":"진관동","a":"서울특별시 은평구 통일로 1050, 롯데몰 은평점 4층 4-41, 4-13호 (진관동)","t":"02-6975-5259","k":"의원","h":[null,null,null,null,null,[600,1080],[600,1080],[600,1080]],"p":["소아청소년과","가정의학과","내과","영상의학과","외과","이비인후과","정신건강의학과","정형외과"],"ph":true},{"i":"A1124240","n":"365온(ON)가정의원","s":"서울","g":"중구","d":"신당동","a":"서울특별시 중구 왕십리로 407, B1층 2호 (신당동, 신당 파인힐 하나유보라)","t":"02-6212-0365","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[600,1380],[600,1380],[600,1380]],"p":["소아청소년과","가정의학과","내과","비뇨의학과","외과","이비인후과","정형외과","피부과"],"ph":true},{"i":"A1124744","n":"더건강한365의원","s":"서울","g":"양천구","d":"신정동","a":"서울특별시 양천구 신월로 280, 1층 일부, 2층 (신정동)","t":"02-2603-3650","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1320],[540,1320],[540,1320]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","신경과","신경외과","심장혈관흉부외과"],"ph":true},{"i":"A1124834","n":"연세도우리소아청소년과의원","s":"서울","g":"강남구","d":"개포동","a":"서울특별시 강남구 삼성로 14, S동 216,312,B108,B116호 (개포동, 개포자이 프레지던스)","t":"02-459-2024","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","영상의학과"],"ph":true},{"i":"A1125930","n":"하이엔소아청소년과의원","s":"서울","g":"송파구","d":"거여동","a":"서울특별시 송파구 위례북로1길 22, 3,4층 301~312, 401~408호 (거여동)","t":"02-6475-0001","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1260],[540,1260],[540,1260]],"p":["소아청소년과","내과","비뇨의학과","이비인후과"],"ph":true},{"i":"A1126018","n":"강서푸른꿈성모어린이병원","s":"서울","g":"강서구","d":"등촌동","a":"서울특별시 강서구 공항대로41길 34, 플러스존 3,8,9층 (등촌동)","t":"02-3665-0823","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1380],[480,1380],[480,1380]],"p":["소아청소년과","내과"],"ph":true},{"i":"A1126157","n":"올림픽파크365의원","s":"서울","g":"강동구","d":"성내동","a":"서울특별시 강동구 양재대로 1313, 1,2,5층 (성내동)","t":"02-482-1119","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1320],[540,1320],[540,1320]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","신경과","신경외과","심장혈관흉부외과"],"ph":true},{"i":"A1200037","n":"한나병원","s":"부산","g":"수영구","d":"남천동","a":"부산광역시 수영구 황령대로481번길 7 (남천동)","t":"051-625-2300","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","산부인과","외과","이비인후과"],"ph":true},{"i":"A1200060","n":"행복한어린이병원","s":"부산","g":"강서구","d":"명지동","a":"부산광역시 강서구 명지국제1로 25, 우진메디컬프라 8~10층 (명지동)","t":"051-264-9500","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1200116","n":"정관우리아동병원","s":"부산","g":"기장군","d":"정관읍","a":"부산광역시 기장군 정관읍 정관중앙로 56, 프라임빌딩","t":"051-727-7812","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1205377","n":"명지아동병원","s":"부산","g":"강서구","d":"명지동","a":"부산광역시 강서구 명지국제8로 240, 402,501,601호 (명지동, 국제메디칼빌딩)","t":"051-717-0230","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","피부과"],"ph":true},{"i":"A1205437","n":"아이(i)서울병원","s":"부산","g":"영도구","d":"영선동2가","a":"부산광역시 영도구 영선대로 75, 삼호빌딩 (영선동2가)","t":"051-730-8300","k":"병원","h":[[1080,1200],[1080,1200],[1080,1200],[1080,1200],[1080,1200],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","구강내과","내과","소아치과","이비인후과","치과보철과"],"ph":true},{"i":"A1205749","n":"해운대푸른바다병원","s":"부산","g":"해운대구","d":"3층일부","a":"부산광역시 해운대구 좌동순환로 505, 센트럴메디타워(3층일부, 6층일부, 8층일부, 9층일부, 11층일부, 12~14층) (중동)","t":"051-714-3501","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1320],[540,1320],[540,1320]],"p":["소아청소년과","가정의학과","내과","성형외과","영상의학과","외과","이비인후과","재활의학과"],"ph":true},{"i":"A1205774","n":"99서울소아청소년과의원","s":"부산","g":"동래구","d":"온천동","a":"부산광역시 동래구 금강로 91, 지상 4~6층 (온천동)","t":"051-556-1106","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과"],"ph":true},{"i":"A1206317","n":"금정소아청소년과의원","s":"부산","g":"금정구","d":"구서동","a":"부산광역시 금정구 중앙대로 1829, 1층일부,4층 일부호 (구서동)","t":"051-967-5222","k":"의원","h":[[1080,1380],[1080,1380],null,[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1206686","n":"부산더키즈병원","s":"부산","g":"사하구","d":"장림동","a":"부산광역시 사하구 다대로 234, 5,6,7,8,9층 (장림동)","t":"051-711-6000","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1300106","n":"열린아동병원","s":"대구","g":"달서구","d":"감삼동","a":"대구광역시 달서구 달구벌대로 1542, 3,4,5층 (감삼동)","t":"053-269-7000","k":"병원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[540,1140],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A1300112","n":"한영한마음아동병원","s":"대구","g":"남구","d":"대명동","a":"대구광역시 남구 월배로 468 (대명동)","t":"053-260-7777","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","병리과","피부과"],"ph":true},{"i":"A1303296","n":"바른연합소아청소년과의원","s":"대구","g":"달서구","d":"대천동","a":"대구광역시 달서구 조암로 149, 302, 502호 (대천동)","t":"053-637-2200","k":"의원","h":[null,null,null,null,null,null,null,null],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1303326","n":"우리허브병원","s":"대구","g":"달성군","d":"현풍읍","a":"대구광역시 달성군 현풍읍 테크노상업로 30, 3층~7층 일부, 8층, 9층 & 테크노상업로 26, 6~7층","t":"053-716-6330","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440]],"p":["소아청소년과","내과","마취통증의학과","비뇨의학과","성형외과","영상의학과","외과","이비인후과"],"ph":true},{"i":"A1303563","n":"율하연합소아청소년과의원","s":"대구","g":"동구","d":"율하동","a":"대구광역시 동구 안심로16길 47, 율하동 타임스퀘어 5층 (율하동)","t":"053-965-1175","k":"의원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[510,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1303901","n":"우리아이아동병원","s":"대구","g":"북구","d":"복현동","a":"대구광역시 북구 동북로 244, 7층,8층 (복현동)","t":"053-953-9900","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","비뇨의학과","신경과","이비인후과","재활의학과","피부과"],"ph":true},{"i":"A1400568","n":"연세소아과의원","s":"인천","g":"미추홀구","d":"용현동","a":"인천광역시 미추홀구 토금남로 53 (용현동)","t":"032-887-0044","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A1403307","n":"청라연세어린이병원","s":"인천","g":"서해구","d":"청라동","a":"인천광역시 서해구 중봉대로612번길 10-16 (청라동, 마르씨엘)","t":"032-590-1500","k":"병원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A1403526","n":"브이아이씨(V.I.C)365소아청소년과의원","s":"인천","g":"연수구","d":"송도동","a":"인천광역시 연수구 송도국제대로 157, 오네스타 4층,7층 409호,701~710호 (송도동)","t":"032-710-1147","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1320],[540,1320],[540,1080]],"p":["소아청소년과","내과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A1403883","n":"송도우리아이병원","s":"인천","g":"연수구","d":"송도동","a":"인천광역시 연수구 송도미래로11번길 27-0 (송도동,스마트스퀘어B동210~212호,5층)","t":"1522-2345","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과"],"ph":true},{"i":"A1403944","n":"영종이엠365의원","s":"인천","g":"영종구","d":"중산동","a":"인천광역시 영종구 하늘달빛로 84, 4층 (중산동)","t":"032-752-1190","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1320],[540,1320],[540,1320]],"p":["소아청소년과","내과","마취통증의학과","성형외과","외과","응급의학과","정형외과"],"ph":true},{"i":"A1404209","n":"검단위키즈 병원","s":"인천","g":"검단구","d":"원당동","a":"인천광역시 검단구 원당대로 1039, 태경타워 3,4층 전체호 (원당동)","t":"032-713-3300","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","가정의학과","내과","병리과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A1404228","n":"검단조은아이365병원","s":"인천","g":"검단구","d":"원당동","a":"인천광역시 검단구 발산로5번길 12, 인천검단 엔젤리움1차 윈팰리스 6,7층 (원당동)","t":"032-721-8288","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A1404417","n":"도화본365의원","s":"인천","g":"미추홀구","d":"도화동","a":"인천광역시 미추홀구 숙골로87번길 5, 204동 2-22~31호 (도화동, 더샵 인천스카이타워 2단지)","t":"032-721-7544","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1260],[540,1260],[540,1260]],"p":["소아청소년과","내과","마취통증의학과","신경외과","응급의학과","이비인후과","정형외과","피부과"],"ph":true},{"i":"A1500021","n":"광주기독병원","s":"광주·전남","g":"남구","d":"양림동","a":"전남광주통합특별시 남구 양림로 37 (양림동)","t":"062-650-5000","k":"지역응급의료센터 > 종합병원","h":[[1080,1410],[1080,1410],[1080,1410],[1080,1410],[1080,1410],[510,1410],[600,1410],[600,1410]],"p":["소아청소년과","가정의학과","결핵과","내과","마취통증의학과","병리과","비뇨의학과","산부인과"],"ph":true},{"i":"A1500055","n":"우리아동병원","s":"광주·전남","g":"서구","d":"금호동","a":"전남광주통합특별시 서구 풍금로 167 (금호동)","t":"062-670-7000","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","피부과"],"ph":true},{"i":"A1500067","n":"북구미래아동병원","s":"광주·전남","g":"북구","d":"오치동","a":"전남광주통합특별시 북구 설죽로 346 (오치동)","t":"062-250-2500","k":"병원","h":[null,null,null,[1080,1380],[1080,1380],[510,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과"],"ph":true},{"i":"A1501936","n":"아이맘아동병원","s":"광주·전남","g":"북구","d":"양산동","a":"전남광주통합특별시 북구 하서로 400, 2,3,4,5층 (양산동)","t":"062-220-8000","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","외과","이비인후과","피부과"],"ph":true},{"i":"A1502007","n":"광주센트럴병원","s":"광주·전남","g":"광산구","d":"신가동","a":"전남광주통합특별시 광산구 수완로 6, A동, B동 2,3,4,5층, C동 지하1층 (신가동)","t":"062-950-9700","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1440],[1080,1380],[1080,1440],[1080,1440],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","산부인과","신경과","신경외과","심장혈관흉부외과"],"ph":true},{"i":"A1600025","n":"조이병원","s":"대전","g":"서구","d":"탄방동","a":"대전광역시 서구 계룡로553번길 18 (탄방동)","t":"042-485-2235","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1080],[480,1080],[480,1080]],"p":["소아청소년과","이비인후과","피부과"],"ph":true},{"i":"A1600030","n":"엠블병원","s":"대전","g":"유성구","d":"원신흥동","a":"대전광역시 유성구 원신흥남로12번길 8-10, MBL빌딩 2층202호,3~7층 (원신흥동)","t":"042-1899-3275","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1260],[480,1260],[480,1260]],"p":["소아청소년과"],"ph":true},{"i":"A1600341","n":"김영소아청소년과의원","s":"대전","g":"동구","d":"판암동","a":"대전광역시 동구 옥천로 153, 3, 4층 (판암동)","t":"042-272-5119","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1600576","n":"연합소아청소년과의원","s":"대전","g":"중구","d":"문화동","a":"대전광역시 중구 계백로1716번길 26, 미성프라자 202호 (문화동)","t":"042-221-7533","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과"],"ph":true},{"i":"A1602393","n":"코젤병원","s":"대전","g":"유성구","d":"봉명동","a":"대전광역시 유성구 계룡로 150, 6~7층 (봉명동,승호빌딩)","t":"042-829-0000","k":"병원","h":[null,[1080,1380],null,[1080,1380],null,[480,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A1602533","n":"탄방엠블병원","s":"대전","g":"서구","d":"탄방동","a":"대전광역시 서구 문정로48번길 70, 3,6층 (탄방동)","t":"042-1899-2955","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1602544","n":"을지소아청소년과병원","s":"대전","g":"대덕구","d":"송촌동","a":"대전광역시 대덕구 송촌북로 60-0, 3~7층 (송촌동,을지소아크리닉)","t":"042-605-0000","k":"병원","h":[null,null,null,null,null,[510,1080],[540,1080],[510,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1602675","n":"봉키병원","s":"대전","g":"유성구","d":"봉명동","a":"대전광역시 유성구 계룡로 120-0 (봉명동)","t":"042-1522-6705","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","안과","이비인후과","피부과"],"ph":true},{"i":"A1700020","n":"햇살아동병원","s":"울산","g":"울주군","d":"범서읍","a":"울산광역시 울주군 범서읍 천상중앙길 80","t":"052-211-8448","k":"병원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","재활의학과","피부과"],"ph":true},{"i":"A1700025","n":"의료법인송은의료재단울산시티병원","s":"울산","g":"북구","d":"연암동","a":"울산광역시 북구 산업로 1007 (연암동)","t":"052-280-9000","k":"지역응급의료센터 > 종합병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","구강악안면외과","구강안면외과","내과","마취통증의학과","비뇨의학과","산부인과"],"ph":true},{"i":"A1700041","n":"(의)인석의료재단보람병원","s":"울산","g":"남구","d":"삼산동","a":"울산광역시 남구 돋질로336번길 10 (삼산동)","t":"052-278-0114","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","마취통증의학과","산부인과","영상의학과","외과","진단검사의학과"],"ph":true},{"i":"A1800251","n":"웰키즈소아청소년과의원","s":"세종","g":"세종시","d":"아름동","a":"세종특별자치시 보듬3로 95, 해피라움3 307,308,309-1,310-2,401~5,410,603~8,705~6호(아름동) (아름동)","t":"044-868-4880","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1320],[480,1320],[480,1320]],"p":["소아청소년과","이비인후과","정신건강의학과"],"ph":true},{"i":"A2100021","n":"의료법인플러스의료재단단원병원","s":"경기","g":"안산시 단원구","d":"초지동","a":"경기도 안산시 단원구 원포공원1로 20 (초지동)","t":"031-8040-6600","k":"지역응급의료센터 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","산부인과","산업의학과","성형외과","신경과"],"ph":true},{"i":"A2100029","n":"강남병원","s":"경기","g":"용인시 기흥구","d":"신갈동","a":"경기도 용인시 기흥구 중부대로 411, 강남병원 (신갈동)","t":"031-300-0114","k":"지역응급의료센터 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨기과","비뇨의학과","산부인과","신경과"],"ph":true},{"i":"A2100036","n":"의료법인 일심의료재단 포천우리병원","s":"경기","g":"포천시","d":"소흘읍","a":"경기도 포천시 소흘읍 호국로 661","t":"031-542-0222","k":"지역응급의료센터 > 종합병원","h":[null,null,null,null,null,[540,1080],[600,1080],[600,1080]],"p":["소아청소년과","가정의학과","구강악안면외과","구강안면외과","내과","마취통증의학과","비뇨기과","비뇨의학과"],"ph":true},{"i":"A2100045","n":"경기도의료원안성병원","s":"경기","g":"안성시","d":"당왕동","a":"경기도 안성시 남파로 95, 경기도의료원 안성병원 (당왕동)","t":"031-8046-5000","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","산부인과","신경과","신경외과"],"ph":true},{"i":"A2100080","n":"부천서울어린이병원","s":"경기","g":"부천시 원미구","d":"상동","a":"경기도 부천시 원미구 송내대로265번길 19, 4,5층 (상동, 대신프라자)","t":"1600-3875","k":"병원","h":[null,[1080,1380],[1080,1380],null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","병리과","비뇨의학과","신경과","안과","영상의학과"],"ph":true},{"i":"A2100088","n":"서울어린이병원","s":"경기","g":"오산시","d":"원동","a":"경기도 오산시 경기대로 209 (원동)","t":"031-375-4197","k":"병원","h":[[1080,1140],[1080,1140],[1080,1140],[1080,1140],[1080,1140],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2100323","n":"의료법인양진의료재단성세아이들병원","s":"경기","g":"평택시","d":"합정동","a":"경기도 평택시 조개터로42번길 61 (합정동)","t":"031-657-1451","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","이비인후과"],"ph":true},{"i":"A2100447","n":"박승남소아청소년과의원","s":"경기","g":"의정부시","d":"녹양동","a":"경기도 의정부시 녹양로 77, 1,2층 (녹양동)","t":"031-878-7288","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2100544","n":"아주맑은소아청소년과의원","s":"경기","g":"수원시 영통구","d":"매탄동","a":"경기도 수원시 영통구 효원로 363 (매탄동, 303상가 B202호, 203호)","t":"031-212-2662","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1080],[480,1080],[480,1080]],"p":["소아청소년과","내과","비뇨의학과","산부인과","이비인후과","피부과"],"ph":true},{"i":"A2101066","n":"성모수소아청소년과의원","s":"경기","g":"수원시 권선구","d":"금곡동","a":"경기도 수원시 권선구 금곡로 112, 이수프라자 304~308호 (금곡동)","t":"031-294-7502","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2101566","n":"일산우리들소아청소년과의원","s":"경기","g":"고양시 일산서구","d":"일부","a":"경기도 고양시 일산서구 중앙로 1426, 일송노블레스 207호, 208(일부)호, 810호 (주엽동)","t":"031-916-9999","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2102527","n":"준소아청소년과의원","s":"경기","g":"광명시","d":"철산동","a":"경기도 광명시 오리로 857, 2층 202호 (철산동, 일청빌딩)","t":"02-2689-0124","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[520,1320],[520,1320],[520,1320]],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2103524","n":"고잔연세소아청소년과의원","s":"경기","g":"안산시 단원구","d":"고잔동","a":"경기도 안산시 단원구 광덕대로 174, B동 503,507-2호 (고잔동, 월드타운)","t":"031-503-1119","k":"의원","h":[null,null,null,null,null,[480,1080],[540,1080],[540,1080]],"p":["소아청소년과","이비인후과","피부과"],"ph":true},{"i":"A2105041","n":"아이러브소아청소년과의원","s":"경기","g":"수원시 장안구","d":"천천동","a":"경기도 수원시 장안구 덕영대로535번길 38, 3층 (천천동)","t":"031-268-1240","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2105878","n":"서정성세의원","s":"경기","g":"평택시","d":"서정동","a":"경기도 평택시 서정북로 75 (서정동)","t":"031-663-0010","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","외과","정형외과"],"ph":true},{"i":"A2106071","n":"산타마리24의원","s":"경기","g":"성남시 분당구","d":"정자동","a":"경기도 성남시 분당구 정자일로198번길 15, 제나프라자 106~108호,110호 (정자동)","t":"031-711-3119","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","내과","산부인과","외과","응급의학과","이비인후과","피부과"],"ph":true},{"i":"A2106120","n":"로데오소아청소년과의원","s":"경기","g":"파주시","d":"금촌동","a":"경기도 파주시 금빛로 24-18, 거성프라자 (금촌동)","t":"031-1877-5171","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2106458","n":"의료법인양진의료재단성모아이들의원","s":"경기","g":"평택시","d":"비전동","a":"경기도 평택시 평택5로 65 (비전동)","t":"031-651-0707","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","이비인후과"],"ph":true},{"i":"A2113351","n":"센트럴아동병원","s":"경기","g":"화성시 동탄구","d":"반송동","a":"경기도 화성시 동탄구 동탄지성로 17, 지하1~2층 일부층 (반송동, 풍성위버폴리스)","t":"031-8060-5000","k":"병원","h":[null,null,null,[1080,1380],null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2114986","n":"아이원병원","s":"경기","g":"광명시","d":"소하동","a":"경기도 광명시 소하로75번길 10, 3~8층 (소하동)","t":"18337588","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2115204","n":"아름드리365소아청소년과의원","s":"경기","g":"김포시","d":"풍무동","a":"경기도 김포시 유현로238번길 31, 웅신타워 3층 303,302-1호 (풍무동)","t":"031-996-8383","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","외과","이비인후과","피부과"],"ph":true},{"i":"A2115909","n":"튼튼어린이병원","s":"경기","g":"의정부시","d":"의정부동","a":"경기도 의정부시 평화로 647, 미건메디컬프라자 B1,2,3,5층 201호 (의정부동)","t":"031-951-7500","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","결핵과","내과","비뇨의학과","신경과","안과","영상의학과","외과"],"ph":true},{"i":"A2115912","n":"365삼성i소아청소년과의원","s":"경기","g":"파주시","d":"목동동","a":"경기도 파주시 교하로 87, 8층 (목동동, 삼성프라자)","t":"031-945-7545","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2116580","n":"동탄성모병원","s":"경기","g":"화성시 동탄구","d":"일부","a":"경기도 화성시 동탄구 동탄순환대로 127-19, 동탄에스비타운 3(일부),6,7층 (산척동)","t":"031-375-1122","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2116661","n":"웰봄병원","s":"경기","g":"오산시","d":"수청동","a":"경기도 오산시 경기대로 534, 3층 303호, 5~10층 (수청동)","t":"031-373-7585","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2116672","n":"김포아이제일병원","s":"경기","g":"김포시","d":"구래동","a":"경기도 김포시 김포한강8로 382, 6,7,8,11층 (구래동)","t":"031-8083-7575","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","병리과","영상의학과","이비인후과","진단검사의학과","피부과"],"ph":true},{"i":"A2116678","n":"히즈메디병원","s":"경기","g":"김포시","d":"풍무동","a":"경기도 김포시 김포대로 681 (풍무동)","t":"1588-0223","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","산부인과","신경외과","영상의학과"],"ph":true},{"i":"A2116686","n":"아이맘어린이병원","s":"경기","g":"남양주시","d":"다산동","a":"경기도 남양주시 다산중앙로 105-8, 성산플레이스 4차 3~5층,10층 (다산동)","t":"031-563-9999","k":"병원","h":[null,[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,780],[540,780]],"p":["소아청소년과","내과","안과","이비인후과","피부과"],"ph":true},{"i":"A2116737","n":"드림365소아청소년과의원","s":"경기","g":"양주시","d":"옥정동","a":"경기도 양주시 회천남로 92, 센타프라자 606호,901~903호 (옥정동)","t":"031-863-9090","k":"의원","h":[[1080,1380],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2116799","n":"베스트아이들병원","s":"경기","g":"화성시 동탄구","d":"반송동","a":"경기도 화성시 동탄구 동탄지성로 20, 2~7층 (반송동)","t":"031-613-8852","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1380],[510,1380],[510,1380]],"p":["소아청소년과"],"ph":true},{"i":"A2116971","n":"브이아이씨365병원","s":"경기","g":"파주시","d":"와동동","a":"경기도 파주시 책향기로 836, 3,4,5층 (와동동)","t":"031-935-4788","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","영상의학과","이비인후과"],"ph":true},{"i":"A2118991","n":"이보라소아청소년과의원","s":"경기","g":"의정부시","d":"용현동","a":"경기도 의정부시 충의로 25, 401~406호 (용현동)","t":"031-841-7500","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과"],"ph":true},{"i":"A2119018","n":"연세열린의원","s":"경기","g":"고양시 덕양구","d":"지축동","a":"경기도 고양시 덕양구 지축1로 39, 401호 (지축동)","t":"02-381-1073","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2119272","n":"하남이엠365의원","s":"경기","g":"하남시","d":"감이동","a":"경기도 하남시 감일백제로 177, JS스퀘어감일 4~5층 (감이동)","t":"02-483-0119","k":"의원","h":[null,null,null,null,null,[540,1260],[540,1260],[540,1260]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","신경외과","응급의학과","이비인후과"],"ph":true},{"i":"A2119714","n":"서현365의원","s":"경기","g":"성남시 분당구","d":"서현동","a":"경기도 성남시 분당구 황새울로335번길 5, 601호 (서현동)","t":"031-697-8975","k":"의원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","내과","비뇨의학과","산부인과","신경과","신경외과","영상의학과"],"ph":true},{"i":"A2120295","n":"수원아이편한병원","s":"경기","g":"수원시 팔달구","d":"인계동","a":"경기도 수원시 팔달구 권광로 138, 수원시청역 선경센트럴파크 4층 (인계동)","t":"031-546-0019","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2120346","n":"지축아이제일병원","s":"경기","g":"고양시 덕양구","d":"지축동","a":"경기도 고양시 덕양구 지축로 50, 6층,7층 (지축동)","t":"02-6956-5599","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2120402","n":"미켈란젤로병원","s":"경기","g":"광주시","d":"경안동","a":"경기도 광주시 광주대로 31, GA타워 9, 10층 (경안동)","t":"031-766-0327","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","외과","이비인후과","피부과"],"ph":true},{"i":"A2120454","n":"조은이웃연세아주소아청소년과의원","s":"경기","g":"수원시 팔달구","d":"인계동","a":"경기도 수원시 팔달구 경수대로 506, 2~3층 (인계동)","t":"031-235-0505","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1080],[480,1080],[480,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과"],"ph":true},{"i":"A2120468","n":"다산청아람어린이병원","s":"경기","g":"남양주시","d":"다산동","a":"경기도 남양주시 다산순환로 349, 3~5층 (다산동)","t":"0315233980","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2120525","n":"아이생각성모병원","s":"경기","g":"안양시 동안구","d":"일부","a":"경기도 안양시 동안구 경수대로 876, 2층(일부),3~5층 (비산동)","t":"031-381-8881","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2120633","n":"송내연합의원","s":"경기","g":"부천시 소사구","d":"송내동","a":"경기도 부천시 소사구 경인로 126, 2층,3층 (송내동)","t":"032-651-0123","k":"의원","h":[null,null,null,null,null,[520,1290],[520,1290],[520,1290]],"p":["소아청소년과","가정의학과","내과","정형외과","피부과"],"ph":true},{"i":"A2120767","n":"새솔어린이병원","s":"경기","g":"하남시","d":"감이동","a":"경기도 하남시 감일백제로 175, 펜타스퀘어감일 114~116, 4층전체, 505~510, 6층전체호 (감이동)","t":"02-486-7575","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1260],[480,1260],[480,1260]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2120887","n":"용인아이들병원","s":"경기","g":"용인시 기흥구","d":"마북동","a":"경기도 용인시 기흥구 용구대로 2354, 3층 301호 (마북동)","t":"0315461525","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2121285","n":"365키즈병원","s":"경기","g":"의왕시","d":"내손동","a":"경기도 의왕시 평의길 34, 5층 601-602호 (내손동)","t":"031-423-5575","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","내과","안과","이비인후과","피부과"],"ph":true},{"i":"A2200199","n":"우리소아과의원","s":"강원","g":"춘천시","d":"석사동","a":"강원특별자치도 춘천시 영서로 2025 (석사동)","t":"033-263-9502","k":"의원","h":[null,null,null,null,null,[540,1260],[540,1080],[540,1080]],"p":["소아청소년과","내과","마취통증의학과","이비인후과","피부과"],"ph":true},{"i":"A2200351","n":"아이앤맘소아청소년과의원","s":"강원","g":"강릉시","d":"옥천동","a":"강원특별자치도 강릉시 옥가로 21, 3,7층 (옥천동)","t":"033-645-7512","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2200681","n":"우리들소아청소년과의원","s":"강원","g":"원주시","d":"일산동","a":"강원특별자치도 원주시 감영길 11 (일산동)","t":"033-747-0202","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2300023","n":"서울아동병원","s":"충북","g":"청주시 흥덕구","d":"복대동","a":"충청북도 청주시 흥덕구 가로수로 1317 (복대동, 서울아동병원)","t":"043-221-1122","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2300219","n":"조엘소아청소년과의원","s":"충북","g":"청주시 흥덕구","d":"가경동","a":"충청북도 청주시 흥덕구 서부로 1303, 2층 (가경동)","t":"043-235-8575","k":"의원","h":[null,null,null,null,null,[540,1260],[540,1260],[540,1260]],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2300788","n":"늘푸른소아청소년과의원","s":"충북","g":"충주시","d":"칠금동","a":"충청북도 충주시 계명대로 19 (칠금동)","t":"043-847-3013","k":"의원","h":[null,null,null,null,null,[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2301646","n":"아이웰어린이병원","s":"충북","g":"청주시 청원구","d":"주성동","a":"충청북도 청주시 청원구 주성로 273, 2~7층 (주성동)","t":"043-288-3535","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2302156","n":"웰니스어린이병원","s":"충북","g":"청주시 상당구","d":"방서동","a":"충청북도 청주시 상당구 2순환로2031번길 6-20 (방서동)","t":"043-225-7700","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2400016","n":"두정이진병원","s":"충남","g":"천안시 서북구","d":"두정동","a":"충청남도 천안시 서북구 동서대로 65 (두정동)","t":"041-562-2021","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2400091","n":"유니연합소아청소년과의원","s":"충남","g":"서산시","d":"동문동","a":"충청남도 서산시 안견로 191, 3~4층 302·303·401호 (동문동)","t":"1661-0150","k":"의원","h":[null,null,null,null,null,[510,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과"],"ph":true},{"i":"A2400441","n":"김종인소아청소년과의원","s":"충남","g":"천안시 서북구","d":"쌍용동","a":"충청남도 천안시 서북구 충무로 174 (쌍용동)","t":"041-577-3373","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2400467","n":"엔젤소아청소년과의원","s":"충남","g":"공주시","d":"신관동","a":"충청남도 공주시 번영1로 124 (신관동)","t":"041-840-1004","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2402257","n":"아산충무병원","s":"충남","g":"아산시","d":"모종동","a":"충청남도 아산시 문화로 381 (모종동)","t":"041-536-6666","k":"지역응급의료센터 > 종합병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[510,1440],[540,1440],[540,1440]],"p":["소아청소년과","가정의학과","구강내과","구강병리과","구강악안면방사선과","구강안면외과","내과","마취통증의학과"],"ph":true},{"i":"A2402338","n":"신도시이진병원","s":"충남","g":"아산시","d":"정주프라자","a":"충청남도 아산시 배방읍 희망로46번길 45-9 (정주프라자, 지하1층, 2~5층)","t":"041-546-9800","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1320],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2500004","n":"전북특별자치도남원의료원","s":"전북","g":"남원시","d":"고죽동","a":"전북특별자치도 남원시 충정로 365 (고죽동)","t":"063-620-1114","k":"지역응급의료센터 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","병리과","비뇨의학과","산부인과","신경과"],"ph":true},{"i":"A2500056","n":"대자인병원","s":"전북","g":"전주시 덕진구","d":"우아동3가","a":"전북특별자치도 전주시 덕진구 견훤로 390, 대자인병원 (우아동3가)","t":"063-240-2000","k":"지역응급의료센터 > 종합병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","병리과","비뇨의학과","산부인과","산업의학과"],"ph":true},{"i":"A2500060","n":"전주다솔아동병원","s":"전북","g":"전주시 완산구","d":"효자동2가","a":"전북특별자치도 전주시 완산구 우전로 250, 2~4층 (효자동2가)","t":"063-280-0800","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","산부인과"],"ph":true},{"i":"A2500790","n":"해맑은연합소아청소년과의원","s":"전북","g":"전주시 완산구","d":"평화동1가","a":"전북특별자치도 전주시 완산구 모악로 4746 (평화동1가)","t":"063-237-5577","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2501128","n":"엔젤연합소아청소년과의원","s":"전북","g":"부안군","d":"부안읍","a":"전북특별자치도 부안군 부안읍 석정로 233 (부안읍)","t":"063-584-1049","k":"의원","h":[[1080,1200],[1080,1200],[1080,1200],[1080,1200],[1080,1200],[510,1080],[600,1080],[600,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2501986","n":"믿음병원","s":"전북","g":"김제시","d":"신풍동","a":"전북특별자치도 김제시 금성로 90-0 (신풍동, (신풍동))","t":"063543-5119","k":"병원","h":[[1080,1500],[1080,1500],null,[1080,1500],[1080,1500],[540,1080],[540,1080],[540,1080]],"p":[],"ph":true},{"i":"A2502479","n":"키움병원","s":"전북","g":"군산시","d":"조촌동","a":"전북특별자치도 군산시 궁포안2길 24-0, 2층 (조촌동)","t":"063-467-0001","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A2502734","n":"올키즈365소아청소년과의원","s":"전북","g":"전주시 덕진구","d":"송천동2가","a":"전북특별자치도 전주시 덕진구 과학로 16, 3, 5층 (송천동2가)","t":"063-715-1365","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과"],"ph":true},{"i":"A2600049","n":"목포미즈아이병원","s":"광주·전남","g":"목포시","d":"옥암동","a":"전남광주통합특별시 목포시 백년대로 418 (옥암동)","t":"061-260-8000","k":"병원","h":[[1080,1380],null,null,[1080,1380],null,[540,1080],null,[540,1080]],"p":["소아청소년과","마취통증의학과","산부인과"],"ph":true},{"i":"A2600072","n":"미즈여성아동병원","s":"광주·전남","g":"순천시","d":"조례동","a":"전남광주통합특별시 순천시 조례1길 10-26 (조례동)","t":"061-720-8070","k":"병원","h":[[1080,1380],null,null,null,null,[540,1080],[540,1080],null],"p":["소아청소년과","마취통증의학과","산부인과"],"ph":true},{"i":"A2600075","n":"참조은연합의원","s":"광주·전남","g":"여수시","d":"안산동","a":"전남광주통합특별시 여수시 장성3길 52 (안산동)","t":"061-680-0300","k":"의원","h":[null,null,[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2600441","n":"참조은소아청소년과의원","s":"광주·전남","g":"여수시","d":"여서동","a":"전남광주통합특별시 여수시 여서로 173 (여서동)","t":"061-653-5501","k":"의원","h":[[1080,1380],[1080,1380],null,null,null,[540,1080],null,null],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2600620","n":"다나소아과의원","s":"광주·전남","g":"광양시","d":"중동","a":"전남광주통합특별시 광양시 광장로 147 (중동)","t":"061-793-7522","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A2601693","n":"플러스아이미코병원","s":"광주·전남","g":"순천시","d":"조례동","a":"전남광주통합특별시 순천시 신월큰길 7 (조례동)","t":"061-727-7500","k":"병원","h":[null,null,null,null,null,[510,1380],[540,1200],[540,1200]],"p":["소아청소년과","내과","마취통증의학과","영상의학과","이비인후과","피부과"],"ph":true},{"i":"A2602071","n":"의료법인내일의료재단 현대여성아동병원","s":"광주·전남","g":"순천시","d":"조례동","a":"전남광주통합특별시 순천시 장선배기1길 8 (조례동)","t":"061-720-1105","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1140],null,null],"p":["소아청소년과","마취통증의학과","산부인과","외과"],"ph":true},{"i":"A2700096","n":"한빛아동병원","s":"경북","g":"경주시","d":"황성동","a":"경상북도 경주시 용담로 34 (황성동, 한빛병원)","t":"054-705-2700","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[600,1080],[600,1080]],"p":["소아청소년과","이비인후과"],"ph":true},{"i":"A2700859","n":"박응원미모아소아청소년과의원","s":"경북","g":"포항시 남구","d":"오천읍","a":"경상북도 포항시 남구 오천읍 냉천로 306, 2~4층","t":"054-282-0075","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[480,1080],[480,1080],[480,1080]],"p":["소아청소년과","내과","성형외과","이비인후과","피부과"],"ph":true},{"i":"A2702387","n":"구미연합소아청소년과의원","s":"경북","g":"구미시","d":"봉곡동","a":"경상북도 구미시 야은로 273, 2,3층 (봉곡동)","t":"054-716-1166","k":"의원","h":[null,[1080,1380],null,null,null,null,[600,1080],null],"p":["소아청소년과"],"ph":true},{"i":"A2702640","n":"옥계연합소아청소년과의원","s":"경북","g":"구미시","d":"산동읍","a":"경상북도 구미시 산동읍 신당1로1길 17-7, 3층","t":"054-716-1015","k":"의원","h":[[1080,1380],null,[1080,1380],null,[1080,1380],null,null,null],"p":["소아청소년과"],"ph":true},{"i":"A2702727","n":"형곡연합소아청소년과의원","s":"경북","g":"구미시","d":"형곡동","a":"경상북도 구미시 신시로 71, 2~5층 (형곡동)","t":"054-715-8882","k":"의원","h":[null,null,null,[1080,1380],null,[600,1080],null,[600,780]],"p":["소아청소년과"],"ph":true},{"i":"A2702974","n":"아이맘소아청소년과의원","s":"경북","g":"포항시 북구","d":"흥해읍","a":"경상북도 포항시 북구 흥해읍 초곡지구로58번길 36, 다온빌딩 4층","t":"054-262-7080","k":"의원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과","피부과"],"ph":true},{"i":"A2800015","n":"의료법인 문병욱의료재단 진주고려병원","s":"경남","g":"진주시","d":"칠암동","a":"경상남도 진주시 동진로 2 (칠암동, 진주고려병원)","t":"055-751-2500","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[600,1080],[600,1080],[600,1080]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","병리과","비뇨의학과","산부인과","성형외과"],"ph":true},{"i":"A2800073","n":"서울아동병원","s":"경남","g":"거제시","d":"고현동","a":"경상남도 거제시 서문로5길 6 (고현동)","t":"055-633-7599","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[510,1440],[540,1440],[540,1440]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2800074","n":"서울아동병원","s":"경남","g":"통영시","d":"무전동","a":"경상남도 통영시 중앙로 334-1, 4층, 6~9층 (무전동)","t":"055-647-0778","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2800079","n":"거제아동병원","s":"경남","g":"거제시","d":"고현동","a":"경상남도 거제시 동문천로 52 (고현동)","t":"055-632-8225","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,1080],[510,1080],[510,1080]],"p":["소아청소년과"],"ph":true},{"i":"A2800093","n":"김해아동병원","s":"경남","g":"김해시","d":"내동","a":"경상남도 김해시 내외중앙로 74, 6,7층 (내동, 밝은메디칼센터)","t":"055-327-2628","k":"병원","h":[null,null,null,null,null,[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","가정의학과","내과","이비인후과"],"ph":true},{"i":"A2800095","n":"서울패밀리병원","s":"경남","g":"창원시 성산구","d":"401호","a":"경상남도 창원시 성산구 마디미서로 54, 2,4(401호,402호),6(602호),7,8,9,11,12층 (상남동)","t":"055-262-8511","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과"],"ph":true},{"i":"A2800109","n":"사천서울아동병원","s":"경남","g":"사천시","d":"서울아동병원","a":"경상남도 사천시 사천읍 선평길 17 (서울아동병원)","t":"055-852-8175","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2803380","n":"미르아이병원","s":"경남","g":"밀양시","d":"삼문동","a":"경상남도 밀양시 미리벌중앙로 67, 2~4층 (삼문동)","t":"055-716-1275","k":"병원","h":[null,[1080,1380],null,[1080,1380],null,[540,1080],null,null],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2803614","n":"양덕서울아동병원","s":"경남","g":"창원시 마산회원구","d":"석전동","a":"경상남도 창원시 마산회원구 양덕로 190 (석전동)","t":"055-299-8275","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[510,511],[510,1170],[510,1170]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2803899","n":"진영새싹병원","s":"경남","g":"김해시","d":"진영읍","a":"경상남도 김해시 진영읍 본산로 15-17, 굿프라임시티 301,303,304호","t":"055-724-3119","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1080],[540,1080],[540,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2804022","n":"중앙메디컬병원","s":"경남","g":"거창군","d":"거창읍","a":"경상남도 거창군 거창읍 거창대로1길 7-2, 2~7층","t":"055-942-7575","k":"병원","h":[[1080,1440],[1080,1440],[1080,1440],[1080,1440],[1080,1440],[480,1440],[480,1320],[480,1320]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","성형외과","신경과","신경외과"],"ph":true},{"i":"A2804463","n":"한아름병원","s":"경남","g":"양산시","d":"물금읍","a":"경상남도 양산시 물금읍 범구로 27, 2~7층, 10층층","t":"055-385-0365","k":"병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1320],[540,1320],[540,1320]],"p":["소아청소년과","가정의학과","내과","마취통증의학과","산부인과","외과"],"ph":true},{"i":"A2900232","n":"우리들소아과의원","s":"제주","g":"서귀포시","d":"서귀동","a":"제주특별자치도 서귀포시 중정로 70 (서귀동)","t":"064-732-2323","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[600,1260],null,[840,1080]],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A2900316","n":"탑동365일의원","s":"제주","g":"제주시","d":"삼도이동","a":"제주특별자치도 제주시 탑동로 24 (삼도이동,2층)","t":"064-756-3650","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","가정의학과","내과","외과","이비인후과","피부과"],"ph":true},{"i":"A2900330","n":"연동365일의원","s":"제주","g":"제주시","d":"연동","a":"제주특별자치도 제주시 연북로 99, 2층 (연동, 365빌딩)","t":"064-727-3651","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1440],[540,1440],[540,1440]],"p":["소아청소년과","내과"],"ph":true},{"i":"A2901088","n":"나우메디의원","s":"제주","g":"제주시","d":"아라일동","a":"제주특별자치도 제주시 연북로 511, 에이플렉스 3층 (아라일동)","t":"064-727-1339","k":"의원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],[540,1380],[540,1380],[540,1380]],"p":["소아청소년과","내과","성형외과","응급의학과","이비인후과","정형외과","피부과"],"ph":true},{"i":"A1200027","n":"재단법인일신기독교선교회 일신기독병원","s":"부산","g":"동구","d":"좌천동","a":"부산광역시 동구 정공단로 27 (좌천동)","t":"051-630-0300","k":"종합병원","h":[null,[1080,1380],[1080,1380],null,[1080,1380],null,[540,1080],null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","병리과","산부인과","신경과","영상의학과"],"ph":true},{"i":"A1200467","n":"아이러브소아청소년과의원","s":"부산","g":"부산진구","d":"부암동","a":"부산광역시 부산진구 신천대로 241, 4층 (부암동, 롯데마트)","t":"051-817-7582","k":"의원","h":[[1080,1200],[1080,1200],[1080,1200],[1080,1200],[1080,1200],[780,1020],[600,1020],null],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1201556","n":"남은소아청소년과의원","s":"부산","g":"북구","d":"화명동","a":"부산광역시 북구 화명신도시로 120  (화명동)","t":"051-342-1652","k":"의원","h":[[1080,1320],[1080,1320],[1080,1320],[1080,1320],[1080,1320],null,null,null],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true},{"i":"A1205953","n":"W365메디컬의원","s":"부산","g":"남구","d":"용호동","a":"부산광역시 남구 분포로 145, 2086-2, 2087-1호 (용호동, 더블유)","t":"051-622-0365","k":"의원","h":[[1080,1200],[1080,1200],[1080,1200],[1080,1200],[1080,1200],[780,960],[540,960],null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","이비인후과","정형외과","피부과"],"ph":true},{"i":"A1300743","n":"21세기연합소아과의원","s":"대구","g":"수성구","d":"만촌동","a":"대구광역시 수성구 화랑로 122 (만촌동)","t":"053-752-3101","k":"의원","h":[[1080,1200],[1080,1200],[1080,1200],[1080,1200],[1080,1200],[780,1020],[540,900],null],"p":["소아청소년과"],"ph":true},{"i":"A1404368","n":"다나은365의원","s":"인천","g":"부평구","d":"십정동","a":"인천광역시 부평구 열우물로 64, 4층 401,402,407호 (십정동)","t":"032-872-0365","k":"의원","h":[[1140,1260],[1140,1260],[1140,1260],[1140,1260],[1140,1260],[840,1260],[540,1260],null],"p":["소아청소년과","내과","마취통증의학과","신경과","신경외과","응급의학과","이비인후과","재활의학과"],"ph":true},{"i":"A1404444","n":"365온메디의원","s":"인천","g":"계양구","d":"계산동","a":"인천광역시 계양구 경명대로 1115, 인평프라자 1층 101,104호 (계산동)","t":"032-555-3650","k":"의원","h":[[1110,1260],[1110,1260],[1110,1260],[1110,1260],[1110,1260],[840,1080],[510,1080],null],"p":["소아청소년과","가정의학과","내과","외과","이비인후과","피부과"],"ph":true},{"i":"A2102172","n":"무지개연합의원","s":"경기","g":"구리시","d":"인창동","a":"경기도 구리시 동구릉로136번길 57, 2층 (인창동, 롯데마트구리점)","t":"031-568-0511","k":"의원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[810,1260],[600,1140],null],"p":["소아청소년과","내과","마취통증의학과","이비인후과","피부과"],"ph":true},{"i":"A2200002","n":"강원특별자치도영월의료원","s":"강원","g":"영월군","d":"","a":"강원특별자치도 영월군 영월읍 중앙1로 59-  ( )","t":"033-370-9101","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","가정의학과","내과","마취통증의학과","비뇨의학과","산부인과","신경외과","영상의학과"],"ph":true},{"i":"A2200004","n":"근로복지공단태백병원","s":"강원","g":"태백시","d":"장성동","a":"강원특별자치도 태백시 보드미길 8 (장성동, (장성동))","t":"033-580-3114","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["내과","마취통증의학과","산부인과","신경외과","영상의학과","외과","이비인후과","작업환경의학과"],"ph":true},{"i":"A2200012","n":"강원특별자치도속초의료원","s":"강원","g":"속초시","d":"영랑동","a":"강원특별자치도 속초시 영랑호반길 3 (영랑동)","t":"033-630-6000","k":"지역응급의료기관 > 종합병원","h":[[1080,1380],[1080,1380],[1080,1380],[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","내과","마취통증의학과","산부인과","신경외과","영상의학과","외과","응급의학과"],"ph":true},{"i":"A2302141","n":"의료법인가은의료재단혁신성모병원","s":"충북","g":"진천군","d":"","a":"충청북도 진천군 덕산읍 자안로 9-0 ( )","t":"043-533-1000","k":"병원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[810,1080],[540,1080],null],"p":[],"ph":true},{"i":"A2602150","n":"엔에이치미래아동병원","s":"광주·전남","g":"나주시","d":"빛가람동","a":"전남광주통합특별시 나주시 중야2길 29-0 (빛가람동)","t":"061338-7700","k":"병원","h":[[1080,1260],[1080,1200],[1080,1260],[1080,1200],[1080,1200],[840,1080],[540,780],null],"p":["소아청소년과"],"ph":true},{"i":"A2702871","n":"파티마연합정소아청소년과의원","s":"경북","g":"경산시","d":"중산동","a":"경상북도 경산시 펜타힐즈2로 57, 4층, 9층 (중산동)","t":"053-802-7575","k":"의원","h":[[1080,1380],[1080,1380],null,[1080,1380],null,null,[540,1080],null],"p":["소아청소년과","내과","이비인후과"],"ph":true},{"i":"A2702938","n":"의료법인자혜의료재단영천제이병원","s":"경북","g":"영천시","d":"망정동","a":"경상북도 영천시 호국로 145-0 (망정동,영천제이병원)","t":"054331-9966","k":"병원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],[840,1080],[540,780],null],"p":["소아청소년과","마취통증의학과","산부인과","정형외과"],"ph":true},{"i":"A2800094","n":"의료법인 이도의료재단 남해병원","s":"경남","g":"남해군","d":"남해읍","a":"경상남도 남해군 남해읍 화전로 169","t":"055-863-2201","k":"지역응급의료기관 > 병원","h":[[1080,1380],null,null,[1080,1380],[1080,1380],null,null,null],"p":["소아청소년과","내과","마취통증의학과","신경과","영상의학과","외과","응급의학과","정형외과"],"ph":true},{"i":"A2801063","n":"함양웰소아청소년과의원","s":"경남","g":"함양군","d":"함양읍","a":"경상남도 함양군 함양읍 용평중앙길 4, 2층 (함양읍)","t":"055-962-2122","k":"의원","h":[[1080,1260],[1080,1260],[1080,1260],[1080,1260],[1080,1260],null,null,null],"p":["소아청소년과","내과","비뇨의학과","안과","이비인후과","피부과"],"ph":true},{"i":"B2105325","n":"수지도담소아청소년과의원","s":"경기","g":"용인시 수지구","d":"성복동","a":"경기도 용인시 수지구 성복2로 38, 롯데몰 수지점 지상2층 (성복동)","t":"031-8067-7505","k":"의원","h":[[1110,1260],[1110,1260],[1110,1140],[1110,1260],[1110,1260],[840,1080],[540,1080],null],"p":["소아청소년과","내과","이비인후과","피부과"],"ph":true}]};
+(function(){
+  "use strict";
+  var DAYNAME = ["일","월","화","수","목","금","토"];
+  var IDX = {1:0,2:1,3:2,4:3,5:4,6:5,0:6}; // getDay → h index (월=0)
+  var HOL = 7;
+
+  var state = {sido:"전체", gu:"전체", q:"", f:{now:false,night:false,weekend:false,er:false}, sort:"now", guMore:false};
+
+  function $(s,r){return (r||document).querySelector(s);}
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
+
+  function nowKST(){
+    var d = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+    return {d:d, day:d.getDay(), min:d.getHours()*60+d.getMinutes()};
+  }
+  var NOW = nowKST();
+
+  function fmt(m){
+    if(m==null) return "-";
+    var h = Math.floor(m/60), mm = m%60;
+    return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;
+  }
+  function rangeText(r){ return r ? fmt(r[0])+"~"+fmt(r[1]) : ""; }
+  function todayIdx(){ return IDX[NOW.day]; }
+  function todayRange(h){
+    if(NOW.day===0) return h[6] || h[HOL] || null; // 일요일이면 일요일, 없으면 공휴일
+    return h[todayIdx()];
+  }
+  function isOpenNow(h){
+    var r = todayRange(h);
+    if(!r) return false;
+    return NOW.min >= r[0] && NOW.min < r[1];
+  }
+  function closeMinToday(h){
+    var r = todayRange(h);
+    return r ? r[1] : -1;
+  }
+  function nightFlag(h){ // 평일 마감이 23시 이후
+    for(var i=0;i<5;i++){ if(h[i] && h[i][1] >= 23*60) return true; }
+    return false;
+  }
+  function weekendFlag(h){ return !!(h[5] || h[6] || h[HOL]); }
+  function erFlag(h){ return /응급의료(센터|기관)/.test(h.k || ""); }
+
+  /* ── 상단 시계 ─────────────────────────── */
+  function paintClock(){
+    NOW = nowKST();
+    var hh = Math.floor(NOW.min/60), mm = NOW.min%60;
+    $("#nowtext").textContent = (NOW.day===0?"일":DAYNAME[NOW.day]) + "요일 " + (hh<10?"0":"")+hh + ":" + (mm<10?"0":"")+mm + " 기준";
+    $("#todaytext").textContent = "오늘 진료시간 강조 표시";
+  }
+
+  /* ── 시도 / 시군구 ─────────────────────── */
+  function paintSidos(){
+    var box = $("#sidos"); box.innerHTML = "";
+    var all = el("button","sido on");
+    all.innerHTML = "전체<span class='c'>" + MOON_DATA.hospitals.length + "</span>";
+    all.setAttribute("role","tab"); all.setAttribute("aria-selected","true");
+    all.onclick = function(){ setSido("전체"); };
+    box.appendChild(all);
+    MOON_DATA.sidos.forEach(function(s){
+      var b = el("button","sido");
+      b.innerHTML = s.n + "<span class='c'>" + s.c + "</span>";
+      b.setAttribute("role","tab");
+      b.onclick = function(){ setSido(s.n); };
+      b.dataset.sido = s.n;
+      box.appendChild(b);
+    });
+    markSido();
+  }
+  function markSido(){
+    var bs = $("#sidos").children;
+    for(var i=0;i<bs.length;i++){
+      var name = i===0 ? "전체" : bs[i].dataset.sido;
+      var on = name === state.sido;
+      bs[i].classList.toggle("on", on);
+      bs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+  function setSido(s){
+    state.sido = s; state.gu = "전체"; state.guMore = false;
+    markSido(); paintGus(); render();
+  }
+  function paintGus(){
+    var box = $("#gus"); box.innerHTML = "";
+    if(state.sido === "전체"){ return; }
+    var gs = MOON_DATA.gus[state.sido] || [];
+    if(gs.length <= 1) return;
+    var all = el("button","chip" + (state.gu==="전체"?" on":""), "전체 " + gs.reduce(function(a,b){return a+b.c;},0));
+    all.onclick = function(){ state.gu = "전체"; paintGus(); render(); };
+    box.appendChild(all);
+    var LIMIT = 9;
+    var show = (state.guMore || gs.length <= LIMIT + 2) ? gs : gs.slice(0, LIMIT);
+    show.forEach(function(g){
+      var b = el("button","chip" + (state.gu===g.n?" on":""), g.n + " " + g.c);
+      b.onclick = function(){ state.gu = g.n; paintGus(); render(); };
+      box.appendChild(b);
+    });
+    if(gs.length > LIMIT + 2){
+      var t = el("button","chip morechip", state.guMore ? "접기 ▴" : "+" + (gs.length - LIMIT) + "개 더 ▾");
+      t.onclick = function(){ state.guMore = !state.guMore; paintGus(); };
+      box.appendChild(t);
+    }
+  }
+
+  /* ── 카드 ─────────────────────────────── */
+  function telHref(t){ return "tel:" + (t||"").replace(/[^0-9+]/g,""); }
+  function navUrl(h){ return "https://map.naver.com/p/search/" + encodeURIComponent(h.n + " " + h.a); }
+  function kakaoUrl(h){ return "https://map.kakao.com/?q=" + encodeURIComponent(h.n + " " + h.a); }
+
+  function hourRows(h){
+    var labels = ["월요일","화요일","수요일","목요일","금요일","토요일","일요일","공휴일"];
+    var rows = "";
+    for(var i=0;i<8;i++){
+      var r = h[i];
+      var isToday = (i === todayIdx());
+      rows += "<tr class='" + (isToday?"today ":"") + (r?"":"off") + "'><th>" + labels[i] + "</th><td>" + (r ? rangeText(r) : "휴진") + "</td></tr>";
+    }
+    return rows;
+  }
+
+  function card(h){
+    var open = isOpenNow(h.h);
+    var close = closeMinToday(h.h);
+    var soon = open && close - NOW.min <= 60;
+    var div = el("article","card" + (open?" opennow":""));
+
+    var html = "<div class='card-top'><h3>" + esc(h.n) + "</h3></div>";
+    html += "<div class='badges'>";
+    if(open){ html += "<span class='badge b-now'>● 지금 진료 중</span>"; }
+    if(soon){ html += "<span class='badge b-soon'>곧 마감 " + fmt(close) + "</span>"; }
+    if(!open && close<0){ html += "<span class='badge b-closed'>오늘 휴진</span>"; }
+    if(nightFlag(h.h)) html += "<span class='badge b-night'>🌙 밤 11시 이후</span>";
+    if(weekendFlag(h.h)) html += "<span class='badge b-weekend'>📅 주말·공휴일</span>";
+    if(erFlag(h)) html += "<span class='badge b-er'>🚑 응급실 있음</span>";
+    html += "</div>";
+
+    var tr = todayRange(h.h);
+    html += "<div class='todayline'>" + (NOW.day===0?"일요일":"오늘 " + DAYNAME[NOW.day] + "요일") + " <b>" + (tr ? rangeText(tr) : "휴진") + "</b>" + (tr ? " · 접수 마감 전에 출발하세요" : " · 오늘은 문을 닫아요") + "</div>";
+
+    html += "<div class='addr'>" + esc(h.a);
+    if(h.t) html += "<span class='tel'>☎ " + esc(h.t) + "</span>";
+    html += "</div>";
+
+    html += "<div class='actions'>";
+    if(h.t) html += "<a class='a-tel' href='" + telHref(h.t) + "'>☎ 전화하기</a>";
+    html += "<a class='a-map' href='" + navUrl(h) + "' target='_blank' rel='noopener'>🗺 네이버지도</a>";
+    html += "<a class='a-map' href='" + kakaoUrl(h) + "' target='_blank' rel='noopener'>📍 카카오맵</a>";
+    html += "</div>";
+
+    html += "<details class='more'><summary>진료시간·진료과목·주차 보기</summary>";
+    html += "<table class='hours'><tbody>" + hourRows(h.h) + "</tbody></table>";
+    if(h.k) html += "<div class='parking'>기관구분 · " + esc(h.k) + "</div>";
+    if(h.p && h.p.length){ html += "<div class='depts'>" + h.p.map(function(d){return "<span>"+esc(d)+"</span>";}).join("") + "</div>"; }
+    html += "<div class='parking'>🅿️ 공식 자료에는 주차 정보가 없어요. <a href='" + navUrl(h) + "' target='_blank' rel='noopener'>지도에서 주차·혼잡도 확인</a></div>";
+    html += "</details>";
+
+    div.innerHTML = html;
+    return div;
+  }
+
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ── 렌더 ─────────────────────────────── */
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return MOON_DATA.hospitals.filter(function(h){
+      if(state.sido !== "전체" && h.s !== state.sido) return false;
+      if(state.gu !== "전체" && h.g !== state.gu) return false;
+      if(state.f.now && !isOpenNow(h.h)) return false;
+      if(state.f.night && !nightFlag(h.h)) return false;
+      if(state.f.weekend && !weekendFlag(h.h)) return false;
+      if(state.f.er && !erFlag(h)) return false;
+      if(q){
+        var hay = (h.n + " " + h.s + " " + h.g + " " + h.d + " " + h.a).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function render(){
+    var arr = filtered();
+    if(state.sort === "now"){
+      arr.sort(function(a,b){
+        var oa = isOpenNow(a.h)?1:0, ob = isOpenNow(b.h)?1:0;
+        if(oa !== ob) return ob - oa;
+        var ca = closeMinToday(a.h), cb = closeMinToday(b.h);
+        if(ca !== cb) return cb - ca;
+        return a.n.localeCompare(b.n, "ko");
+      });
+    } else if(state.sort === "close"){
+      arr.sort(function(a,b){
+        var ca = Math.max.apply(null, a.h.slice(0,5).map(function(x){return x?x[1]:-1;}));
+        var cb = Math.max.apply(null, b.h.slice(0,5).map(function(x){return x?x[1]:-1;}));
+        if(ca !== cb) return cb - ca;
+        return a.n.localeCompare(b.n, "ko");
+      });
+    } else {
+      arr.sort(function(a,b){ return a.n.localeCompare(b.n, "ko"); });
+    }
+
+    var box = $("#list"); box.innerHTML = "";
+    var openCnt = arr.filter(function(h){return isOpenNow(h.h);}).length;
+    var label = state.sido === "전체" ? "전국" : state.sido + (state.gu!=="전체" ? " " + state.gu : "");
+    $("#count").innerHTML = label + " <b>" + arr.length + "</b>곳" + (arr.length ? " · 지금 진료 중 <b style='color:#8FF0CC'>" + openCnt + "</b>곳" : "");
+
+    if(!arr.length){
+      box.innerHTML = "<div class='empty'>조건에 맞는 병원이 없어요.<br><b>시·도를 '전체'로</b> 바꾸거나 필터를 꺼 보세요.<br>급하면 <b>119</b>에 먼저 전화하세요.</div>";
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    arr.forEach(function(h){ frag.appendChild(card(h)); });
+    box.appendChild(frag);
+  }
+
+  /* ── 이벤트 ───────────────────────────── */
+  var qEl = $("#q");
+  qEl.addEventListener("input", function(){
+    state.q = qEl.value;
+    $("#searchbox").classList.toggle("has", !!qEl.value);
+    render();
+  });
+  $("#clr").onclick = function(){ qEl.value=""; state.q=""; $("#searchbox").classList.remove("has"); render(); qEl.focus(); };
+
+  var chips = $("#qfilter").children;
+  for(var i=0;i<chips.length;i++){
+    (function(btn){
+      btn.onclick = function(){
+        var k = btn.dataset.f;
+        state.f[k] = !state.f[k];
+        btn.classList.toggle("on", state.f[k]);
+        btn.setAttribute("aria-pressed", state.f[k] ? "true":"false");
+        render();
+      };
+    })(chips[i]);
+  }
+  $("#sort").onchange = function(){ state.sort = this.value; render(); };
+
+  /* ── 시작 ─────────────────────────────── */
+  paintClock();
+  paintSidos();
+  render();
+
+  // 통계 갱신(실데이터)
+  $("#s-total").textContent = MOON_DATA.hospitals.length;
+  $("#s-night").textContent = MOON_DATA.hospitals.filter(function(h){return nightFlag(h.h);}).length;
+  $("#s-week").textContent = MOON_DATA.hospitals.filter(function(h){return weekendFlag(h.h);}).length;
+
+  // 1분마다 시계 갱신(진료 상태)
+  setInterval(function(){ paintClock(); render(); }, 60000);
+})();
+</script>
+</body>
+</html>
