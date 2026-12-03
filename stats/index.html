@@ -355,37 +355,50 @@
       for (var bk in base) { if (Object.prototype.hasOwnProperty.call(base, bk)) data[bk] = base[bk]; }
     }
     var done = 0, failed = [];
-    var queue = ALL_KEYS.slice();
+    /* 카운터 API는 IP당 10초에 30회까지 → 25건 먼저, 나머지는 10.6초 뒤에 읽어 429 없이 모두 받는다. */
+    var wave1 = ALL_KEYS.slice(0, 25);
+    var wave2 = ALL_KEYS.slice(25);
+    var started = Date.now();
     $("#statusText").textContent = "불러오는 중… 0/" + ALL_KEYS.length;
     $("#spin").className = "spin";
     $("#warn").className = "warn";
     $("#warn").textContent = "";
 
-    return new Promise(function (resolve) {
-      var active = 0, finished = false;
-      function next() {
-        if (!queue.length && active === 0) {
-          if (!finished) { finished = true; resolve({ data: data, failed: failed }); }
-          return;
+    function runQueue(list) {
+      list = list.slice();
+      return new Promise(function (res) {
+        var active = 0;
+        function next() {
+          if (!list.length && active === 0) { res(); return; }
+          while (active < 8 && list.length) {
+            (function (key) {
+              active++;
+              getCount(key)
+                .then(function (v) {
+                  data[key] = v;
+                  render(data); /* 받는 대로 바로 반영 */
+                })
+                .catch(function () { failed.push(key); })
+                .then(function () {
+                  active--; done++;
+                  $("#statusText").textContent = "불러오는 중… " + done + "/" + ALL_KEYS.length;
+                  next();
+                });
+            })(list.shift());
+          }
         }
-        while (active < 8 && queue.length) {
-          (function (key) {
-            active++;
-            getCount(key)
-              .then(function (v) {
-                data[key] = v;
-                render(data); /* 받는 대로 바로 반영 */
-              })
-              .catch(function () { failed.push(key); })
-              .then(function () {
-                active--; done++;
-                $("#statusText").textContent = "불러오는 중… " + done + "/" + ALL_KEYS.length;
-                next();
-              });
-          })(queue.shift());
-        }
-      }
-      next();
+        next();
+      });
+    }
+
+    return runQueue(wave1).then(function () {
+      if (wave2.length) $("#statusText").textContent = "나머지 시·도 불러오는 중… " + done + "/" + ALL_KEYS.length;
+      var wait = Math.max(600, 10600 - (Date.now() - started));
+      return new Promise(function (r) { setTimeout(r, wait); });
+    }).then(function () {
+      return runQueue(wave2);
+    }).then(function () {
+      return { data: data, failed: failed };
     });
   }
 
@@ -498,7 +511,10 @@
     });
   }
 
-  $("#refresh").addEventListener("click", function () { refresh(); });
+  $("#refresh").addEventListener("click", function () {
+    if (loading) { $("#statusText").textContent = "지금 새로 받는 중이에요…"; return; }
+    refresh();
+  });
 
   /* ── 시작 ─────────────────────────────────────── */
   if (readUnlock()) {
