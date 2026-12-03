@@ -769,8 +769,40 @@
 </div>
 
 <script>
+/* ── 익명 이용 통계 ─────────────────────────────────────────────
+   화면 방문·차수 조회·PDF 저장 같은 '이벤트 횟수'만 익명으로 셉니다.
+   이름·생년월일·검색어·IP 같은 개인정보는 보내지 않고, 전송이 실패해도
+   화면 기능에는 아무 영향이 없습니다. 같은 세션에서는 이벤트당 1회만 전송합니다. */
+(function () {
+  var BASE = "https://abacus.jasoncameron.dev/hit/mommyginie.github.io/";
+  var sent = {};
+  try { sent = JSON.parse(sessionStorage.getItem("mg_stat_sent") || "{}") || {}; } catch (e) { sent = {}; }
+  function remember() { try { sessionStorage.setItem("mg_stat_sent", JSON.stringify(sent)); } catch (e) {} }
+  function send(key) {
+    if (!key || sent[key]) return;
+    sent[key] = 1; remember();
+    try {
+      fetch(BASE + encodeURIComponent(key) + "?t=" + Date.now(), {
+        method: "GET", mode: "cors", credentials: "omit",
+        cache: "no-store", referrerPolicy: "no-referrer", keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.mgStat = send;
+})();
+</script>
+<script>
 (function () {
   "use strict";
+
+  /* 이벤트 → 통계 키 (개인정보 없음, 횟수만) */
+  var STAT_KEYS = {
+    c1: "checkup_stage_1", c2: "checkup_stage_2", c3: "checkup_stage_3", c4: "checkup_stage_4",
+    c5: "checkup_stage_5", c6: "checkup_stage_6", c7: "checkup_stage_7", c8: "checkup_stage_8",
+    c9: "oral_stage_1", c10: "oral_stage_2", c11: "oral_stage_3", c12: "oral_stage_4"
+  };
+  function track(key) { if (window.mgStat) window.mgStat(key); }
+  function trackStage(id) { track(STAT_KEYS[id]); }
 
   var CHECKUPS = {
     c1: {
@@ -2132,6 +2164,7 @@
     function handler(e) {
       var btn = e.target.closest("button[data-id]");
       if (!btn) return;
+      trackStage(btn.getAttribute("data-id"));
       selectChart(btn.getAttribute("data-id"), true);
     }
     tabs.addEventListener("click", handler);
@@ -2149,6 +2182,7 @@
     e.preventDefault();
     var next = e.key === "ArrowRight" ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length;
     list[next].focus();
+    trackStage(list[next].getAttribute("data-id"));
     selectChart(list[next].getAttribute("data-id"), false);
   }
 
@@ -2428,10 +2462,12 @@
     findEntry(HEALTH_RANGES, birth, months, daysTotal).active.forEach(function (a) { nowIds.push(a.id); });
     findEntry(DENTAL_RANGES, birth, months, daysTotal).active.forEach(function (a) { nowIds.push(a.id); });
     markNow(nowIds);
+    nowIds.forEach(trackStage); /* 검색 결과로 확인된 차수 조회 */
 
     found.querySelectorAll("button[data-open]").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-open");
+        trackStage(id);
         selectChart(id, true);
       });
     });
@@ -3160,6 +3196,7 @@
 
   /* -------- 생성 · 공유 · 저장 -------- */
   function buildPdfReport(id) {
+    track("checkup_pdf_export"); /* 결과지 생성(공유·미리보기·다운로드 모두) */
     if (!CHECKUPS[id]) id = currentId;
     var canvases = composeReport(id);
     var blob = pdfFromCanvases(canvases);
@@ -3308,6 +3345,7 @@
   }
 
   function init() {
+    track("checkup_visit");
     buildTabs();
 
     var hash = (location.hash || "").replace("#", "");

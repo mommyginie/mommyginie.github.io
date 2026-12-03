@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>이용 통계 · 마미지니</title>
+<meta name="theme-color" content="#FFFBF6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FFFBF6;
+    --cream:#FFF4E8;
+    --ink:#332B26;
+    --sub:#7C6F66;
+    --line:#F0E4D8;
+    --mint:#3FA796;
+    --mint-deep:#25786C;
+    --mint-soft:#E6F5F1;
+    --coral:#EF6F52;
+    --coral-soft:#FFE8E0;
+    --butter:#FFE7A8;
+    --sky:#5C8FBF;
+    --sky-soft:#E7F0F8;
+    --shadow:0 6px 20px rgba(120,90,60,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 100% 0%, #FFF0E1 0%, rgba(255,240,225,0) 55%),
+      radial-gradient(90% 50% at 0% 30%, #EAF7F3 0%, rgba(234,247,243,0) 55%),
+      var(--ivory);
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit}
+  .hidden{display:none!important}
+
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 2px 18px}
+  .top .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--mint-deep);text-transform:uppercase}
+  .top h1{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+  .top h1 small{display:block;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:0;margin-top:3px}
+  .badge-private{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    background:#2B2320;color:#FFE7A8;border-radius:999px;
+    padding:6px 11px;font-size:11px;font-weight:800;white-space:nowrap;
+  }
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+
+  /* ── PIN ── */
+  .gate{max-width:420px;margin:32px auto 0;text-align:center;padding:26px 20px 22px}
+  .gate .lock{font-size:30px}
+  .gate h2{font-size:18px;font-weight:900;letter-spacing:-.02em;margin-top:6px}
+  .gate p{font-size:13px;color:var(--sub);margin-top:4px;word-break:keep-all}
+  .pin-box{margin:18px auto 6px;display:flex;justify-content:center;gap:10px}
+  .pin-cell{
+    width:44px;height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--ivory);
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--ink);
+  }
+  .pin-cell.on{border-color:var(--mint);background:var(--mint-soft)}
+  .pin-input{
+    position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;
+  }
+  .pin-form{position:relative}
+  .pin-btn{
+    margin-top:12px;width:100%;min-height:52px;border:0;border-radius:14px;
+    background:linear-gradient(180deg,#4FBCA9,#2E9081);color:#fff;font-size:15px;font-weight:900;cursor:pointer;
+    box-shadow:0 6px 16px rgba(46,144,129,.25);
+  }
+  .pin-btn:disabled{opacity:.45;box-shadow:none}
+  .pin-msg{min-height:18px;font-size:12.5px;font-weight:800;color:var(--coral);margin-top:8px}
+  .gate.shake{animation:shake .34s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+  /* ── 키 수치 ── */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 14px 12px}
+  .kpi .lab{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--sub)}
+  .kpi .num{font-size:27px;font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .num small{font-size:12.5px;font-weight:800;color:var(--sub);margin-left:3px;letter-spacing:0}
+  .kpi .sub{font-size:11.5px;color:#9A8D83;font-weight:700;margin-top:2px}
+  .kpi.mint{border-color:#CFEAE3;background:linear-gradient(180deg,#F2FBF8,#fff)}
+  .kpi.sky{border-color:#D6E5F2;background:linear-gradient(180deg,#F2F8FD,#fff)}
+  .kpi.butter{border-color:#F6E6B8;background:linear-gradient(180deg,#FFFCF1,#fff)}
+
+  section.block{margin-top:16px}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}
+  .block-head h2{font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .block-head .hint{font-size:11.5px;font-weight:700;color:#9A8D83}
+  .card.pad{padding:14px 14px 8px}
+
+  /* ── 막대 ── */
+  .bar-row{display:grid;grid-template-columns:74px 1fr 58px;align-items:center;gap:9px;padding:5px 0}
+  .bar-row .bl{font-size:12px;font-weight:800;color:#5C5149;white-space:nowrap}
+  .bar-row .bl i{font-style:normal;font-weight:700;color:#A0937F;font-size:10.5px;margin-left:3px}
+  .bar-track{position:relative;height:13px;border-radius:999px;background:#F4ECE3;overflow:hidden}
+  .bar-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#7FD1C0,#3FA796);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .bar-fill.sky{background:linear-gradient(90deg,#8FB9DC,#5C8FBF)}
+  .bar-fill.coral{background:linear-gradient(90deg,#F6A992,#EF6F52)}
+  .bar-row .bv{text-align:right;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;color:#3C332D}
+  .bar-row .bv.zero{color:#BBB0A6}
+  .group-title{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mint-deep);margin:10px 0 2px;letter-spacing:-.01em}
+  .group-title:first-child{margin-top:2px}
+  .group-title .dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+  .group-title.sky{color:#3E6C97}
+  .group-title.sky .dot{background:var(--sky)}
+
+  /* ── 상태 ── */
+  .status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 0;font-size:11.5px;font-weight:700;color:#9A8D83}
+  .status .left{display:flex;align-items:center;gap:7px}
+  .spin{width:11px;height:11px;border-radius:50%;border:2px solid #E4D8CB;border-top-color:var(--mint);animation:sp .8s linear infinite}
+  .spin.done{animation:none;border-color:var(--mint);border-top-color:var(--mint)}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .refresh{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;
+    font-size:11.5px;font-weight:800;color:#6B5B4E;cursor:pointer;
+  }
+  .refresh:active{transform:scale(.97)}
+  .warn{display:none;margin-top:10px;background:#FFF6EC;border:1px solid #F6DFC4;color:#8A5A2B;
+        border-radius:12px;padding:9px 12px;font-size:12px;font-weight:700}
+  .warn.on{display:block}
+
+  footer{margin:22px 2px 0;font-size:11px;line-height:1.7;color:#A99C92;font-weight:600;word-break:keep-all}
+  footer b{color:#8C7F74}
+
+  @media (min-width:600px){
+    .wrap{padding:26px 22px 60px}
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .top h1{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">mommyginie.github.io</div>
+      <h1>이용 통계<small>영유아검진 · 달빛어린이병원</small></h1>
+    </div>
+    <span class="badge-private">🔒 비공개</span>
+  </header>
+
+  <!-- PIN 잠금 -->
+  <section class="card gate" id="gate">
+    <div class="lock">🔒</div>
+    <h2>비공개 통계입니다</h2>
+    <p>4자리 숫자를 입력하면 열려요.</p>
+    <form class="pin-form" id="pinForm" autocomplete="off">
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="4자리 숫자">
+      <div class="pin-box" id="pinBox" aria-hidden="true">
+        <div class="pin-cell"></div><div class="pin-cell"></div><div class="pin-cell"></div><div class="pin-cell"></div>
+      </div>
+      <button class="pin-btn" id="pinBtn" type="submit" disabled>열기</button>
+    </form>
+    <div class="pin-msg" id="pinMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 대시보드 -->
+  <main id="dash" class="hidden" aria-live="polite">
+
+    <div class="status">
+      <span class="left"><span class="spin" id="spin"></span><span id="statusText">불러오는 중…</span></span>
+      <button class="refresh" id="refresh" type="button">새로고침</button>
+    </div>
+    <div class="warn" id="warn"></div>
+
+    <section class="kpis" style="margin-top:12px">
+      <div class="kpi mint">
+        <div class="lab">🌿 영유아검진 방문</div>
+        <div class="num" id="k-checkup-visit">–<small>세션</small></div>
+        <div class="sub">누적 방문</div>
+      </div>
+      <div class="kpi butter">
+        <div class="lab">📄 결과지 PDF</div>
+        <div class="num" id="k-pdf">–<small>회</small></div>
+        <div class="sub">생성·저장</div>
+      </div>
+      <div class="kpi sky">
+        <div class="lab">🌙 달빛병원 방문</div>
+        <div class="num" id="k-moon-visit">–<small>세션</small></div>
+        <div class="sub">누적 방문</div>
+      </div>
+      <div class="kpi">
+        <div class="lab">📊 차수 조회 합계</div>
+        <div class="num" id="k-stages">–<small>회</small></div>
+        <div class="sub">건강 8 + 구강 4</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>영유아검진 · 차수별 조회</h2>
+        <span class="hint">세션+차수당 1회</span>
+      </div>
+      <div class="card pad">
+        <div class="group-title"><span class="dot"></span>건강검진 1~8차</div>
+        <div id="bars-health"></div>
+        <div class="group-title sky"><span class="dot"></span>구강검진 1~4차</div>
+        <div id="bars-oral"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>달빛어린이병원 · 시·도별 조회</h2>
+        <span class="hint">많은 순</span>
+      </div>
+      <div class="card pad">
+        <div id="bars-region"></div>
+        <p style="font-size:11.5px;color:#A99C92;font-weight:700;margin:6px 2px 8px">괄호 안은 그 시·도의 달빛어린이병원 수예요.</p>
+      </div>
+    </section>
+
+    <footer>
+      <b>집계 방식</b> · 익명 카운터(abacus.jasoncameron.dev)에 이벤트 횟수만 저장합니다.
+      이름·생년월일·검색어·위치 같은 개인정보는 전혀 보내지 않고, 방문자는 구분하지 않습니다.
+      숫자는 중복·봇·광고 차단의 영향을 받을 수 있어 참고용이에요.
+      <br><span id="cacheNote"></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── 설정 ─────────────────────────────────────── */
+  var NS = "mommyginie.github.io";
+  var API = "https://abacus.jasoncameron.dev/get/" + NS + "/";
+  var PIN = "0129";                       /* 지니 생일 1월 29일 */
+  var UNLOCK_KEY = "mg_stats_unlocked";
+  var CACHE_KEY = "mg_stats_cache_v1";
+
+  var HEALTH = [
+    { k: "checkup_stage_1", t: "1차", m: "14~35일" },
+    { k: "checkup_stage_2", t: "2차", m: "4~6개월" },
+    { k: "checkup_stage_3", t: "3차", m: "9~12개월" },
+    { k: "checkup_stage_4", t: "4차", m: "18~24개월" },
+    { k: "checkup_stage_5", t: "5차", m: "30~36개월" },
+    { k: "checkup_stage_6", t: "6차", m: "42~48개월" },
+    { k: "checkup_stage_7", t: "7차", m: "54~60개월" },
+    { k: "checkup_stage_8", t: "8차", m: "66~71개월" }
+  ];
+  var ORAL = [
+    { k: "oral_stage_1", t: "1차", m: "18~29개월" },
+    { k: "oral_stage_2", t: "2차", m: "30~41개월" },
+    { k: "oral_stage_3", t: "3차", m: "42~53개월" },
+    { k: "oral_stage_4", t: "4차", m: "54~65개월" }
+  ];
+  var REGIONS = [
+    { k: "moonlight_region_seoul", n: "서울", h: 21 },
+    { k: "moonlight_region_gyeonggi", n: "경기", h: 47 },
+    { k: "moonlight_region_incheon", n: "인천", h: 10 },
+    { k: "moonlight_region_busan", n: "부산", h: 13 },
+    { k: "moonlight_region_daegu", n: "대구", h: 7 },
+    { k: "moonlight_region_daejeon", n: "대전", h: 8 },
+    { k: "moonlight_region_gwangju", n: "광주·전남", h: 13 },
+    { k: "moonlight_region_ulsan", n: "울산", h: 3 },
+    { k: "moonlight_region_sejong", n: "세종", h: 1 },
+    { k: "moonlight_region_gangwon", n: "강원", h: 6 },
+    { k: "moonlight_region_chungbuk", n: "충북", h: 6 },
+    { k: "moonlight_region_chungnam", n: "충남", h: 6 },
+    { k: "moonlight_region_jeonbuk", n: "전북", h: 8 },
+    { k: "moonlight_region_gyeongbuk", n: "경북", h: 8 },
+    { k: "moonlight_region_gyeongnam", n: "경남", h: 14 },
+    { k: "moonlight_region_jeju", n: "제주", h: 4 }
+  ];
+  var ALL_KEYS = ["checkup_visit", "checkup_pdf_export", "moonlight_visit"]
+    .concat(HEALTH.map(function (x) { return x.k; }))
+    .concat(ORAL.map(function (x) { return x.k; }))
+    .concat(REGIONS.map(function (x) { return x.k; }));
+
+  function $(s) { return document.querySelector(s); }
+  function num(n) { return (n == null ? "–" : Number(n).toLocaleString("ko-KR")); }
+
+  /* ── 잠금 ─────────────────────────────────────── */
+  var gate = $("#gate"), dash = $("#dash"), pinInput = $("#pinInput"), pinBox = $("#pinBox"),
+      pinBtn = $("#pinBtn"), pinMsg = $("#pinMsg");
+
+  function readUnlock() {
+    var ok = false;
+    try { ok = sessionStorage.getItem(UNLOCK_KEY) === "1"; } catch (e) {}
+    if (!ok) {
+      var m = /[?&]key=([^&]+)/.exec(location.search || "");
+      if (m && decodeURIComponent(m[1]) === PIN) ok = true;
+    }
+    return ok;
+  }
+  function setUnlock() {
+    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
+    if (/^https?:/.test(location.protocol) && /[?&]key=/.test(location.search) && history.replaceState) {
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    }
+  }
+  function paintPin() {
+    var v = pinInput.value.replace(/\D/g, "").slice(0, 4);
+    if (v !== pinInput.value) pinInput.value = v;
+    var cells = pinBox.children;
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].textContent = v.length > i ? "●" : "";
+      cells[i].className = "pin-cell" + (v.length > i ? " on" : "");
+    }
+    pinBtn.disabled = v.length !== 4;
+  }
+  function wrongPin() {
+    pinMsg.textContent = "숫자가 맞지 않아요. 다시 입력해 주세요.";
+    pinInput.value = "";
+    paintPin();
+    gate.classList.add("shake");
+    setTimeout(function () { gate.classList.remove("shake"); }, 380);
+    pinInput.focus();
+  }
+  function unlock() {
+    setUnlock();
+    gate.classList.add("hidden");
+    dash.classList.remove("hidden");
+    boot();
+  }
+  pinBox.addEventListener("click", function () { pinInput.focus(); });
+  pinInput.addEventListener("input", paintPin);
+  $("#pinForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pinInput.value === PIN) unlock(); else wrongPin();
+  });
+
+  /* ── 카운터 읽기 ──────────────────────────────── */
+  function getCount(key, tries) {
+    tries = tries || 0;
+    var url = API + key + "?t=" + Date.now();
+    return fetch(url, { cache: "no-store", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) {
+        if (r.status === 404) return 0;
+        if (r.status === 429 && tries < 6) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            var m = /([\d.]+)\s*s/.exec(String(j && j.error || ""));
+            var wait = m ? Math.min(parseFloat(m[1]) * 1000 + 300, 12000) : 1200 * (tries + 1);
+            return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return getCount(key, tries + 1); });
+          });
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().then(function (j) { return Number(j && j.value) || 0; });
+      });
+  }
+
+  function loadAll(base) {
+    var data = {};
+    if (base) {
+      for (var bk in base) { if (Object.prototype.hasOwnProperty.call(base, bk)) data[bk] = base[bk]; }
+    }
+    var done = 0, failed = [];
+    var queue = ALL_KEYS.slice();
+    $("#statusText").textContent = "불러오는 중… 0/" + ALL_KEYS.length;
+    $("#spin").className = "spin";
+    $("#warn").className = "warn";
+    $("#warn").textContent = "";
+
+    return new Promise(function (resolve) {
+      var active = 0, finished = false;
+      function next() {
+        if (!queue.length && active === 0) {
+          if (!finished) { finished = true; resolve({ data: data, failed: failed }); }
+          return;
+        }
+        while (active < 8 && queue.length) {
+          (function (key) {
+            active++;
+            getCount(key)
+              .then(function (v) {
+                data[key] = v;
+                render(data); /* 받는 대로 바로 반영 */
+              })
+              .catch(function () { failed.push(key); })
+              .then(function () {
+                active--; done++;
+                $("#statusText").textContent = "불러오는 중… " + done + "/" + ALL_KEYS.length;
+                next();
+              });
+          })(queue.shift());
+        }
+      }
+      next();
+    });
+  }
+
+  /* ── 그리기 ───────────────────────────────────── */
+  function barsHtml(items, list, cls) {
+    var max = 0;
+    list.forEach(function (it) { var v = items[it.k]; if (v != null && v > max) max = v; });
+    var h = "";
+    list.forEach(function (it) {
+      var v = items[it.k];
+      var pct = max > 0 && v != null ? (v / max) * 100 : 0;
+      h += '<div class="bar-row" data-k="' + it.k + '">' +
+           '<span class="bl">' + it.t + '<i>' + it.m + '</i></span>' +
+           '<span class="bar-track"><span class="bar-fill ' + (cls || "") + '" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+           '<span class="bv' + (v ? "" : " zero") + '">' + (v == null ? "–" : v.toLocaleString("ko-KR")) + '</span>' +
+           '</div>';
+    });
+    return h;
+  }
+
+  function regionsHtml(items) {
+    var list = REGIONS.slice().sort(function (a, b) {
+      var d = (items[b.k] || 0) - (items[a.k] || 0);
+      return d !== 0 ? d : a.n.localeCompare(b.n, "ko");
+    });
+    var max = 0;
+    list.forEach(function (it) { var v = items[it.k]; if (v != null && v > max) max = v; });
+    var h = "";
+    list.forEach(function (it) {
+      var v = items[it.k];
+      var pct = max > 0 && v != null ? (v / max) * 100 : 0;
+      h += '<div class="bar-row" data-k="' + it.k + '">' +
+           '<span class="bl">' + it.n + '<i>(' + it.h + ')</i></span>' +
+           '<span class="bar-track"><span class="bar-fill sky" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+           '<span class="bv' + (v ? "" : " zero") + '">' + (v == null ? "–" : v.toLocaleString("ko-KR")) + '</span>' +
+           '</div>';
+    });
+    return h;
+  }
+
+  function stagesSum(items) {
+    var s = 0, any = false;
+    HEALTH.concat(ORAL).forEach(function (it) {
+      if (items[it.k] != null) { s += items[it.k]; any = true; }
+    });
+    return any ? s : null;
+  }
+
+  function kpi(sel, v, unit) {
+    $(sel).innerHTML = (v == null ? "–" : Number(v).toLocaleString("ko-KR")) + "<small>" + unit + "</small>";
+  }
+
+  function render(items) {
+    kpi("#k-checkup-visit", items.checkup_visit, "세션");
+    kpi("#k-pdf", items.checkup_pdf_export, "회");
+    kpi("#k-moon-visit", items.moonlight_visit, "세션");
+    kpi("#k-stages", stagesSum(items), "회");
+    $("#bars-health").innerHTML = barsHtml(items, HEALTH, "");
+    $("#bars-oral").innerHTML = barsHtml(items, ORAL, "sky");
+    $("#bars-region").innerHTML = regionsHtml(items);
+  }
+
+  function stamp(ts) {
+    var d = new Date(ts);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; }
+  }
+  function writeCache(items) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: items })); } catch (e) {}
+  }
+
+  function boot() {
+    var cached = readCache();
+    if (cached && cached.items) {
+      lastItems = cached.items;
+      render(cached.items);
+      var age = Date.now() - cached.ts;
+      if (age < 60000) {
+        $("#spin").className = "spin done";
+        $("#statusText").textContent = "방금 받은 값 " + stamp(cached.ts) + " · 전체 " + ALL_KEYS.length + "개 항목";
+        $("#cacheNote").textContent = "1분 안에 다시 열어 저장된 값을 바로 보여드렸어요. 최신 값은 새로고침으로 받아요.";
+        return;
+      }
+      $("#statusText").textContent = "이전 값 " + stamp(cached.ts) + " · 새로 불러오는 중…";
+    }
+    refresh();
+  }
+
+  var loading = false, lastItems = null;
+  function refresh() {
+    if (loading) return;
+    loading = true;
+    loadAll(lastItems).then(function (res) {
+      loading = false;
+      lastItems = res.data;
+      render(res.data);
+      writeCache(res.data);
+      var now = Date.now();
+      $("#spin").className = "spin done";
+      $("#statusText").textContent = "마지막 갱신 " + stamp(now) + " · 전체 " + ALL_KEYS.length + "개 항목";
+      if (res.failed.length) {
+        $("#warn").className = "warn on";
+        $("#warn").textContent = "일부 항목을 불러오지 못했어요(" + res.failed.length + "개). 잠시 뒤 새로고침해 주세요.";
+      }
+      $("#cacheNote").textContent = "";
+    });
+  }
+
+  $("#refresh").addEventListener("click", function () { refresh(); });
+
+  /* ── 시작 ─────────────────────────────────────── */
+  if (readUnlock()) {
+    setUnlock();
+    gate.classList.add("hidden");
+    dash.classList.remove("hidden");
+    boot();
+  } else {
+    pinInput.focus();
+  }
+})();
+</script>
+</body>
+</html>
