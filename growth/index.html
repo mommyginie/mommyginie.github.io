@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아이 키·몸무게 상위 몇 %? 성장도표 계산기 · 마미지니</title>
+<meta name="description" content="생년월일과 키·몸무게만 넣으면 질병관리청 2017 소아청소년 성장도표와 WHO 성장기준으로 만 0~18세까지 백분위와 상위 %를 바로 계산해요. 또래 100명 중 어디쯤인지 성장곡선으로 한눈에 보고, 기록용으로 저장·공유할 수 있어요.">
+<meta name="theme-color" content="#FFFBF6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아이 키·몸무게 상위 몇 %? · 마미지니 성장도표 계산기">
+<meta property="og:description" content="우리나라 기준과 WHO 기준으로 키·몸무게 백분위와 상위 %를 같이 보여드려요. 만 0~18세, 무료.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%93%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ivory:#FFFBF6;
+    --cream:#FFF4E8;
+    --ink:#332B26;
+    --sub:#7C6F66;
+    --line:#F0E4D8;
+    --mint:#3FA796;
+    --mint-deep:#25786C;
+    --mint-soft:#E6F5F1;
+    --coral:#EF6F52;
+    --coral-soft:#FFE8E0;
+    --butter:#FFE7A8;
+    --sky:#5C8FBF;
+    --sky-soft:#E7F0F8;
+    --shadow:0 6px 20px rgba(120,90,60,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 100% 0%, #FFF0E1 0%, rgba(255,240,225,0) 55%),
+      radial-gradient(90% 50% at 0% 30%, #EAF7F3 0%, rgba(234,247,243,0) 55%),
+      var(--ivory);
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px 44px}
+  h1,h2,h3,h4,p,ul,ol,table{margin:0}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* ── topbar ── */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 2px;
+    background:rgba(255,251,246,.88);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(240,228,216,.9);
+  }
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;font-size:14px}
+  .brand small{display:block;font-size:11px;color:var(--sub);font-weight:600;letter-spacing:0}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:9px 14px;min-height:40px;font-size:13px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .icon-btn:active{transform:scale(.97)}
+
+  /* ── hero ── */
+  .hero{padding:24px 2px 4px}
+  .eyebrow{font-size:12.5px;font-weight:800;color:var(--mint-deep);letter-spacing:.01em}
+  .hero h1{
+    margin-top:8px;
+    font-size:clamp(29px,8.2vw,40px);
+    line-height:1.24;letter-spacing:-.035em;font-weight:900;
+  }
+  .hero h1 span{background:linear-gradient(transparent 60%, var(--butter) 60%);padding-bottom:2px}
+  .lede{margin-top:13px;font-size:15.5px;color:#5C514A;max-width:34em;word-break:keep-all}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+  .hero-badges span{
+    font-size:11.5px;font-weight:700;color:#6B5B4E;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+  }
+
+  /* ── cards ── */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .form{margin-top:20px}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .lbl,label.lbl{display:block;font-size:13px;font-weight:800;color:#6B5B4E;margin-bottom:7px}
+  .lbl .opt{font-weight:600;color:#A2938A;font-size:11.5px;margin-left:4px}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg-btn{
+    border:1.5px solid var(--line);background:#FFFDFB;color:#6B5B4E;
+    border-radius:14px;padding:13px 8px;font-size:15px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;
+  }
+  .seg-btn[aria-pressed="true"]{
+    border-color:var(--coral);background:var(--coral-soft);color:#C4482C;
+    box-shadow:inset 0 0 0 1px rgba(239,111,82,.25);
+  }
+  .seg-btn:active{transform:scale(.985)}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  input[type=date],input[type=number]{
+    width:100%;border:1.5px solid var(--line);background:#FFFDFB;color:var(--ink);
+    border-radius:14px;padding:13px 12px;font-size:16px;font-weight:700;min-height:50px;
+    font-family:inherit;
+  }
+  input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(63,167,150,.12)}
+  input::placeholder{color:#B9ABA1;font-weight:600}
+  .unit{position:relative}
+  .unit input{padding-right:38px}
+  .unit span{
+    position:absolute;right:13px;top:50%;transform:translateY(-50%);
+    font-size:13px;font-weight:800;color:#A2938A;pointer-events:none;
+  }
+  .form-foot{display:flex;gap:8px;margin-top:16px}
+  .ghost{
+    flex:1;border:1.5px solid var(--line);background:#fff;color:#6B5B4E;
+    border-radius:13px;padding:11px 8px;font-size:13.5px;font-weight:800;cursor:pointer;min-height:44px;
+  }
+  .ghost:active{transform:scale(.985)}
+  .hint{margin-top:11px;font-size:11.5px;color:#A2938A;line-height:1.6}
+
+  .warn{
+    margin-top:14px;padding:12px 14px;border-radius:14px;
+    background:#FFF6E5;border:1px solid #F6E2B8;color:#8A6414;font-size:13px;font-weight:700;
+  }
+  .warn[hidden]{display:none}
+
+  /* ── result ── */
+  #result{margin-top:26px}
+  #result[hidden]{display:none}
+  .res-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px}
+  .res-head .who{font-size:14px;font-weight:900;letter-spacing:-.02em}
+  .res-head .when{font-size:11.5px;font-weight:700;color:var(--sub)}
+
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:18px 18px 14px;margin-bottom:12px;
+  }
+  .metric-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .metric-name{font-size:13px;font-weight:900;color:#6B5B4E;display:flex;align-items:center;gap:6px}
+  .metric-name .ico{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--mint-soft)}
+  .metric-value{font-size:15px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+  .metric-value b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+  .big{display:flex;align-items:flex-end;gap:9px;margin-top:8px}
+  .big .pct{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.04em;color:var(--coral);font-variant-numeric:tabular-nums}
+  .big .pct small{font-size:16px;font-weight:900;letter-spacing:0;margin-left:2px}
+  .big .cap{font-size:12.5px;font-weight:700;color:var(--sub);padding-bottom:5px;line-height:1.4}
+  .under{margin-top:8px;font-size:12.5px;color:#6B5B4E;line-height:1.6}
+  .under b{color:var(--ink)}
+  .ruler{margin-top:12px}
+  .ruler svg{width:100%;height:auto;display:block}
+
+  /* ── compare ── */
+  .sec-title{display:flex;align-items:center;gap:8px;margin:26px 4px 10px}
+  .sec-title h2{font-size:17px;font-weight:900;letter-spacing:-.025em}
+  .sec-title .badge{font-size:10.5px;font-weight:900;color:var(--mint-deep);background:var(--mint-soft);border:1px solid #D3EDE6;border-radius:999px;padding:3px 8px}
+  .cmp{overflow:hidden;padding:0}
+  .cmp table{width:100%;border-collapse:collapse;font-size:13px}
+  .cmp th,.cmp td{padding:11px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  .cmp thead th{background:#FDF8F2;font-size:11.5px;font-weight:900;color:#7C6F66;white-space:nowrap}
+  .cmp tbody th{text-align:left;font-weight:900;color:#5C514A;white-space:nowrap;padding-left:14px}
+  .cmp td{font-variant-numeric:tabular-nums;font-weight:800}
+  .cmp td.kr{color:#C4482C}
+  .cmp td.wh{color:var(--mint-deep)}
+  .cmp td.diff{font-weight:800;color:#6B5B4E;font-size:12px}
+  .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none}
+  .cmp .sub{display:block;font-size:10.5px;font-weight:700;color:#A2938A;margin-top:2px}
+  .cmp-note{padding:13px 16px 16px;font-size:12.5px;color:#6B5B4E;line-height:1.7;background:#FDFBF8;border-top:1px solid var(--line)}
+  .cmp-note b{color:var(--ink)}
+
+  /* ── extra (bmi / weight-for-length) ── */
+  .extra{margin-top:12px}
+  .extra .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .extra .lbl2{font-size:13px;font-weight:900;color:#6B5B4E}
+  .extra .val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+  .extra .val b{font-size:20px;color:var(--coral)}
+  .extra p{margin-top:7px;font-size:12px;color:#8A7A6F;line-height:1.65}
+
+  /* ── chart ── */
+  .chartcard{padding:16px 12px 10px}
+  .chart-tabs{display:flex;gap:6px;padding:0 4px 10px}
+  .chart-tab{
+    border:1px solid var(--line);background:#fff;color:#6B5B4E;border-radius:999px;
+    padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;min-height:34px;
+  }
+  .chart-tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chartbox{margin-top:2px}
+  .chartbox svg{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 2px;font-size:11px;font-weight:700;color:#8A7A6F}
+  .chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .chart-cap{font-size:11.5px;color:#8A7A6F;line-height:1.65;padding:4px 6px 4px}
+
+  /* ── actions ── */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .btn{
+    border:none;border-radius:15px;padding:14px 10px;font-size:14px;font-weight:900;
+    cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 18px rgba(239,111,82,.22)}
+  .btn-mint{background:var(--mint);color:#fff;box-shadow:0 8px 18px rgba(63,167,150,.2)}
+  .btn-ghost{background:#fff;color:#5C514A;border:1.5px solid var(--line)}
+
+  /* ── guide ── */
+  .guide{margin-top:30px}
+  .guide details{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin-bottom:8px;
+  }
+  .guide summary{
+    font-size:13.5px;font-weight:900;color:#5C514A;cursor:pointer;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .guide summary::-webkit-details-marker{display:none}
+  .guide summary::after{content:"+";font-size:16px;color:#C6B6A8;font-weight:800}
+  .guide details[open] summary::after{content:"–"}
+  .guide .body{margin-top:10px;font-size:12.5px;color:#6B5B4E;line-height:1.78}
+  .guide .body p+p{margin-top:8px}
+  .guide .body ul{margin:8px 0 0;padding-left:16px}
+  .guide .body li{margin-bottom:4px}
+  .guide .src{font-size:11.5px;color:#8A7A6F;word-break:break-all}
+  .guide a{color:var(--mint-deep);font-weight:700}
+
+  .disclaimer{
+    margin-top:18px;padding:15px 16px;border-radius:16px;
+    background:#FFF7EC;border:1px solid #F5E3C6;font-size:12px;color:#8A6414;line-height:1.7;
+  }
+  .disclaimer b{color:#7A5710}
+
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:#A2938A;line-height:1.9}
+  footer a{color:#7C6F66;font-weight:700;text-decoration:none}
+
+  /* ── toast / modal ── */
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);
+    background:#2B2320;color:#fff;font-size:13px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;z-index:80;white-space:nowrap;
+    box-shadow:0 10px 26px rgba(0,0,0,.18);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .modal{position:fixed;inset:0;z-index:90;background:rgba(30,22,18,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal[hidden]{display:none}
+  .modal-panel{background:#fff;border-radius:22px;max-width:420px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .modal-head b{font-size:14px}
+  .modal-head button{border:none;background:#F6F0EA;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+  .modal-panel img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
+  .modal-hint{font-size:12px;color:#6B5B4E;line-height:1.7;margin-top:10px}
+  .modal-actions{display:flex;gap:8px;margin-top:10px}
+
+  @media print{
+    .topbar,.form,#demo,#reset,.actions,.modal,.icon-btn,#imgModal{display:none!important}
+    body{background:#fff}
+    .card,.metric{box-shadow:none;break-inside:avoid}
+    .guide details{break-inside:avoid}
+    .guide summary::after{content:""}
+  }
+  @media (max-width:360px){
+    .big .pct{font-size:34px}
+    .cmp th,.cmp td{padding:9px 6px;font-size:12px}
+    .actions{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="dot">📏</span>
+      <span>마미지니<small>@mommy_ginie</small></span>
+    </a>
+    <button class="icon-btn" id="shareTop" type="button">공유</button>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="eyebrow">질병관리청 2017 성장도표 · WHO 성장기준</p>
+    <h1>우리 아이 키·몸무게<br><span>또래 상위 몇 %</span>일까</h1>
+    <p class="lede">생년월일과 키, 몸무게만 넣으면 돼요. 소아과에서 들은 “잘 크고 있어요”가 또래 100명 중 몇 번째인지, 우리나라 기준과 WHO 기준으로 같이 계산해 드려요.</p>
+    <div class="hero-badges">
+      <span>만 0~18세 우리나라 기준</span>
+      <span>만 0~18세 WHO 기준</span>
+      <span>기록용 저장·공유</span>
+    </div>
+  </section>
+
+  <section class="card form" id="form">
+    <div class="field">
+      <span class="lbl">성별</span>
+      <div class="seg" role="group" aria-label="성별">
+        <button type="button" class="seg-btn" data-sex="boys" aria-pressed="true">👦 남아</button>
+        <button type="button" class="seg-btn" data-sex="girls" aria-pressed="false">👧 여아</button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="lbl" for="birth">생년월일</label>
+        <input type="date" id="birth" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="lbl" for="meas">측정일<span class="opt">기본 오늘</span></label>
+        <input type="date" id="meas" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="lbl" for="height">키 (신장)</label>
+        <div class="unit"><input type="number" id="height" inputmode="decimal" step="0.1" min="20" max="220" placeholder="예: 74.5"><span>cm</span></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="weight">몸무게</label>
+        <div class="unit"><input type="number" id="weight" inputmode="decimal" step="0.1" min="0.5" max="150" placeholder="예: 9.1"><span>kg</span></div>
+      </div>
+    </div>
+
+    <div class="form-foot">
+      <button class="ghost" id="demo" type="button">예시로 채워보기</button>
+      <button class="ghost" id="reset" type="button">지우기</button>
+    </div>
+    <p class="hint">입력한 값은 이 기기(브라우저)에만 저장되고 서버로 보내지 않아요. 다음 달에 열면 지난번 값이 그대로 있어요.</p>
+    <div class="warn" id="warn" hidden></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="res-head">
+      <span class="who" id="resWho">만 10개월 · 남아</span>
+      <span class="when" id="resWhen">2026.12.08 측정</span>
+    </div>
+
+    <div class="metric" id="mHeight">
+      <div class="metric-top">
+        <span class="metric-name"><span class="ico">📏</span>키</span>
+        <span class="metric-value"><b id="hVal">74.0</b> cm</span>
+      </div>
+      <div class="big">
+        <span class="pct"><span id="hPct">25.1</span><small id="hSuf">%</small></span>
+        <span class="cap" id="hCap">또래 100명 중<br>큰 편에서 25번째</span>
+      </div>
+      <p class="under" id="hUnder"></p>
+      <div class="ruler" id="hRuler"></div>
+    </div>
+
+    <div class="metric" id="mWeight">
+      <div class="metric-top">
+        <span class="metric-name"><span class="ico">⚖️</span>몸무게</span>
+        <span class="metric-value"><b id="wVal">9.1</b> kg</span>
+      </div>
+      <div class="big">
+        <span class="pct"><span id="wPct">42.0</span><small id="wSuf">%</small></span>
+        <span class="cap" id="wCap">또래 100명 중<br>무거운 편에서 42번째</span>
+      </div>
+      <p class="under" id="wUnder"></p>
+      <div class="ruler" id="wRuler"></div>
+    </div>
+
+    <div class="sec-title">
+      <h2>우리나라 기준 vs WHO 기준</h2>
+      <span class="badge" id="cmpBadge">같은 나이 비교</span>
+    </div>
+    <div class="card cmp" id="cmpCard"></div>
+
+    <div class="sec-title"><h2>참고 지표</h2></div>
+    <div class="card extra" id="extraCard"></div>
+
+    <div class="sec-title"><h2>성장곡선 위 우리 아이</h2></div>
+    <div class="card chartcard">
+      <div class="chart-tabs" role="group" aria-label="기준 선택">
+        <button class="chart-tab" id="tabKr" type="button" aria-pressed="true">우리나라 기준</button>
+        <button class="chart-tab" id="tabWho" type="button" aria-pressed="false">WHO 기준</button>
+      </div>
+      <div class="chartbox" id="chartHeight"></div>
+      <div class="chart-legend">
+        <span><i style="background:#D9E7E3"></i>3~97백분위 범위</span>
+        <span><i style="background:#3FA796"></i>50백분위(또래 중간)</span>
+        <span><i style="background:#EF6F52"></i>우리 아이</span>
+      </div>
+      <div class="chartbox" id="chartWeight"></div>
+      <p class="chart-cap" id="chartCap"></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="copyBtn" type="button">📋 결과 복사</button>
+      <button class="btn btn-mint" id="imgBtn" type="button">🖼️ 이미지로 저장</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">공유하기</button>
+      <button class="btn btn-ghost" id="printBtn" type="button">인쇄</button>
+    </div>
+  </section>
+
+  <section class="guide">
+    <details open>
+      <summary>백분위와 ‘상위 %’가 무슨 뜻이에요?</summary>
+      <div class="body">
+        <p><b>백분위 75</b>는 같은 성별·같은 나이 또래 100명을 키 순서대로 세웠을 때 75번째쯤에 있다는 뜻이에요. 그래서 <b>상위 %</b>는 100에서 백분위를 뺀 값(상위 25%)이에요. 키가 크면 백분위는 높고, 상위 %는 낮아져요.</p>
+        <p>또래 100명 중 75명보다 크고 25명보다 작다는 뜻이지, 100명 중 75등이라는 뜻은 아니에요. 반대로 몸무게는 ‘무거운 쪽에서 몇 번째’로 읽어 주세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>우리나라 기준과 WHO 기준, 뭐가 달라요?</summary>
+      <div class="body">
+        <p><b>질병관리청 「2017 소아청소년 성장도표」</b>는 <b>만 3세 미만(0~35개월) 구간에 WHO 성장기준을 그대로 사용</b>해요. 그래서 만 3세까지는 두 기준이 사실상 같은 값이 나와요(표에 실린 소수 반올림 때문에 0.1%p 안쪽으로만 다를 수 있어요).</p>
+        <p><b>만 3세(36개월)부터 만 18세까지</b>는 우리나라 아이들 실측 자료로 계산하기 때문에 WHO 기준과 차이가 생겨요. 이 페이지에서는 그 차이를 표에 같이 보여드려요.</p>
+        <p>WHO 쪽은 <b>만 0~5세는 2006 성장기준(Child Growth Standards)</b>, <b>만 5~19세는 2007 성장참조값(Growth Reference)</b>을 써요. 두 자료가 이어지도록 60개월과 61개월 사이는 값을 보간했습니다.</p>
+        <p><b>몸무게는 WHO 기준이 만 10세(120개월)까지만</b> 있어요. 키가 크면 몸무게도 자연히 늘어서, 사춘기에는 몸무게만으로는 과체중과 큰 키를 구분할 수 없기 때문이에요. 그래서 10세부터는 키와 BMI로만 비교해요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>누운 키(길이)와 선 키는 어떻게 다른가요?</summary>
+      <div class="body">
+        <p>만 2세 전에는 눕혀서 재는 <b>누운키(길이)</b>를, 만 2세부터는 서서 재는 <b>선키</b>를 써요. 같은 아이도 자세가 바뀌면 0.7cm 정도 차이가 나서, WHO 기준은 24개월에서 누운키 표와 선키 표가 따로 있어요.</p>
+        <p>이 페이지는 만 2세 미만이면 누운키 표로, 만 2세 이상이면 선키 표로 계산해요. 집에서 줄자로 재셨다면 재는 자세가 조금씩 달라질 수 있으니, 몇 달 사이 수치가 갑자기 튀면 재는 방법부터 확인해 보세요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>데이터 출처와 계산 방법</summary>
+      <div class="body">
+        <p>· 우리나라 기준: 질병관리청·대한소아청소년과학회 <b>「2017 소아청소년 성장도표」</b>의 월령별 LMS 값 (연령별 신장·체중·체질량지수, 신장별 체중). 원본: <span class="src">knhanes.kdca.go.kr/knhanes/grtcht</span></p>
+        <p>· WHO 기준: <b>WHO Child Growth Standards (2006)</b> — 0~60개월 (length/height-for-age, weight-for-age, BMI-for-age, weight-for-length), <b>WHO Growth Reference (2007)</b> — 61~228개월 (height-for-age, weight-for-age 5~10세, BMI-for-age)의 월령별 LMS 값. 원본: <span class="src">who.int/tools/child-growth-standards</span> · <span class="src">who.int/tools/growth-reference-data-for-5to19-years</span></p>
+        <p>· 계산: 생후 일수를 30.4375일=1개월로 환산한 개월 수에서 앞뒤 월령의 L·M·S를 선형 보간하고, <b>Z = ((측정값/M)^L − 1) ÷ (L×S)</b> (L=0이면 ln(측정값/M)÷S)로 표준점수를 낸 뒤 정규분포 누적확률로 백분위를 구해요.</p>
+        <p>· 두 기관이 공개한 표의 표준점수·백분위 열과 이 계산 결과를 전수 대조해 오차가 표의 반올림 범위(0.1cm·0.1kg 이내)인 것을 확인했어요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>이 계산이 맞지 않을 수 있는 경우</summary>
+      <div class="body">
+        <ul>
+          <li>미숙아(37주 미만)는 교정 연령으로 봐야 해서 이 계산과 다를 수 있어요.</li>
+          <li>성장도표는 건강한 아이들의 통계라, 질환이 있거나 장기 복용 중이면 적용이 달라요.</li>
+          <li>하루 중 잰 시간, 재는 자세, 체중계 종류에 따라 0.5cm·0.2kg 정도는 쉽게 달라져요.</li>
+          <li>성장은 한 번의 숫자보다 <b>6개월~1년 사이 성장곡선이 어떻게 움직이는지</b>가 더 중요해요.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <div class="disclaimer">
+    <b>참고용 통계 수치예요.</b> 이 페이지는 공개된 성장도표로 계산한 통계일 뿐, 아이의 건강 상태를 진단하지 않아요. 키·몸무게가 눈에 띄게 늘거나 줄면 정확한 평가와 진단은 꼭 <b>소아청소년과 전문의</b>와 상담해 주세요.
+  </div>
+
+  <footer>
+    <b>마미지니 도구함</b><br>
+    <a href="/">다른 도구 보기</a> · <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://blog.naver.com/0129jk" target="_blank" rel="noopener">블로그</a><br>
+    © 2026 마미지니
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="imgModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="결과 이미지">
+    <div class="modal-head">
+      <b>결과 이미지</b>
+      <button type="button" id="modalClose">닫기</button>
+    </div>
+    <img id="modalImg" alt="아이 성장 기록 이미지">
+    <p class="modal-hint">아이폰은 이미지를 길게 눌러 <b>‘사진에 저장’</b>을 누르면 앨범에 저장돼요. 안드로이드는 아래 저장 버튼을 눌러 주세요.</p>
+    <div class="modal-actions">
+      <button class="btn btn-mint" id="imgDownload" type="button" style="flex:1">이미지 저장</button>
+      <button class="btn btn-ghost" id="imgShare" type="button" style="flex:1">공유</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── 익명 이용 통계 ─────────────────────────────────────────────
+   화면 방문·복사·이미지 저장 같은 '이벤트 횟수'만 익명으로 셉니다.
+   이름·생년월일·키·몸무게 같은 개인정보는 보내지 않고, 전송이 실패해도
+   화면 기능에는 아무 영향이 없습니다. 같은 세션에서는 이벤트당 1회만 전송합니다. */
+(function () {
+  var BASE = "https://abacus.jasoncameron.dev/hit/mommyginie.github.io/";
+  var sent = {};
+  try { sent = JSON.parse(sessionStorage.getItem("mg_stat_sent") || "{}") || {}; } catch (e) { sent = {}; }
+  function remember() { try { sessionStorage.setItem("mg_stat_sent", JSON.stringify(sent)); } catch (e) {} }
+  function send(key) {
+    if (!key || sent[key]) return;
+    sent[key] = 1; remember();
+    try {
+      fetch(BASE + encodeURIComponent(key) + "?t=" + Date.now(), {
+        method: "GET", mode: "cors", credentials: "omit",
+        cache: "no-store", referrerPolicy: "no-referrer", keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.mgStat = send;
+})();
+</script>
+
+<script src="growth-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var D = window.GROWTH_DATA;
+  var MONTH_DAYS = 30.4375;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ── 통계 계산 ─────────────────────────────────────────────── */
+
+  function erf(x) {
+    var s = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function phi(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+  function invPhi(p) {
+    var lo = -9, hi = 9, mid;
+    for (var i = 0; i < 80; i++) {
+      mid = (lo + hi) / 2;
+      if (phi(mid) < p) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  var ZP = { 3: invPhi(0.03), 10: invPhi(0.10), 25: invPhi(0.25), 50: 0, 75: invPhi(0.75), 90: invPhi(0.90), 97: invPhi(0.97) };
+
+  function valueAtZ(lms, z) {
+    var L = lms[1], M = lms[2], S = lms[3];
+    if (Math.abs(L) < 1e-9) return M * Math.exp(S * z);
+    var base = 1 + L * S * z;
+    if (base <= 0) return null;
+    return M * Math.pow(base, 1 / L);
+  }
+  function zOf(x, lms) {
+    var L = lms[1], M = lms[2], S = lms[3];
+    if (!(x > 0)) return null;
+    if (Math.abs(L) < 1e-9) return Math.log(x / M) / S;
+    return (Math.pow(x / M, L) - 1) / (L * S);
+  }
+  /* 월령(개월) 위치의 L·M·S 를 앞뒤 월령에서 선형 보간 */
+  function lmsAt(series, ageM) {
+    var n = series.length;
+    if (!n) return null;
+    if (ageM < series[0][0] || ageM > series[n - 1][0]) return null;
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      var mid = (lo + hi) >> 1;
+      if (series[mid][0] <= ageM) lo = mid; else hi = mid;
+    }
+    var a = series[lo], b = series[hi];
+    var t = b[0] === a[0] ? 0 : (ageM - a[0]) / (b[0] - a[0]);
+    return [ageM, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+  }
+  /* cm 위치의 L·M·S (신장별 체중) */
+  function lmsAtCm(series, cm) {
+    var n = series.length;
+    if (!n) return null;
+    if (cm < series[0][0] || cm > series[n - 1][0]) return null;
+    var lo = 0, hi = n - 1;
+    while (hi - lo > 1) {
+      var mid = (lo + hi) >> 1;
+      if (series[mid][0] <= cm) lo = mid; else hi = mid;
+    }
+    var a = series[lo], b = series[hi];
+    var t = b[0] === a[0] ? 0 : (cm - a[0]) / (b[0] - a[0]);
+    return [cm, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+  }
+
+  function seriesFor(std, metric, sex, ageM) {
+    if (std === "kr") {
+      if (metric === "hfa") return D.kr.hfa[sex];
+      if (metric === "wfa") return D.kr.wfa[sex];
+      if (metric === "bfa") return D.kr.bfa[sex];
+    } else {
+      if (metric === "hfa") return ageM < 24 ? D.who.hfa[sex] : D.who.hfaH[sex];
+      if (metric === "wfa") return D.who.wfa[sex];
+      if (metric === "bfa") return ageM < 24 ? D.who.bfa[sex] : D.who.bfaH[sex];
+    }
+    return null;
+  }
+
+  function measure(std, metric, sex, ageM, value) {
+    var series = seriesFor(std, metric, sex, ageM);
+    if (!series) return null;
+    var lms = lmsAt(series, ageM);
+    if (!lms) return null;
+    var z = zOf(value, lms);
+    if (z === null) return null;
+    var p = phi(z) * 100;
+    return { z: z, p: Math.max(0.01, Math.min(99.99, p)), pRaw: p, median: lms[2], lms: lms };
+  }
+
+  /* ── 날짜·표기 ─────────────────────────────────────────────── */
+
+  function parseISO(v) {
+    if (!v) return null;
+    var a = v.split("-");
+    if (a.length !== 3) return null;
+    var d = new Date(+a[0], +a[1] - 1, +a[2]);
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function dotDate(iso) {
+    var a = iso.split("-");
+    return a[0] + "." + a[1] + "." + a[2];
+  }
+  function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function calendarAge(birth, meas) {
+    var y = meas.getFullYear() - birth.getFullYear();
+    var m = meas.getMonth() - birth.getMonth();
+    var d = meas.getDate() - birth.getDate();
+    if (d < 0) {
+      m--;
+      d += daysInMonth(meas.getFullYear(), meas.getMonth() - 1);
+    }
+    if (m < 0) { y--; m += 12; }
+    return { y: y, m: m, d: d };
+  }
+  function ageLabel(cal, days) {
+    if (cal.y > 0) return "만 " + cal.y + "세" + (cal.m ? " " + cal.m + "개월" : "");
+    if (cal.m > 0) return "만 " + cal.m + "개월" + (cal.d ? " " + cal.d + "일" : "");
+    return "생후 " + days + "일";
+  }
+  function fmt1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function fmt2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+
+  function pctText(p) {
+    if (p <= 0.05) return "0.1";
+    if (p >= 99.95) return "99.9";
+    return fmt1(p);
+  }
+  function topText(p) {
+    var t = 100 - p;
+    if (t <= 0.1) return "0.1% 이내";
+    if (t >= 99.9) return "99.9% 이상";
+    return fmt1(t) + "%";
+  }
+  function rankOf(p) { return Math.max(1, Math.min(100, Math.round(100 - p))); }
+  function topParts(p) {
+    var t = 100 - p;
+    if (t <= 0.1) return { n: "0.1", s: "% 이내" };
+    if (t >= 99.9) return { n: "99.9", s: "% 이상" };
+    return { n: fmt1(t), s: "%" };
+  }
+
+  function rankPhrase(p, kind) {
+    var r = rankOf(p);
+    var word = kind === "h" ? "큰" : "무거운";
+    if (r <= 1) return "또래 100명 중 가장 " + word + " 편";
+    if (r >= 100) return "또래 100명 중 가장 " + (kind === "h" ? "작은" : "가벼운") + " 편";
+    return "또래 100명 중 " + r + "번째";
+  }
+
+  /* ── 백분위 자(ruler) ─────────────────────────────────────── */
+  function rulerSVG(p) {
+    var W = 320, H = 62, x0 = 8, x1 = W - 8;
+    var x = function (v) { return x0 + (x1 - x0) * (v / 100); };
+    var barY = 30, barH = 8;
+    var ticks = [3, 10, 25, 50, 75, 90, 97];
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="또래 백분위 ' + pctText(p) + ' 위치">';
+    s += '<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#E7F0EE"/><stop offset="0.5" stop-color="#CFE6E1"/><stop offset="1" stop-color="#E7F0EE"/></linearGradient></defs>';
+    s += '<rect x="' + x0 + '" y="' + barY + '" width="' + (x1 - x0) + '" height="' + barH + '" rx="4" fill="url(#rg)"/>';
+    ticks.forEach(function (t) {
+      var tx = x(t);
+      s += '<line x1="' + tx.toFixed(1) + '" y1="' + (barY - 5) + '" x2="' + tx.toFixed(1) + '" y2="' + (barY + barH + 4) + '" stroke="#B9D2CC" stroke-width="1"/>';
+      s += '<text x="' + tx.toFixed(1) + '" y="' + (barY + barH + 18) + '" text-anchor="middle" font-size="9.5" fill="#8A7A6F" font-weight="700">' + t + '</text>';
+    });
+    var px = x(p);
+    s += '<line x1="' + px.toFixed(1) + '" y1="10" x2="' + px.toFixed(1) + '" y2="' + (barY - 2) + '" stroke="#EF6F52" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<circle cx="' + px.toFixed(1) + '" cy="' + (barY + barH / 2) + '" r="6.5" fill="#EF6F52" stroke="#fff" stroke-width="2.5"/>';
+    var anchor = p > 82 ? "end" : (p < 18 ? "start" : "middle");
+    var tx2 = p > 82 ? px + 4 : (p < 18 ? px - 4 : px);
+    s += '<text x="' + tx2.toFixed(1) + '" y="18" text-anchor="' + anchor + '" font-size="11" font-weight="900" fill="#C4482C">' + pctText(p) + '</text>';
+    s += '<text x="' + x0 + '" y="' + (H - 2) + '" font-size="9" fill="#B5A69B" font-weight="700">작은 쪽</text>';
+    s += '<text x="' + x1 + '" y="' + (H - 2) + '" text-anchor="end" font-size="9" fill="#B5A69B" font-weight="700">큰 쪽</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  /* ── 성장곡선 ─────────────────────────────────────────────── */
+  function chartSVG(metric, std, sex, ageM, value, unit) {
+    var W = 360, H = 236, padL = 38, padR = 30, padT = 12, padB = 30;
+    var capMonths = std === "who" ? 228 : 227;
+    var xMax;
+    if (ageM <= 72) xMax = 72;
+    else xMax = Math.min(capMonths, (Math.ceil(ageM / 12) + 1) * 12);
+    if (xMax > capMonths) xMax = capMonths;
+
+    var pcts = [3, 25, 50, 75, 97];
+    var curves = {};
+    var yMin = Infinity, yMax = -Infinity;
+
+    function seriesAt(m) { return seriesFor(std, metric, sex, m); }
+    function valueAt(m, z) {
+      var s = seriesAt(m);
+      if (!s) return null;
+      var lms = lmsAt(s, m);
+      if (!lms) return null;
+      return valueAtZ(lms, z);
+    }
+
+    var stepX = xMax <= 36 ? 1 : 1;
+    pcts.forEach(function (pc) {
+      var pts = [];
+      for (var m = 0; m <= xMax; m += stepX) {
+        var v = valueAt(m, ZP[pc]);
+        if (v === null) { continue; }
+        pts.push([m, v]);
+        if (v < yMin) yMin = v;
+        if (v > yMax) yMax = v;
+      }
+      curves[pc] = pts;
+    });
+    if (!isFinite(yMin)) return '<p class="chart-cap">표 범위를 벗어나 곡선을 그릴 수 없어요.</p>';
+
+    var padY = (yMax - yMin) * 0.08;
+    yMin -= padY; yMax += padY;
+    if (yMin < 0) yMin = 0;
+
+    var X = function (m) { return padL + (W - padL - padR) * (m / xMax); };
+    var Y = function (v) { return padT + (H - padT - padB) * (1 - (v - yMin) / (yMax - yMin)); };
+
+    function path(pts) {
+      if (!pts.length) return "";
+      var d = "M" + X(pts[0][0]).toFixed(1) + " " + Y(pts[0][1]).toFixed(1);
+      for (var i = 1; i < pts.length; i++) {
+        // WHO hfa/bfa: 누운키(24개월) → 선키 로 기준이 바뀌는 지점에서 선을 끊는다
+        if (std === "who" && (metric === "hfa" || metric === "bfa") && pts[i - 1][0] === 23 && pts[i][0] === 24) {
+          d += " M" + X(pts[i][0]).toFixed(1) + " " + Y(pts[i][1]).toFixed(1);
+          continue;
+        }
+        d += " L" + X(pts[i][0]).toFixed(1) + " " + Y(pts[i][1]).toFixed(1);
+      }
+      return d;
+    }
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (metric === "hfa" ? "키" : "몸무게") + ' 성장곡선">';
+
+    // y 눈금
+    var ticks = 4;
+    for (var i = 0; i <= ticks; i++) {
+      var v = yMin + (yMax - yMin) * (i / ticks);
+      var yy = Y(v);
+      s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#F3EAE0" stroke-width="1"/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="#A2938A" font-weight="700">' + Math.round(v) + '</text>';
+    }
+    // x 눈금
+    var step = xMax <= 24 ? 6 : (xMax <= 72 ? 12 : (xMax <= 144 ? 24 : 36));
+    for (var m2 = 0; m2 <= xMax; m2 += step) {
+      var xx = X(m2);
+      s += '<line x1="' + xx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + xx.toFixed(1) + '" y2="' + (H - padB + 4) + '" stroke="#E3D6C9" stroke-width="1"/>';
+      s += '<text x="' + xx.toFixed(1) + '" y="' + (H - padB + 15) + '" text-anchor="middle" font-size="9" fill="#A2938A" font-weight="700">' + (m2 === 0 ? "0" : (m2 / 12) + (m2 % 12 === 0 ? "년" : "개월")) + '</text>';
+    }
+    s += '<text x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9" fill="#B5A69B" font-weight="700">나이(개월)</text>';
+
+    // 3~97 밴드
+    var top = curves[97], bot = curves[3];
+    if (top.length && bot.length) {
+      var d = "M" + X(bot[0][0]).toFixed(1) + " " + Y(bot[0][1]).toFixed(1);
+      for (var k = 1; k < bot.length; k++) d += " L" + X(bot[k][0]).toFixed(1) + " " + Y(bot[k][1]).toFixed(1);
+      for (var k2 = top.length - 1; k2 >= 0; k2--) d += " L" + X(top[k2][0]).toFixed(1) + " " + Y(top[k2][1]).toFixed(1);
+      d += " Z";
+      s += '<path d="' + d + '" fill="#E6F1EE" opacity=".85"/>';
+    }
+    [3, 25, 75, 97].forEach(function (pc) {
+      s += '<path d="' + path(curves[pc]) + '" fill="none" stroke="#9FC9C1" stroke-width="1.2" opacity=".9"' + (pc === 3 || pc === 97 ? ' stroke-dasharray="3 3"' : "") + '/>';
+    });
+    s += '<path d="' + path(curves[50]) + '" fill="none" stroke="#3FA796" stroke-width="2"/>';
+
+    // 곡선 끝 라벨
+    [97, 75, 50, 25, 3].forEach(function (pc) {
+      var pts = curves[pc];
+      if (!pts.length) return;
+      var last = pts[pts.length - 1];
+      var ly = Y(last[1]);
+      s += '<text x="' + (X(last[0]) + 2).toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" font-size="8.5" font-weight="800" fill="' + (pc === 50 ? "#25786C" : "#7FAFA6") + '">' + pc + '</text>';
+    });
+
+    // 우리 아이
+    if (value > 0) {
+      var inRange = ageM <= xMax + 0.001;
+      if (inRange) {
+        var cx = X(ageM), cy = Y(value);
+        s += '<line x1="' + cx.toFixed(1) + '" y1="' + padT + '" x2="' + cx.toFixed(1) + '" y2="' + (H - padB) + '" stroke="#EF6F52" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>';
+        s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#EF6F52" opacity=".18"/>';
+        s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.6" fill="#EF6F52" stroke="#fff" stroke-width="2"/>';
+        var lbl = fmt1(value);
+        var anchor = cx > W - 70 ? "end" : "start";
+        var lx = cx > W - 70 ? cx - 8 : cx + 8;
+        s += '<text x="' + lx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="900" fill="#C4482C">' + lbl + unit + '</text>';
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* ── 상태 ─────────────────────────────────────────────────── */
+  var state = {
+    sex: "boys",
+    birth: "",
+    meas: "",
+    height: "",
+    weight: "",
+    std: "kr",
+    last: null
+  };
+
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem("mg_growth_last");
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.sex) state.sex = o.sex;
+      if (o && o.birth) state.birth = o.birth;
+      if (o && o.height) state.height = o.height;
+      if (o && o.weight) state.weight = o.weight;
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem("mg_growth_last", JSON.stringify({
+        sex: state.sex, birth: state.birth, height: state.height, weight: state.weight
+      }));
+    } catch (e) {}
+  }
+
+  function setSex(v) {
+    state.sex = v;
+    document.querySelectorAll(".seg-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-sex") === v));
+    });
+  }
+
+  function warn(msg) {
+    var el = $("#warn");
+    if (!msg) { el.hidden = true; el.textContent = ""; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  }
+
+  /* ── 결과 계산 ─────────────────────────────────────────────── */
+  function evaluate() {
+    var birth = parseISO(state.birth);
+    var meas = parseISO(state.meas || todayISO());
+    var h = parseFloat(state.height);
+    var w = parseFloat(state.weight);
+
+    $("#result").hidden = true;
+    if (!birth) { warn(""); return; }
+    if (meas < birth) { warn("측정일이 생년월일보다 앞설 수 없어요. 날짜를 확인해 주세요."); return; }
+    var days = Math.round((meas - birth) / 86400000);
+    var ageM = days / MONTH_DAYS;
+    if (ageM > 227.9) { warn("이 계산기는 만 18세(약 19년)까지 볼 수 있어요. 생년월일을 확인해 주세요."); return; }
+    if (!h || !w) { warn(""); return; }
+    if (h < 30 || h > 200) { warn("키는 30~200cm 사이로 입력해 주세요."); return; }
+    if (w < 0.5 || w > 120) { warn("몸무게는 0.5~120kg 사이로 입력해 주세요."); return; }
+    warn("");
+
+    var krH = measure("kr", "hfa", state.sex, ageM, h);
+    var krW = measure("kr", "wfa", state.sex, ageM, w);
+    if (!krH || !krW) { warn("이 나이에 맞는 성장도표 값을 찾지 못했어요."); return; }
+
+    /* WHO: 2006 성장기준(0~60개월) + 2007 성장참조값(61~228개월).
+       몸무게는 WHO 자료가 만 10세(120개월)까지만 있어서 그 뒤에는 null. */
+    var whoH = measure("who", "hfa", state.sex, ageM, h);
+    var whoW = measure("who", "wfa", state.sex, ageM, w);
+
+    var bmi = w / Math.pow(h / 100, 2);
+    var extra = null;
+    if (ageM < 24) {
+      var wflKr = lmsAtCm(D.kr.wfl[state.sex], h);
+      var wflWho = lmsAtCm(D.who.wfl[state.sex], h);
+      if (wflKr) {
+        var z1 = zOf(w, wflKr);
+        extra = {
+          kind: "wfl",
+          label: "체중 대비 신장",
+          valueText: fmt1(w) + "kg / " + fmt1(h) + "cm",
+          p: Math.max(0.01, Math.min(99.99, phi(z1) * 100)),
+          pWho: wflWho ? Math.max(0.01, Math.min(99.99, phi(zOf(w, wflWho)) * 100)) : null
+        };
+      }
+    } else {
+      var krB = measure("kr", "bfa", state.sex, ageM, bmi);
+      var whoB = measure("who", "bfa", state.sex, ageM, bmi);
+      extra = {
+        kind: "bmi",
+        label: "BMI (체질량지수)",
+        valueText: fmt1(bmi),
+        p: krB ? krB.p : null,
+        pWho: whoB ? whoB.p : null
+      };
+    }
+
+    var cal = calendarAge(birth, meas);
+    state.last = {
+      sex: state.sex, days: days, ageM: ageM, cal: cal, h: h, w: w,
+      krH: krH, krW: krW, whoH: whoH, whoW: whoW, extra: extra,
+      bmi: bmi, measISO: state.meas || todayISO()
+    };
+    render();
+  }
+
+  /* ── 렌더 ─────────────────────────────────────────────────── */
+  function render() {
+    var r = state.last;
+    if (!r) return;
+    var sexKo = r.sex === "boys" ? "남아" : "여아";
+    $("#resWho").textContent = ageLabel(r.cal, r.days) + " · " + sexKo;
+    $("#resWhen").textContent = dotDate(r.measISO) + " 측정";
+
+    // 키
+    $("#hVal").textContent = fmt1(r.h);
+    var hp = topParts(r.krH.p);
+    $("#hPct").textContent = hp.n;
+    $("#hSuf").textContent = hp.s;
+    $("#hCap").innerHTML = "또래 100명 중<br>" + (rankOf(r.krH.p) === 1 ? "가장 큰 편" : "큰 편에서 " + rankOf(r.krH.p) + "번째");
+    var dh = r.h - r.krH.median;
+    $("#hUnder").innerHTML = "백분위 <b>" + pctText(r.krH.p) + "</b> · 또래 중간(" + fmt1(r.krH.median) + "cm)보다 <b>" + (dh >= 0 ? "+" : "−") + fmt1(Math.abs(dh)) + "cm</b> " + (dh >= 0 ? "큼" : "작음") + " · " + rankPhrase(r.krH.p, "h");
+    $("#hRuler").innerHTML = rulerSVG(r.krH.p);
+
+    // 몸무게
+    $("#wVal").textContent = fmt1(r.w);
+    var wp = topParts(r.krW.p);
+    $("#wPct").textContent = wp.n;
+    $("#wSuf").textContent = wp.s;
+    $("#wCap").innerHTML = "또래 100명 중<br>" + (rankOf(r.krW.p) === 1 ? "가장 무거운 편" : "무거운 편에서 " + rankOf(r.krW.p) + "번째");
+    var dw = r.w - r.krW.median;
+    $("#wUnder").innerHTML = "백분위 <b>" + pctText(r.krW.p) + "</b> · 또래 중간(" + fmt1(r.krW.median) + "kg)보다 <b>" + (dw >= 0 ? "+" : "−") + fmt1(Math.abs(dw)) + "kg</b> " + (dw >= 0 ? "무거움" : "가벼움") + " · " + rankPhrase(r.krW.p, "w");
+    $("#wRuler").innerHTML = rulerSVG(r.krW.p);
+
+    // 비교표
+    renderCompare(r);
+
+    // 참고 지표
+    renderExtra(r);
+
+    // 곡선
+    renderCharts(r);
+
+    $("#result").hidden = false;
+  }
+
+  function diffText(a, b) {
+    var d = a - b;
+    if (Math.abs(d) < 0.05) return "0";
+    return (d > 0 ? "+" : "−") + fmt1(Math.abs(d)) + "%p";
+  }
+
+  function renderCompare(r) {
+    var rows = "";
+    var items = [
+      { name: "키", kr: r.krH, wh: r.whoH, none: "만 18세까지" },
+      { name: "몸무게", kr: r.krW, wh: r.whoW, none: "WHO는 만 10세까지" }
+    ];
+    items.forEach(function (it) {
+      var krTop = topText(it.kr.p);
+      var whCell = it.wh ? topText(it.wh.p) : '<span class="sub" style="color:#B9A69A">' + it.none + '</span>';
+      var diff = it.wh ? diffText(it.kr.p, it.wh.p) : "–";
+      rows += '<tr><th>' + it.name + '</th>' +
+        '<td class="kr">' + krTop + '<span class="sub">백분위 ' + pctText(it.kr.p) + '</span></td>' +
+        '<td class="wh">' + whCell + (it.wh ? '<span class="sub">백분위 ' + pctText(it.wh.p) + '</span>' : '') + '</td>' +
+        '<td class="diff">' + diff + '</td></tr>';
+    });
+    var html = '<table><thead><tr><th></th><th>우리나라<br>(2017 성장도표)</th><th>WHO<br>(2006·2007)</th><th>차이</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+    var note;
+    if (r.ageM < 36) {
+      note = "우리나라 「2017 소아청소년 성장도표」는 <b>만 3세 미만(0~35개월) 구간에 WHO 성장기준을 그대로</b> 사용해요. 그래서 지금 나이에는 두 기준이 사실상 같아요. 표에 실린 소수를 반올림한 차이만 0.1%p 안쪽으로 날 수 있어요. <b>36개월부터</b>는 우리나라 아이들 실측 자료로 계산해서 차이가 생겨요.";
+      $("#cmpBadge").textContent = "3세 미만은 같은 기준";
+    } else {
+      var krMedH = r.krH.median, whMedH = r.whoH ? r.whoH.median : null;
+      var krMedW = r.krW.median, whMedW = r.whoW ? r.whoW.median : null;
+      note = "36개월부터는 우리나라 성장도표가 국내 실측 자료로 계산돼 WHO와 값이 갈라져요. 같은 나이 또래 중간값은 키 <b>" + fmt1(krMedH) + "cm</b>(우리나라) vs <b>" + fmt1(whMedH) + "cm</b>(WHO), 몸무게 <b>" + fmt1(krMedW) + "kg</b> vs <b>" + (whMedW === null ? "자료 없음" : fmt1(whMedW) + "kg") + "</b> 예요. 차이는 백분위 %p(퍼센트포인트)로 적었어요.";
+      if (r.whoW === null) {
+        note += " 몸무게는 WHO 기준이 <b>만 10세(120개월)까지</b>라서 그 뒤로는 키·BMI로만 비교해요.";
+      }
+      $("#cmpBadge").textContent = "36개월부터 달라짐";
+    }
+    html += '<div class="cmp-note">' + note + '</div>';
+    $("#cmpCard").innerHTML = html;
+  }
+
+  function renderExtra(r) {
+    var e = r.extra;
+    if (!e) { $("#extraCard").innerHTML = '<p style="font-size:13px;color:#8A7A6F">참고 지표를 계산할 수 없어요.</p>'; return; }
+    var p = e.p;
+    var line;
+    if (p === null) {
+      line = "표 범위를 벗어나 계산할 수 없어요.";
+    } else {
+      line = "또래 상위 <b>" + topText(p) + "</b> · 백분위 " + pctText(p);
+      if (e.pWho !== null && e.pWho !== undefined && Math.abs(e.pWho - p) >= 0.1) {
+        line += " <span style='color:#A2938A'>(WHO " + topText(e.pWho) + ")</span>";
+      }
+    }
+    var name = e.kind === "bmi" ? "BMI " + e.valueText : e.label + " " + e.valueText;
+    var help = e.kind === "bmi"
+      ? "키와 몸무게로 계산한 체질량지수(BMI)예요. 만 2세부터 성장도표로 볼 수 있어요. 비만·저체중 판정은 병원에서 해요."
+      : "만 2세 전에는 BMI 대신 ‘신장 대비 체중’으로 봐요. 우리나라 표와 WHO 표가 같은 값을 씁니다.";
+    $("#extraCard").innerHTML = '<div class="row"><span class="lbl2">' + name + '</span><span class="val">' + line + '</span></div><p>' + help + '</p>';
+  }
+
+  function renderCharts(r) {
+    var std = state.std;
+    $("#chartHeight").innerHTML = chartSVG("hfa", std, r.sex, r.ageM, r.h, "cm");
+    if (std === "who" && r.ageM > 120) {
+      $("#chartWeight").innerHTML = '<p class="chart-cap">WHO 몸무게 기준은 만 10세(120개월)까지만 있어서 곡선을 그리지 않아요. 같은 시기에는 키·BMI 곡선으로 봐 주세요.</p>';
+    } else {
+      $("#chartWeight").innerHTML = chartSVG("wfa", std, r.sex, r.ageM, r.w, "kg");
+    }
+    var cap = std === "who"
+      ? "WHO 기준 · 만 0~18세. 24개월에서 재는 방법이 누운키에서 선키로 바뀌어 곡선이 살짝 끊겨 보이는 게 정상이에요."
+      : "질병관리청 2017 성장도표 · 점선이 3·97백분위, 실선 가운데가 또래 중간(50백분위)이에요.";
+    $("#chartCap").textContent = cap;
+  }
+
+  /* ── 결과 문구 ─────────────────────────────────────────────── */
+  function copyText() {
+    var r = state.last;
+    if (!r) return "";
+    var sexKo = r.sex === "boys" ? "남아" : "여아";
+    var lines = [];
+    lines.push("[마미지니 성장 기록]");
+    lines.push(dotDate(r.measISO) + " 기준 · " + sexKo + " · " + ageLabel(r.cal, r.days) + " (생후 " + r.days + "일)");
+    lines.push("");
+    lines.push("키 " + fmt1(r.h) + "cm — 우리나라 상위 " + topText(r.krH.p) + " (백분위 " + pctText(r.krH.p) + ")" + (r.whoH ? " · WHO 상위 " + topText(r.whoH.p) : ""));
+    lines.push("몸무게 " + fmt1(r.w) + "kg — 우리나라 상위 " + topText(r.krW.p) + " (백분위 " + pctText(r.krW.p) + ")" + (r.whoW ? " · WHO 상위 " + topText(r.whoW.p) : ""));
+    lines.push("또래 100명 중 키 " + rankPhrase(r.krH.p, "h").replace("또래 100명 중 ", "") + " · 몸무게 " + rankPhrase(r.krW.p, "w").replace("또래 100명 중 ", ""));
+    if (r.extra && r.extra.p !== null) {
+      lines.push((r.extra.kind === "bmi" ? "BMI " + r.extra.valueText : r.extra.label + " " + r.extra.valueText) + " — 상위 " + topText(r.extra.p));
+    }
+    lines.push("");
+    lines.push("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards");
+    lines.push("https://mommyginie.github.io/growth/");
+    return lines.join("\n");
+  }
+
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.className = "show";
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = ""; }, 2200);
+  }
+
+  function copyOut() {
+    if (!state.last) return;
+    var text = copyText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("결과를 복사했어요"); }, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast("결과를 복사했어요"); } catch (e) { toast("복사가 안 되면 화면을 길게 눌러 주세요"); }
+      document.body.removeChild(ta);
+    }
+    if (window.mgStat) window.mgStat("growth_share");
+  }
+
+  function shareOut() {
+    if (!state.last) return;
+    var text = copyText();
+    if (navigator.share) {
+      navigator.share({ title: "우리 아이 성장 기록 · 마미지니", text: text }).catch(function () {});
+    } else {
+      copyOut();
+      return;
+    }
+    if (window.mgStat) window.mgStat("growth_share");
+  }
+
+  /* ── 이미지 ──────────────────────────────────────────────── */
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function buildImage() {
+    var r = state.last;
+    if (!r) return null;
+    var W = 760, H = 1000;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+    var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+
+    ctx.fillStyle = "#FFFBF6";
+    ctx.fillRect(0, 0, W, H);
+
+    // 상단 브랜드
+    ctx.fillStyle = "#25786C";
+    ctx.font = "800 22px " + FONT;
+    ctx.fillText("마미지니 · @mommy_ginie", 56, 76);
+
+    ctx.fillStyle = "#332B26";
+    ctx.font = "900 40px " + FONT;
+    ctx.fillText("우리 아이 성장 기록", 56, 134);
+
+    ctx.fillStyle = "#7C6F66";
+    ctx.font = "700 21px " + FONT;
+    var sexKo = r.sex === "boys" ? "남아" : "여아";
+    ctx.fillText(dotDate(r.measISO) + " 측정 · " + sexKo + " · " + ageLabel(r.cal, r.days), 56, 172);
+
+    // 카드 2개
+    function card(x, y, w, h) { ctx.fillStyle = "#FFFFFF"; roundRect(ctx, x, y, w, h, 26); ctx.fill(); }
+
+    card(56, 210, 648, 200);
+    ctx.fillStyle = "#7C6F66"; ctx.font = "800 19px " + FONT;
+    ctx.fillText("키", 88, 254);
+    ctx.fillStyle = "#332B26"; ctx.font = "900 44px " + FONT;
+    ctx.fillText(fmt1(r.h) + " cm", 88, 304);
+    ctx.fillStyle = "#EF6F52"; ctx.font = "900 52px " + FONT;
+    var ht = "상위 " + topText(r.krH.p);
+    ctx.fillText(ht, 88, 366);
+    ctx.fillStyle = "#7C6F66"; ctx.font = "700 19px " + FONT;
+    ctx.fillText("백분위 " + pctText(r.krH.p) + " · 또래 중간 " + fmt1(r.krH.median) + "cm", 88, 396);
+
+    card(56, 428, 648, 200);
+    ctx.fillStyle = "#7C6F66"; ctx.font = "800 19px " + FONT;
+    ctx.fillText("몸무게", 88, 472);
+    ctx.fillStyle = "#332B26"; ctx.font = "900 44px " + FONT;
+    ctx.fillText(fmt1(r.w) + " kg", 88, 522);
+    ctx.fillStyle = "#EF6F52"; ctx.font = "900 52px " + FONT;
+    ctx.fillText("상위 " + topText(r.krW.p), 88, 584);
+    ctx.fillStyle = "#7C6F66"; ctx.font = "700 19px " + FONT;
+    ctx.fillText("백분위 " + pctText(r.krW.p) + " · 또래 중간 " + fmt1(r.krW.median) + "kg", 88, 614);
+
+    // 비교
+    card(56, 646, 648, 150);
+    ctx.fillStyle = "#332B26"; ctx.font = "800 20px " + FONT;
+    ctx.fillText("우리나라 기준 · WHO 기준", 88, 688);
+    ctx.fillStyle = "#C4482C"; ctx.font = "800 19px " + FONT;
+    ctx.fillText("키  상위 " + topText(r.krH.p) + (r.whoH ? "  /  WHO " + topText(r.whoH.p) : "  /  WHO 만 5세까지"), 88, 726);
+    ctx.fillText("몸무게  상위 " + topText(r.krW.p) + (r.whoW ? "  /  WHO " + topText(r.whoW.p) : ""), 88, 760);
+
+    // 안내
+    ctx.fillStyle = "#8A7A6F"; ctx.font = "600 17px " + FONT;
+    ctx.fillText("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards", 56, 852);
+    ctx.fillText("참고용 통계 수치예요. 진단은 소아청소년과 전문의와 상담해 주세요.", 56, 880);
+    ctx.fillStyle = "#25786C"; ctx.font = "800 19px " + FONT;
+    ctx.fillText("mommyginie.github.io/growth", 56, 930);
+
+    return c.toDataURL("image/png");
+  }
+
+  var imgData = null;
+  function openImage() {
+    var data = buildImage();
+    if (!data) return;
+    imgData = data;
+    $("#modalImg").src = data;
+    $("#imgModal").hidden = false;
+    if (window.mgStat) window.mgStat("growth_img");
+  }
+  function downloadImage() {
+    if (!imgData) return;
+    var a = document.createElement("a");
+    var r = state.last;
+    a.download = "우리아이-성장-" + r.measISO + ".png";
+    a.href = imgData;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast("이미지를 저장했어요");
+  }
+  function shareImage() {
+    if (!imgData) return;
+    if (navigator.share) {
+      fetch(imgData).then(function (res) { return res.blob(); }).then(function (blob) {
+        var file = new File([blob], "우리아이-성장.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "우리 아이 성장 기록" }).catch(function () {});
+        } else {
+          downloadImage();
+        }
+      }).catch(function () { downloadImage(); });
+    } else {
+      downloadImage();
+    }
+  }
+
+  /* ── 이벤트 ───────────────────────────────────────────────── */
+  function bind() {
+    document.querySelectorAll(".seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setSex(b.getAttribute("data-sex"));
+        save();
+        evaluate();
+      });
+    });
+
+    var ids = ["birth", "meas", "height", "weight"];
+    var timer = null;
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener("input", function () {
+        state[id] = el.value;
+        save();
+        clearTimeout(timer);
+        timer = setTimeout(evaluate, 220);
+      });
+      el.addEventListener("change", function () {
+        state[id] = el.value;
+        save();
+        evaluate();
+      });
+    });
+
+    $("#demo").addEventListener("click", function () {
+      var d = new Date();
+      var b = new Date(d.getFullYear(), d.getMonth() - 10, d.getDate());
+      var iso = b.getFullYear() + "-" + String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
+      setSex("boys");
+      $("#birth").value = iso; state.birth = iso;
+      $("#meas").value = todayISO(); state.meas = todayISO();
+      $("#height").value = "73.8"; state.height = "73.8";
+      $("#weight").value = "9.1"; state.weight = "9.1";
+      save();
+      evaluate();
+      $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    $("#reset").addEventListener("click", function () {
+      ["birth", "height", "weight"].forEach(function (k) {
+        document.getElementById(k).value = "";
+        state[k] = "";
+      });
+      $("#meas").value = todayISO();
+      state.meas = todayISO();
+      try { localStorage.removeItem("mg_growth_last"); } catch (e) {}
+      $("#result").hidden = true;
+      warn("");
+      $("#birth").focus();
+    });
+
+    $("#tabKr").addEventListener("click", function () {
+      state.std = "kr";
+      $("#tabKr").setAttribute("aria-pressed", "true");
+      $("#tabWho").setAttribute("aria-pressed", "false");
+      if (state.last) renderCharts(state.last);
+    });
+    $("#tabWho").addEventListener("click", function () {
+      state.std = "who";
+      $("#tabWho").setAttribute("aria-pressed", "true");
+      $("#tabKr").setAttribute("aria-pressed", "false");
+      if (state.last) renderCharts(state.last);
+    });
+
+    $("#copyBtn").addEventListener("click", copyOut);
+    $("#shareBtn").addEventListener("click", shareOut);
+    $("#shareTop").addEventListener("click", shareOut);
+    $("#imgBtn").addEventListener("click", openImage);
+    $("#modalClose").addEventListener("click", function () { $("#imgModal").hidden = true; });
+    $("#imgModal").addEventListener("click", function (e) { if (e.target === $("#imgModal")) $("#imgModal").hidden = true; });
+    $("#imgDownload").addEventListener("click", downloadImage);
+    $("#imgShare").addEventListener("click", shareImage);
+    $("#printBtn").addEventListener("click", function () { window.print(); });
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────────── */
+  function init() {
+    if (window.mgStat) window.mgStat("growth_visit");
+
+    var today = todayISO();
+    $("#meas").value = today;
+    $("#meas").setAttribute("max", today);
+    $("#birth").setAttribute("max", today);
+    state.meas = today;
+
+    loadSaved();
+    $("#birth").value = state.birth || "";
+    $("#height").value = state.height || "";
+    $("#weight").value = state.weight || "";
+    setSex(state.sex);
+
+    bind();
+    if (state.birth && state.height && state.weight) evaluate();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  /* 테스트용 외부 노출 (읽기 전용) */
+  window.__growth = {
+    measure: measure, zOf: zOf, phi: phi, lmsAt: lmsAt, lmsAtCm: lmsAtCm,
+    seriesFor: seriesFor, valueAtZ: valueAtZ, chartSVG: chartSVG, data: D
+  };
+})();
+</script>
+</body>
+</html>
