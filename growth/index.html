@@ -158,8 +158,8 @@
   .ruler svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
 
   /* ── compare ── */
-  .sec-title{display:flex;align-items:center;gap:8px;margin:26px 4px 10px}
-  .sec-title h2{font-size:17px;font-weight:900;letter-spacing:-.025em}
+  .sec-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:26px 4px 10px}
+  .sec-title h2{font-size:17px;font-weight:900;letter-spacing:-.025em;flex:0 0 auto;white-space:nowrap}
   .sec-title .badge{font-size:10.5px;font-weight:900;color:var(--mint-deep);background:var(--mint-soft);border:1px solid #D3EDE6;border-radius:999px;padding:3px 8px}
   .cmp{overflow:hidden;padding:0}
   .cmp table{width:100%;border-collapse:collapse;font-size:13px}
@@ -192,7 +192,7 @@
   }
   .chart-tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .chartbox{margin-top:2px}
-  .chartbox svg{width:100%;height:auto;display:block}
+  .chartbox svg{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
   .chart-legend{display:flex;flex-wrap:wrap;gap:10px;padding:6px 6px 2px;font-size:11px;font-weight:700;color:#8A7A6F}
   .chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
   .chart-cap{font-size:11.5px;color:#8A7A6F;line-height:1.65;padding:4px 6px 4px}
@@ -689,7 +689,7 @@
 
   /* ── 성장곡선 ─────────────────────────────────────────────── */
   function chartSVG(metric, std, sex, ageM, value, unit) {
-    var W = 360, H = 236, padL = 38, padR = 30, padT = 12, padB = 30;
+    var W = 360, H = 244, padL = 40, padR = 30, padT = 12, padB = 34;
     var capMonths = std === "who" ? 228 : 227;
     var xMax;
     if (ageM <= 72) xMax = 72;
@@ -752,16 +752,16 @@
       var v = yMin + (yMax - yMin) * (i / ticks);
       var yy = Y(v);
       s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#F3EAE0" stroke-width="1"/>';
-      s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="#A2938A" font-weight="700">' + Math.round(v) + '</text>';
+      s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#A2938A" font-weight="700">' + Math.round(v) + '</text>';
     }
     // x 눈금
     var step = xMax <= 24 ? 6 : (xMax <= 72 ? 12 : (xMax <= 144 ? 24 : 36));
     for (var m2 = 0; m2 <= xMax; m2 += step) {
       var xx = X(m2);
       s += '<line x1="' + xx.toFixed(1) + '" y1="' + (H - padB) + '" x2="' + xx.toFixed(1) + '" y2="' + (H - padB + 4) + '" stroke="#E3D6C9" stroke-width="1"/>';
-      s += '<text x="' + xx.toFixed(1) + '" y="' + (H - padB + 15) + '" text-anchor="middle" font-size="9" fill="#A2938A" font-weight="700">' + (m2 === 0 ? "0" : (m2 / 12) + (m2 % 12 === 0 ? "년" : "개월")) + '</text>';
+      s += '<text x="' + xx.toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="middle" font-size="10.5" fill="#A2938A" font-weight="700">' + (m2 === 0 ? "0" : (m2 / 12) + (m2 % 12 === 0 ? "년" : "개월")) + '</text>';
     }
-    s += '<text x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9" fill="#B5A69B" font-weight="700">나이(개월)</text>';
+    s += '<text x="' + (W / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9.5" fill="#B5A69B" font-weight="700">나이(개월)</text>';
 
     // 3~97 밴드
     var top = curves[97], bot = curves[3];
@@ -783,7 +783,7 @@
       if (!pts.length) return;
       var last = pts[pts.length - 1];
       var ly = Y(last[1]);
-      s += '<text x="' + (X(last[0]) + 2).toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" font-size="8.5" font-weight="800" fill="' + (pc === 50 ? "#25786C" : "#7FAFA6") + '">' + pc + '</text>';
+      s += '<text x="' + (X(last[0]) + 2).toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" font-size="9.5" font-weight="800" fill="' + (pc === 50 ? "#25786C" : "#7FAFA6") + '">' + pc + '</text>';
     });
 
     // 우리 아이
@@ -797,7 +797,7 @@
         var lbl = fmt1(value);
         var anchor = cx > W - 70 ? "end" : "start";
         var lx = cx > W - 70 ? cx - 8 : cx + 8;
-        s += '<text x="' + lx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="900" fill="#C4482C" stroke="#fff" stroke-width="3" paint-order="stroke">' + lbl + unit + '</text>';
+        s += '<text x="' + lx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="900" fill="#C4482C" stroke="#fff" stroke-width="3" paint-order="stroke">' + lbl + unit + '</text>';
       }
     }
     s += '</svg>';
