@@ -155,7 +155,7 @@
   .under{margin-top:8px;font-size:12.5px;color:#6B5B4E;line-height:1.6}
   .under b{color:var(--ink)}
   .ruler{margin-top:12px}
-  .ruler svg{width:100%;height:auto;display:block}
+  .ruler svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
 
   /* ── compare ── */
   .sec-title{display:flex;align-items:center;gap:8px;margin:26px 4px 10px}
@@ -411,6 +411,7 @@
       <div class="body">
         <p><b>질병관리청 「2017 소아청소년 성장도표」</b>는 <b>만 3세 미만(0~35개월) 구간에 WHO 성장기준을 그대로 사용</b>해요. 그래서 만 3세까지는 두 기준이 사실상 같은 값이 나와요(표에 실린 소수 반올림 때문에 0.1%p 안쪽으로만 다를 수 있어요).</p>
         <p><b>만 3세(36개월)부터 만 18세까지</b>는 우리나라 아이들 실측 자료로 계산하기 때문에 WHO 기준과 차이가 생겨요. 이 페이지에서는 그 차이를 표에 같이 보여드려요.</p>
+        <p>같은 이유로 성장곡선이 <b>36개월에서 한 번 살짝 꺾여</b> 보여요. 두 자료를 이어 붙인 공식 성장도표의 이음새이지, 아이가 갑자기 크거나 작아진 게 아니에요.</p>
         <p>WHO 쪽은 <b>만 0~5세는 2006 성장기준(Child Growth Standards)</b>, <b>만 5~19세는 2007 성장참조값(Growth Reference)</b>을 써요. 두 자료가 이어지도록 60개월과 61개월 사이는 값을 보간했습니다.</p>
         <p><b>몸무게는 WHO 기준이 만 10세(120개월)까지만</b> 있어요. 키가 크면 몸무게도 자연히 늘어서, 사춘기에는 몸무게만으로는 과체중과 큰 키를 구분할 수 없기 때문이에요. 그래서 10세부터는 키와 BMI로만 비교해요.</p>
       </div>
@@ -662,26 +663,24 @@
 
   /* ── 백분위 자(ruler) ─────────────────────────────────────── */
   function rulerSVG(p) {
-    var W = 320, H = 62, x0 = 8, x1 = W - 8;
+    var W = 320, H = 54, x0 = 12, x1 = W - 12;
     var x = function (v) { return x0 + (x1 - x0) * (v / 100); };
-    var barY = 30, barH = 8;
+    var barY = 22, barH = 9;
     var ticks = [3, 10, 25, 50, 75, 90, 97];
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="또래 백분위 ' + pctText(p) + ' 위치">';
     s += '<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#E7F0EE"/><stop offset="0.5" stop-color="#CFE6E1"/><stop offset="1" stop-color="#E7F0EE"/></linearGradient></defs>';
-    s += '<rect x="' + x0 + '" y="' + barY + '" width="' + (x1 - x0) + '" height="' + barH + '" rx="4" fill="url(#rg)"/>';
+    s += '<rect x="' + x0 + '" y="' + barY + '" width="' + (x1 - x0) + '" height="' + barH + '" rx="4.5" fill="url(#rg)"/>';
     ticks.forEach(function (t) {
       var tx = x(t);
-      s += '<line x1="' + tx.toFixed(1) + '" y1="' + (barY - 5) + '" x2="' + tx.toFixed(1) + '" y2="' + (barY + barH + 4) + '" stroke="#B9D2CC" stroke-width="1"/>';
-      s += '<text x="' + tx.toFixed(1) + '" y="' + (barY + barH + 18) + '" text-anchor="middle" font-size="9.5" fill="#8A7A6F" font-weight="700">' + t + '</text>';
+      s += '<line x1="' + tx.toFixed(1) + '" y1="' + (barY - 4) + '" x2="' + tx.toFixed(1) + '" y2="' + (barY + barH + 4) + '" stroke="#B9D2CC" stroke-width="1"/>';
+      s += '<text x="' + tx.toFixed(1) + '" y="' + (barY + barH + 17) + '" text-anchor="middle" font-size="9" fill="#8A7A6F" font-weight="700">' + t + '</text>';
     });
     var px = x(p);
-    s += '<line x1="' + px.toFixed(1) + '" y1="10" x2="' + px.toFixed(1) + '" y2="' + (barY - 2) + '" stroke="#EF6F52" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<line x1="' + px.toFixed(1) + '" y1="9" x2="' + px.toFixed(1) + '" y2="' + (barY - 2) + '" stroke="#EF6F52" stroke-width="1.5" stroke-dasharray="3 3"/>';
     s += '<circle cx="' + px.toFixed(1) + '" cy="' + (barY + barH / 2) + '" r="6.5" fill="#EF6F52" stroke="#fff" stroke-width="2.5"/>';
-    var anchor = p > 82 ? "end" : (p < 18 ? "start" : "middle");
-    var tx2 = p > 82 ? px + 4 : (p < 18 ? px - 4 : px);
-    s += '<text x="' + tx2.toFixed(1) + '" y="18" text-anchor="' + anchor + '" font-size="11" font-weight="900" fill="#C4482C">' + pctText(p) + '</text>';
-    s += '<text x="' + x0 + '" y="' + (H - 2) + '" font-size="9" fill="#B5A69B" font-weight="700">작은 쪽</text>';
-    s += '<text x="' + x1 + '" y="' + (H - 2) + '" text-anchor="end" font-size="9" fill="#B5A69B" font-weight="700">큰 쪽</text>';
+    var anchor = p > 86 ? "end" : (p < 14 ? "start" : "middle");
+    var tx2 = p > 86 ? px + 3 : (p < 14 ? px - 3 : px);
+    s += '<text x="' + tx2.toFixed(1) + '" y="14" text-anchor="' + anchor + '" font-size="10.5" font-weight="900" fill="#C4482C">' + pctText(p) + '</text>';
     s += '</svg>';
     return s;
   }
@@ -796,7 +795,7 @@
         var lbl = fmt1(value);
         var anchor = cx > W - 70 ? "end" : "start";
         var lx = cx > W - 70 ? cx - 8 : cx + 8;
-        s += '<text x="' + lx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="900" fill="#C4482C">' + lbl + unit + '</text>';
+        s += '<text x="' + lx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="900" fill="#C4482C" stroke="#fff" stroke-width="3" paint-order="stroke">' + lbl + unit + '</text>';
       }
     }
     s += '</svg>';
