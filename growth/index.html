@@ -177,10 +177,12 @@
 
   /* ── extra (bmi / weight-for-length) ── */
   .extra{margin-top:12px}
-  .extra .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .extra .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .extra .lbl2{font-size:13px;font-weight:900;color:#6B5B4E}
-  .extra .val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
-  .extra .val b{font-size:20px;color:var(--coral)}
+  .extra .val{font-size:13.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+  .extra-line{margin-top:6px;font-size:13.5px;font-weight:800;color:#5C514A;font-variant-numeric:tabular-nums}
+  .extra-line b{font-size:19px;color:var(--coral);letter-spacing:-.02em}
+  .extra-line .who{font-size:12px;font-weight:700;color:#A2938A}
   .extra p{margin-top:7px;font-size:12px;color:#8A7A6F;line-height:1.65}
 
   /* ── chart ── */
@@ -1001,14 +1003,15 @@
     } else {
       line = "또래 상위 <b>" + topText(p) + "</b> · 백분위 " + pctText(p);
       if (e.pWho !== null && e.pWho !== undefined && Math.abs(e.pWho - p) >= 0.1) {
-        line += " <span style='color:#A2938A'>(WHO " + topText(e.pWho) + ")</span>";
+        line += " <span class='who'>(WHO " + topText(e.pWho) + ")</span>";
       }
     }
-    var name = e.kind === "bmi" ? "BMI " + e.valueText : e.label + " " + e.valueText;
+    var name = e.kind === "bmi" ? "BMI (체질량지수)" : e.label;
     var help = e.kind === "bmi"
       ? "키와 몸무게로 계산한 체질량지수(BMI)예요. 만 2세부터 성장도표로 볼 수 있어요. 비만·저체중 판정은 병원에서 해요."
       : "만 2세 전에는 BMI 대신 ‘신장 대비 체중’으로 봐요. 우리나라 표와 WHO 표가 같은 값을 씁니다.";
-    $("#extraCard").innerHTML = '<div class="row"><span class="lbl2">' + name + '</span><span class="val">' + line + '</span></div><p>' + help + '</p>';
+    var valText = e.kind === "bmi" ? "BMI " + e.valueText : e.valueText;
+    $("#extraCard").innerHTML = '<div class="row"><span class="lbl2">' + name + '</span><span class="val">' + valText + '</span></div><p class="extra-line">' + line + '</p><p>' + help + '</p>';
   }
 
   function renderCharts(r) {
