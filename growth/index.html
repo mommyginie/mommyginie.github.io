@@ -1404,7 +1404,11 @@
     var r = state.last;
     if (!r) return null;
     var std = state.std;
-    var W = 760, H = 1816, SC = 2;
+    var noWeightChart = (std === "who" && r.ageM > 120);
+    var W = 760, SC = 2;
+    var wtCardY = 1266, wtCardH = noWeightChart ? 158 : 382;
+    var footY = wtCardY + wtCardH + 52;
+    var H = footY + 116;
     var c = document.createElement("canvas");
     c.width = W * SC; c.height = H * SC;
     var ctx = c.getContext("2d");
@@ -1474,23 +1478,23 @@
     }
 
     // 몸무게 곡선
-    card(56, 1266, 648, 382);
-    text("몸무게 성장곡선 (kg)", 78, 1306, "#332B26", 800, 21);
-    text("● 우리 아이", 682, 1306, "#EF6F52", 800, 15, "right");
-    if (std === "who" && r.ageM > 120) {
-      text("WHO 몸무게 기준은 만 10세(120개월)까지만 있어요.", 380, 1450, "#8A7A6F", 700, 17, "center");
-      text("같은 시기는 키 곡선으로 봐 주세요.", 380, 1478, "#8A7A6F", 700, 17, "center");
+    card(56, wtCardY, 648, wtCardH);
+    text("몸무게 성장곡선 (kg)", 78, wtCardY + 40, "#332B26", 800, 21);
+    if (noWeightChart) {
+      text("WHO 몸무게 기준은 만 10세(120개월)까지만 있어요.", 380, wtCardY + 92, "#8A7A6F", 700, 17, "center");
+      text("같은 시기는 키 곡선으로 봐 주세요.", 380, wtCardY + 122, "#8A7A6F", 700, 17, "center");
     } else {
-      var wOpt = Object.assign({}, chartOpts, { metric: "wfa", value: r.w, unit: "kg", x: 118, y: 1330, w: 548, h: 258 });
+      text("● 우리 아이", 682, wtCardY + 40, "#EF6F52", 800, 15, "right");
+      var wOpt = Object.assign({}, chartOpts, { metric: "wfa", value: r.w, unit: "kg", x: 118, y: wtCardY + 64, w: 548, h: 258 });
       if (!drawCurveChart(ctx, wOpt)) {
-        text("표 범위를 벗어나 곡선을 그릴 수 없어요.", 380, 1473, "#8A7A6F", 700, 17, "center");
+        text("표 범위를 벗어나 곡선을 그릴 수 없어요.", 380, wtCardY + 207, "#8A7A6F", 700, 17, "center");
       }
     }
 
     // 안내
-    text("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards", 56, 1696, "#8A7A6F", 600, 17);
-    text("참고용 통계 수치예요. 진단은 소아청소년과 전문의와 상담해 주세요.", 56, 1724, "#8A7A6F", 600, 17);
-    text("mommyginie.github.io/growth", 56, 1774, "#25786C", 800, 20);
+    text("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards", 56, footY, "#8A7A6F", 600, 17);
+    text("참고용 통계 수치예요. 진단은 소아청소년과 전문의와 상담해 주세요.", 56, footY + 28, "#8A7A6F", 600, 17);
+    text("mommyginie.github.io/growth", 56, footY + 78, "#25786C", 800, 20);
 
     return c.toDataURL("image/png");
   }
