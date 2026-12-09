@@ -114,8 +114,7 @@
     border-radius:14px;padding:13px 12px;font-size:16px;font-weight:700;min-height:50px;
     font-family:inherit;overflow:hidden;
   }
-  /* iOS Safari는 input[type=date]를 내용 폭(intrinsic width)으로 그려 그리드 칸을 밀어냄 → 칸 안으로 가둠 */
-  input[type=date]{-webkit-appearance:none;appearance:none;text-align:center}
+  /* iOS Safari는 input[type=date]를 내용 폭(intrinsic width)으로 그려 그리드 칸을 밀어냄 → 칸 안으로 가둠(네이티브 표시·픽커는 그대로 유지) */
   input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(63,167,150,.12)}
   input::placeholder{color:#B9ABA1;font-weight:600}
   .unit{position:relative}
