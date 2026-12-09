@@ -911,6 +911,7 @@
      '예시로 채워보기'로 채운 값은 집계에서 뺍니다. */
   var STAT_DONE = "mg_growth_stat_sent";
   var statTimer = null;
+  var touched = { birth: false, height: false, weight: false };
 
   function statOn() {
     return typeof window.mgStatAllowed === "function" ? window.mgStatAllowed() : true;
@@ -950,6 +951,8 @@
     clearTimeout(statTimer);
     statTimer = setTimeout(function () {
       if (!statOn() || statDone() || !state.last) return;
+      /* 생년월일만 바꾸고 키·몸무게는 이전 값이면 다른 아이의 기록이 섞인 것이므로 보내지 않음 */
+      if (touched.birth && !touched.height && !touched.weight) return;
       statMark();
       /* 5개를 한꺼번에 보내면 IP 제한에 걸릴 수 있어 순서대로 조금씩 띄어 보낸다 */
       var keys = statKeys(state.last), i = 0;
@@ -959,7 +962,7 @@
         if (p && typeof p.then === "function") p.then(function () { setTimeout(next, 200); }, function () { setTimeout(next, 200); });
         else setTimeout(next, 200);
       })();
-    }, 1800);
+    }, 2500);
   }
 
   /* ── 결과 계산 ─────────────────────────────────────────────── */
@@ -1332,12 +1335,14 @@
       var el = document.getElementById(id);
       el.addEventListener("input", function () {
         state[id] = el.value;
+        if (touched[id] !== undefined) touched[id] = true;
         save();
         clearTimeout(timer);
         timer = setTimeout(evaluate, 220);
       });
       el.addEventListener("change", function () {
         state[id] = el.value;
+        if (touched[id] !== undefined) touched[id] = true;
         save();
         evaluate();
       });
