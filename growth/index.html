@@ -1227,70 +1227,253 @@
     ctx.closePath();
   }
 
+  /* 성장곡선을 캔버스에 직접 그린다 (이미지 저장용).
+     화면 SVG(chartSVG)와 같은 성장도표 데이터·좌표 계산 로직을 그대로 쓴다. */
+  function drawCurveChart(ctx, o) {
+    var std = o.std, metric = o.metric, sex = o.sex, ageM = o.ageM, value = o.value;
+    var capMonths = std === "who" ? 228 : 227;
+    var xMax;
+    if (ageM <= 72) xMax = 72;
+    else xMax = Math.min(capMonths, (Math.ceil(ageM / 12) + 1) * 12);
+    if (xMax > capMonths) xMax = capMonths;
+
+    var pcts = [3, 25, 50, 75, 97];
+    var curves = {}, yMin = Infinity, yMax = -Infinity;
+    pcts.forEach(function (pc) {
+      var pts = [];
+      for (var m = 0; m <= xMax; m++) {
+        var s = seriesFor(std, metric, sex, m);
+        if (!s) continue;
+        var lms = lmsAt(s, m);
+        if (!lms) continue;
+        var v = valueAtZ(lms, ZP[pc]);
+        if (v === null) continue;
+        pts.push([m, v]);
+        if (v < yMin) yMin = v;
+        if (v > yMax) yMax = v;
+      }
+      curves[pc] = pts;
+    });
+    if (!isFinite(yMin) || !curves[50] || !curves[50].length) return false;
+
+    // 우리 아이 값이 3~97 밖이어도 점이 잘리지 않게 범위에 포함
+    if (value > 0) {
+      if (value < yMin) yMin = value;
+      if (value > yMax) yMax = value;
+    }
+    var padY = (yMax - yMin) * 0.09;
+    yMin -= padY; yMax += padY;
+    if (yMin < 0) yMin = 0;
+
+    var px0 = o.x, py0 = o.y, pw = o.w, ph = o.h, FONT = o.font;
+    var X = function (m) { return px0 + pw * (m / xMax); };
+    var Y = function (v) { return py0 + ph * (1 - (v - yMin) / (yMax - yMin)); };
+
+    // 가로 격자 + y 눈금
+    var yTicks = 4;
+    ctx.font = "700 15px " + FONT;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var i = 0; i <= yTicks; i++) {
+      var vv = yMin + (yMax - yMin) * (i / yTicks);
+      var yy = Y(vv);
+      ctx.strokeStyle = "#F1E6DA";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px0, yy); ctx.lineTo(px0 + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#A2938A";
+      ctx.fillText(String(Math.round(vv)), px0 - 10, yy);
+    }
+    // x 눈금 (축 + 라벨)
+    ctx.strokeStyle = "#E3D6C9";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(px0, py0 + ph); ctx.lineTo(px0 + pw, py0 + ph); ctx.stroke();
+    var step = xMax <= 24 ? 6 : (xMax <= 72 ? 12 : (xMax <= 144 ? 24 : 36));
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (var m2 = 0; m2 <= xMax; m2 += step) {
+      var xx = X(m2);
+      ctx.strokeStyle = "#E3D6C9";
+      ctx.beginPath(); ctx.moveTo(xx, py0 + ph); ctx.lineTo(xx, py0 + ph + 6); ctx.stroke();
+      ctx.fillStyle = "#A2938A";
+      ctx.fillText(m2 === 0 ? "0" : (m2 % 12 === 0 ? (m2 / 12) + "세" : m2 + "개월"), xx, py0 + ph + 12);
+    }
+
+    // 3~97 백분위 띠
+    var top = curves[97], bot = curves[3];
+    if (top && bot && top.length && bot.length) {
+      ctx.beginPath();
+      ctx.moveTo(X(bot[0][0]), Y(bot[0][1]));
+      for (var k = 1; k < bot.length; k++) ctx.lineTo(X(bot[k][0]), Y(bot[k][1]));
+      for (var k2 = top.length - 1; k2 >= 0; k2--) ctx.lineTo(X(top[k2][0]), Y(top[k2][1]));
+      ctx.closePath();
+      ctx.fillStyle = "#E9F2EF";
+      ctx.fill();
+    }
+
+    function strokeCurve(pc) {
+      var pts = curves[pc];
+      if (!pts || !pts.length) return;
+      ctx.beginPath();
+      var started = false;
+      for (var k = 0; k < pts.length; k++) {
+        // WHO 누운키(24개월) → 선키 기준 전환 지점에서 선을 끊는다
+        var brk = std === "who" && (metric === "hfa" || metric === "bfa") &&
+          k > 0 && pts[k - 1][0] === 23 && pts[k][0] === 24;
+        if (!started || brk) { ctx.moveTo(X(pts[k][0]), Y(pts[k][1])); started = true; }
+        else ctx.lineTo(X(pts[k][0]), Y(pts[k][1]));
+      }
+      ctx.strokeStyle = "#9FC9C1";
+      ctx.lineWidth = 1.4;
+      if (pc === 3 || pc === 97) ctx.setLineDash([5, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    [3, 25, 75, 97].forEach(strokeCurve);
+    strokeCurve(50);
+    ctx.beginPath();
+    var mid = curves[50];
+    ctx.moveTo(X(mid[0][0]), Y(mid[0][1]));
+    for (var k3 = 1; k3 < mid.length; k3++) ctx.lineTo(X(mid[k3][0]), Y(mid[k3][1]));
+    ctx.strokeStyle = "#3FA796"; ctx.lineWidth = 2.8; ctx.lineJoin = "round"; ctx.stroke();
+
+    // 곡선 끝 백분위 라벨
+    ctx.font = "800 15px " + FONT;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    [97, 75, 50, 25, 3].forEach(function (pc) {
+      var pts = curves[pc];
+      if (!pts || !pts.length) return;
+      var last = pts[pts.length - 1];
+      ctx.fillStyle = pc === 50 ? "#25786C" : "#7FAFA6";
+      ctx.fillText(String(pc), X(last[0]) + 7, Y(last[1]));
+    });
+
+    // 우리 아이 위치
+    if (value > 0) {
+      var cx = X(ageM), cy = Y(value);
+      ctx.strokeStyle = "rgba(239,111,82,.5)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath(); ctx.moveTo(cx, py0); ctx.lineTo(cx, py0 + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(239,111,82,.16)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#EF6F52"; ctx.fill();
+      ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3; ctx.stroke();
+
+      var lbl = fmt1(value) + o.unit;
+      ctx.font = "900 18px " + FONT;
+      var tw = ctx.measureText(lbl).width;
+      var bw = tw + 20, bh = 30;
+      var bx = cx + 17, by = cy - bh - 13;
+      if (bx + bw > px0 + pw + 30) bx = cx - 17 - bw;
+      if (bx < px0 - 34) bx = px0 - 34;
+      if (by < py0 - 6) by = cy + 15;
+      if (by + bh > py0 + ph + 4) by = py0 + ph - bh - 4;
+      roundRect(ctx, bx, by, bw, bh, 10);
+      ctx.fillStyle = "#FFFFFF"; ctx.fill();
+      ctx.strokeStyle = "#F3C0B1"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#C4482C";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(lbl, bx + bw / 2, by + bh / 2 + 1);
+    }
+    return true;
+  }
+
   function buildImage() {
     var r = state.last;
     if (!r) return null;
-    var W = 760, H = 1000;
+    var std = state.std;
+    var W = 760, H = 1816, SC = 2;
     var c = document.createElement("canvas");
-    c.width = W; c.height = H;
+    c.width = W * SC; c.height = H * SC;
     var ctx = c.getContext("2d");
+    ctx.scale(SC, SC);
     var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+
+    function text(str, x, y, color, weight, size, align) {
+      ctx.font = weight + " " + size + "px " + FONT;
+      ctx.fillStyle = color;
+      ctx.textAlign = align || "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(str, x, y);
+    }
+    function card(x, y, w, h) {
+      ctx.fillStyle = "#FFFFFF";
+      roundRect(ctx, x, y, w, h, 26);
+      ctx.fill();
+      ctx.strokeStyle = "#F0E4D8";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
 
     ctx.fillStyle = "#FFFBF6";
     ctx.fillRect(0, 0, W, H);
 
     // 상단 브랜드
-    ctx.fillStyle = "#25786C";
-    ctx.font = "800 22px " + FONT;
-    ctx.fillText("마미지니 · @mommy_ginie", 56, 76);
-
-    ctx.fillStyle = "#332B26";
-    ctx.font = "900 40px " + FONT;
-    ctx.fillText("우리 아이 성장 기록", 56, 134);
-
-    ctx.fillStyle = "#7C6F66";
-    ctx.font = "700 21px " + FONT;
+    text("마미지니 · @mommy_ginie", 56, 76, "#25786C", 800, 22);
+    text("우리 아이 성장 기록", 56, 134, "#332B26", 900, 40);
     var sexKo = r.sex === "boys" ? "남아" : "여아";
-    ctx.fillText(dotDate(r.measISO) + " 측정 · " + sexKo + " · " + ageLabel(r.cal, r.days), 56, 172);
+    text(dotDate(r.measISO) + " 측정 · " + sexKo + " · " + ageLabel(r.cal, r.days), 56, 172, "#7C6F66", 700, 21);
 
-    // 카드 2개
-    function card(x, y, w, h) { ctx.fillStyle = "#FFFFFF"; roundRect(ctx, x, y, w, h, 26); ctx.fill(); }
+    // 키
+    card(56, 200, 648, 196);
+    text("키", 88, 246, "#7C6F66", 800, 19);
+    text(fmt1(r.h) + " cm", 88, 294, "#332B26", 900, 44);
+    text("상위 " + topText(r.krH.p), 88, 356, "#EF6F52", 900, 50);
+    text("백분위 " + pctText(r.krH.p) + " · 또래 중간 " + fmt1(r.krH.median) + "cm", 88, 386, "#7C6F66", 700, 19);
 
-    card(56, 210, 648, 200);
-    ctx.fillStyle = "#7C6F66"; ctx.font = "800 19px " + FONT;
-    ctx.fillText("키", 88, 254);
-    ctx.fillStyle = "#332B26"; ctx.font = "900 44px " + FONT;
-    ctx.fillText(fmt1(r.h) + " cm", 88, 304);
-    ctx.fillStyle = "#EF6F52"; ctx.font = "900 52px " + FONT;
-    var ht = "상위 " + topText(r.krH.p);
-    ctx.fillText(ht, 88, 366);
-    ctx.fillStyle = "#7C6F66"; ctx.font = "700 19px " + FONT;
-    ctx.fillText("백분위 " + pctText(r.krH.p) + " · 또래 중간 " + fmt1(r.krH.median) + "cm", 88, 396);
+    // 몸무게
+    card(56, 414, 648, 196);
+    text("몸무게", 88, 460, "#7C6F66", 800, 19);
+    text(fmt1(r.w) + " kg", 88, 508, "#332B26", 900, 44);
+    text("상위 " + topText(r.krW.p), 88, 570, "#EF6F52", 900, 50);
+    text("백분위 " + pctText(r.krW.p) + " · 또래 중간 " + fmt1(r.krW.median) + "kg", 88, 600, "#7C6F66", 700, 19);
 
-    card(56, 428, 648, 200);
-    ctx.fillStyle = "#7C6F66"; ctx.font = "800 19px " + FONT;
-    ctx.fillText("몸무게", 88, 472);
-    ctx.fillStyle = "#332B26"; ctx.font = "900 44px " + FONT;
-    ctx.fillText(fmt1(r.w) + " kg", 88, 522);
-    ctx.fillStyle = "#EF6F52"; ctx.font = "900 52px " + FONT;
-    ctx.fillText("상위 " + topText(r.krW.p), 88, 584);
-    ctx.fillStyle = "#7C6F66"; ctx.font = "700 19px " + FONT;
-    ctx.fillText("백분위 " + pctText(r.krW.p) + " · 또래 중간 " + fmt1(r.krW.median) + "kg", 88, 614);
+    // 우리나라 기준 · WHO 기준
+    card(56, 628, 648, 146);
+    text("우리나라 기준 · WHO 기준", 88, 670, "#332B26", 800, 20);
+    var whoHtxt = r.whoH ? "WHO " + topText(r.whoH.p) : "WHO 자료 없음";
+    var whoWtxt = r.whoW ? "WHO " + topText(r.whoW.p) : "WHO는 만 10세까지";
+    text("키  상위 " + topText(r.krH.p) + "   ·   " + whoHtxt, 88, 706, "#C4482C", 800, 19);
+    text("몸무게  상위 " + topText(r.krW.p) + "   ·   " + whoWtxt, 88, 740, "#C4482C", 800, 19);
 
-    // 비교
-    card(56, 646, 648, 150);
-    ctx.fillStyle = "#332B26"; ctx.font = "800 20px " + FONT;
-    ctx.fillText("우리나라 기준 · WHO 기준", 88, 688);
-    ctx.fillStyle = "#C4482C"; ctx.font = "800 19px " + FONT;
-    ctx.fillText("키  상위 " + topText(r.krH.p) + (r.whoH ? "  /  WHO " + topText(r.whoH.p) : "  /  WHO 만 5세까지"), 88, 726);
-    ctx.fillText("몸무게  상위 " + topText(r.krW.p) + (r.whoW ? "  /  WHO " + topText(r.whoW.p) : ""), 88, 760);
+    // 성장곡선
+    text("성장곡선", 56, 824, "#332B26", 900, 26);
+    text("점선 3·97백분위   굵은 실선 50백분위(또래 중간)   빨간 점 우리 아이", 56, 850, "#8A7A6F", 700, 16);
+
+    var chartOpts = { std: std, sex: r.sex, ageM: r.ageM, font: FONT };
+
+    // 키 곡선
+    card(56, 868, 648, 382);
+    text("키 성장곡선 (cm)", 78, 908, "#332B26", 800, 21);
+    text("● 우리 아이", 682, 908, "#EF6F52", 800, 15, "right");
+    var hOpt = Object.assign({}, chartOpts, { metric: "hfa", value: r.h, unit: "cm", x: 118, y: 932, w: 548, h: 258 });
+    if (!drawCurveChart(ctx, hOpt)) {
+      text("표 범위를 벗어나 곡선을 그릴 수 없어요.", 380, 1075, "#8A7A6F", 700, 17, "center");
+    }
+
+    // 몸무게 곡선
+    card(56, 1266, 648, 382);
+    text("몸무게 성장곡선 (kg)", 78, 1306, "#332B26", 800, 21);
+    text("● 우리 아이", 682, 1306, "#EF6F52", 800, 15, "right");
+    if (std === "who" && r.ageM > 120) {
+      text("WHO 몸무게 기준은 만 10세(120개월)까지만 있어요.", 380, 1450, "#8A7A6F", 700, 17, "center");
+      text("같은 시기는 키 곡선으로 봐 주세요.", 380, 1478, "#8A7A6F", 700, 17, "center");
+    } else {
+      var wOpt = Object.assign({}, chartOpts, { metric: "wfa", value: r.w, unit: "kg", x: 118, y: 1330, w: 548, h: 258 });
+      if (!drawCurveChart(ctx, wOpt)) {
+        text("표 범위를 벗어나 곡선을 그릴 수 없어요.", 380, 1473, "#8A7A6F", 700, 17, "center");
+      }
+    }
 
     // 안내
-    ctx.fillStyle = "#8A7A6F"; ctx.font = "600 17px " + FONT;
-    ctx.fillText("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards", 56, 852);
-    ctx.fillText("참고용 통계 수치예요. 진단은 소아청소년과 전문의와 상담해 주세요.", 56, 880);
-    ctx.fillStyle = "#25786C"; ctx.font = "800 19px " + FONT;
-    ctx.fillText("mommyginie.github.io/growth", 56, 930);
+    text("질병관리청 2017 소아청소년 성장도표 · WHO Child Growth Standards", 56, 1696, "#8A7A6F", 600, 17);
+    text("참고용 통계 수치예요. 진단은 소아청소년과 전문의와 상담해 주세요.", 56, 1724, "#8A7A6F", 600, 17);
+    text("mommyginie.github.io/growth", 56, 1774, "#25786C", 800, 20);
 
     return c.toDataURL("image/png");
   }
