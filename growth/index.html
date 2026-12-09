@@ -530,14 +530,24 @@
   try { sent = JSON.parse(sessionStorage.getItem("mg_stat_sent") || "{}") || {}; } catch (e) { sent = {}; }
   function remember() { try { sessionStorage.setItem("mg_stat_sent", JSON.stringify(sent)); } catch (e) {} }
   function send(key) {
-    if (!key || sent[key]) return;
+    if (!key || sent[key]) return null;
     sent[key] = 1; remember();
+    return hit(key, 0);
+  }
+  /* 카운터 API는 IP당 10초에 30회까지 → 429면 조금 기다렸다 다시 보낸다 */
+  function hit(key, tries) {
     try {
-      fetch(BASE + encodeURIComponent(key) + "?t=" + Date.now(), {
+      return fetch(BASE + encodeURIComponent(key) + "?t=" + Date.now(), {
         method: "GET", mode: "cors", credentials: "omit",
         cache: "no-store", referrerPolicy: "no-referrer", keepalive: true
+      }).then(function (r) {
+        if (r.status === 429 && tries < 2) {
+          return new Promise(function (res) { setTimeout(res, 1500 + tries * 1000); })
+            .then(function () { return hit(key, tries + 1); });
+        }
+        return r;
       }).catch(function () {});
-    } catch (e) {}
+    } catch (e) { return null; }
   }
   window.mgStat = send;
   /* 익명 통계 집계 여부 (기본 켜짐, 안내 옆 버튼으로 끌 수 있음) */
@@ -941,8 +951,14 @@
     statTimer = setTimeout(function () {
       if (!statOn() || statDone() || !state.last) return;
       statMark();
-      var keys = statKeys(state.last);
-      for (var i = 0; i < keys.length; i++) { if (window.mgStat) window.mgStat(keys[i]); }
+      /* 5개를 한꺼번에 보내면 IP 제한에 걸릴 수 있어 순서대로 조금씩 띄어 보낸다 */
+      var keys = statKeys(state.last), i = 0;
+      (function next() {
+        if (i >= keys.length) return;
+        var p = window.mgStat ? window.mgStat(keys[i++]) : null;
+        if (p && typeof p.then === "function") p.then(function () { setTimeout(next, 200); }, function () { setTimeout(next, 200); });
+        else setTimeout(next, 200);
+      })();
     }, 1800);
   }
 
