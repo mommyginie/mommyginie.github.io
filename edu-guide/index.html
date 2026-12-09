@@ -177,6 +177,7 @@
   .vd{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
   .vd.good{background:var(--mint-soft);color:var(--mint-deep);border:1px solid #D3EDE6}
   .vd.avoid{background:var(--coral-soft);color:var(--coral-deep);border:1px solid #FBD9CE}
+  .vd-note{display:block;margin-top:3px;font-size:10.5px;font-weight:800;color:#A9622B;text-align:right;white-space:nowrap;letter-spacing:-.02em}
   .comp-row.is-match{background:linear-gradient(170deg,#F2FBF8,#fff 72%);border-color:#CFEAE3}
   .comp-row.is-match .n{color:#fff;background:var(--mint)}
   .comp-note{margin-top:10px;font-size:11.5px;color:#A0937F;font-weight:600;line-height:1.7;word-break:keep-all}
@@ -327,7 +328,7 @@
     <div class="stage-seg" role="group" aria-label="연령대 큰 구분">
       <button class="stage-btn" type="button" data-stage="all" aria-pressed="true">전체<i>9가지</i></button>
       <button class="stage-btn" type="button" data-stage="infant" aria-pressed="false">0~3세<i>영아기 6</i></button>
-      <button class="stage-btn" type="button" data-stage="kid" aria-pressed="false">4~7세<i>유아기 3</i></button>
+      <button class="stage-btn" type="button" data-stage="kid" aria-pressed="false">4~7세<i>유아기 4</i></button>
     </div>
     <p class="stage-note" id="stageNote" hidden></p>
 
@@ -387,7 +388,7 @@
       <div class="c-name"><span class="n">1</span>프뢰벨</div>
       <div class="c-period">돌~40개월</div>
       <div class="c-cost"><span class="cl">비용</span>—</div>
-      <div class="c-verdict"><span class="vd good">다시 해요</span></div>
+      <div class="c-verdict"><span class="vd good">다시 해요</span><span class="vd-note">선생님 따라 너무 갈려요</span></div>
     </div>
 
     <div class="comp-row" data-item="crayon">
@@ -463,11 +464,11 @@
 
   <article class="item" id="froebel" data-item="froebel">
     <div class="it-top"><span class="it-num">1</span><h3>프뢰벨</h3><span class="it-badge">지금 시기</span></div>
-    <div class="it-meta"><span>돌~40개월</span><span>방문수업</span></div>
+    <div class="it-meta"><span>돌~40개월</span><span>방문수업</span><span>선생님 따라 너무 갈려요</span></div>
     <dl class="it-body">
       <div><dt>좋았던 점</dt><dd>처음 만난 선생님이 정말 좋았어요. 아이가 선생님을 따라 웃고, 매주 그 시간을 기다렸어요. 덕분에 방문수업은 계속 하고 싶다는 생각을 갖게 됐어요.</dd></div>
       <div><dt>아쉬웠던 점</dt><dd>이사 오고 새로 만난 선생님은 저와 정말 안 맞았어요. 같은 프뢰벨인데 수업 분위기가 완전히 달라서, 선생님이 바뀌고 두 달 만에 그만뒀어요.</dd></div>
-      <div class="concl"><dt>결론</dt><dd>프뢰벨은 다시 해요. 다만 선생님이 바뀌면 그때 다시 판단하세요. 프로그램이 아니라 사람을 믿고 다니는 거예요.</dd></div>
+      <div class="concl"><dt>결론</dt><dd>프뢰벨은 다시 해요. 대신 선생님 따라 너무 갈려요. 같은 프뢰벨인데도 선생님이 바뀌면 두 달을 못 가요. 프로그램이 아니라 사람을 믿고 다니는 수업이에요.</dd></div>
     </dl>
   </article>
 
@@ -684,11 +685,11 @@
   var STAGE_ITEMS = {
     all: null,
     infant: ["froebel", "crayon", "toto", "gym", "ballet", "playsongs"],
-    kid: ["aikmi", "taekwondo", "books"]
+    kid: ["froebel", "aikmi", "taekwondo", "books"]
   };
   var STAGE_TEXT = {
     infant: "0~3세 영아기에는 프뢰벨·노래하는 크래용·고마워토토, 그리고 문센 발레·체육·플레이송스까지 6가지를 보시면 돼요.",
-    kid: "4~7세 유아기에는 아이크미·태권도·전집 3가지를 보세요. 문센 수업(체육·발레·플레이송스)은 영아기 쪽에 모아 났어요."
+    kid: "4~7세 유아기에는 프뢰벨·아이크미·태권도·전집 4가지를 보세요. 프뢰벨은 원래 돌~40개월 프로그램이지만, 선생님만 잘 만나면 4~7세에도 이어서 할 만해요. 다만 선생님 따라 너무 갈려요. 문센 수업(체육·발레·플레이송스)은 영아기 쪽에 모아 뒀어요."
   };
   var stage = "all";
 
