@@ -114,7 +114,19 @@
     border-radius:14px;padding:13px 12px;font-size:16px;font-weight:700;min-height:50px;
     font-family:inherit;overflow:hidden;
   }
-  /* iOS Safari는 input[type=date]를 내용 폭(intrinsic width)으로 그려 그리드 칸을 밀어냄 → 칸 안으로 가둠(네이티브 표시·픽커는 그대로 유지) */
+  /* iOS Safari의 input[type=date]는 UA 기본 스타일이 최소 폭·좌우 마진·가운데 정렬 pill 레이아웃을
+     강제해, width:100%·min-width:0을 줘도 1열 칸에서 카드 오른쪽 밖으로 넘치고 왼쪽에 여백이 생긴다.
+     → appearance를 끄고 칸 폭에 정확히 고정한다(픽커는 그대로 뜨고 표시만 왼쪽 정렬).
+     같은 방식이 /checkup/에서 2026-12-03 아이폰 Safari로 검증됨. */
+  input[type=date]{
+    -webkit-appearance:none;appearance:none;
+    margin:0;height:50px;line-height:1.4;padding:0 12px;
+    text-align:left;
+  }
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-width:0}
+  input[type=date]::-webkit-datetime-edit{display:block;margin:0;padding:0;min-width:0;text-align:left}
+  input[type=date]::-webkit-inner-spin-button{-webkit-appearance:none;display:none;margin:0}
+  input[type=date]::-webkit-clear-button{-webkit-appearance:none;display:none;margin:0}
   input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(63,167,150,.12)}
   input::placeholder{color:#B9ABA1;font-weight:600}
   .unit{position:relative}
