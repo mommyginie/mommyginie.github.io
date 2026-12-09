@@ -131,6 +131,31 @@
   .ghost:active{transform:scale(.985)}
   .hint{margin-top:11px;font-size:11.5px;color:#A2938A;line-height:1.6}
 
+  /* ── 개인정보·익명 통계 안내 ── */
+  .privacy{
+    margin-top:12px;padding:12px 13px;border-radius:14px;
+    background:#FAF6F1;border:1px solid #EFE4D8;
+    font-size:11.5px;color:#8A7A6F;line-height:1.62;word-break:keep-all;
+  }
+  .privacy b{color:#6B5B4E}
+  .privacy p+p{margin-top:5px}
+  .stat-toggle{
+    margin-top:9px;display:inline-flex;align-items:center;gap:7px;
+    border:1px solid #E4D5C6;background:#fff;color:#6B5B4E;border-radius:999px;
+    padding:6px 12px 6px 8px;font-size:11.5px;font-weight:800;cursor:pointer;min-height:34px;
+  }
+  .stat-toggle .sw{
+    position:relative;width:26px;height:15px;border-radius:999px;background:var(--mint);
+    transition:background .18s ease;flex:0 0 auto;
+  }
+  .stat-toggle .sw::after{
+    content:"";position:absolute;top:2px;left:13px;width:11px;height:11px;border-radius:50%;
+    background:#fff;transition:left .18s ease;
+  }
+  .stat-toggle[aria-pressed="false"]{color:#A2938A;border-color:#EDE2D6}
+  .stat-toggle[aria-pressed="false"] .sw{background:#D8CBBE}
+  .stat-toggle[aria-pressed="false"] .sw::after{left:2px}
+
   .warn{
     margin-top:14px;padding:12px 14px;border-radius:14px;
     background:#FFF6E5;border:1px solid #F6E2B8;color:#8A6414;font-size:13px;font-weight:700;
@@ -340,7 +365,13 @@
       <button class="ghost" id="demo" type="button">예시로 채워보기</button>
       <button class="ghost" id="reset" type="button">지우기</button>
     </div>
-    <p class="hint">입력한 값은 이 기기(브라우저)에만 저장되고 서버로 보내지 않아요. 다음 달에 열면 지난번 값이 그대로 있어요.</p>
+    <div class="privacy">
+      <p><b>생년월일·키·몸무게는 이 기기(브라우저)에만 저장되고 서버로 보내지 않아요.</b> 다음 달에 열면 지난번 값이 그대로 있어요.</p>
+      <p>서비스 개선과 연령대별 콘텐츠 준비를 위해 <b>개인을 알 수 없는 ‘방문·계산·공유 횟수’와 ‘성별 · 연령대 · 키 구간 · 몸무게 구간’ 횟수만</b> 익명으로 집계해요. 이름·생년월일·정확한 키·몸무게는 보내지 않고, 누구인지도 알 수 없어요.</p>
+      <button type="button" class="stat-toggle" id="statToggle" aria-pressed="true">
+        <span class="sw" aria-hidden="true"></span><span id="statToggleLabel">익명 통계 집계 켜짐</span>
+      </button>
+    </div>
     <div class="warn" id="warn" hidden></div>
   </section>
 
@@ -509,6 +540,10 @@
     } catch (e) {}
   }
   window.mgStat = send;
+  /* 익명 통계 집계 여부 (기본 켜짐, 안내 옆 버튼으로 끌 수 있음) */
+  window.mgStatAllowed = function () {
+    try { return localStorage.getItem("mg_stat_optout") !== "1"; } catch (e) { return true; }
+  };
 })();
 </script>
 
@@ -860,8 +895,59 @@
     el.textContent = msg;
   }
 
+  /* ── 익명 구간 통계 ─────────────────────────────────────────
+     계산이 끝난 뒤 성별·연령대·키·몸무게 '구간'의 횟수만 셉니다.
+     생년월일·정확한 cm·kg 값은 어디에도 보내지 않고, 한 방문(세션)에 한 번만 보냅니다.
+     '예시로 채워보기'로 채운 값은 집계에서 뺍니다. */
+  var STAT_DONE = "mg_growth_stat_sent";
+  var statTimer = null;
+
+  function statOn() {
+    return typeof window.mgStatAllowed === "function" ? window.mgStatAllowed() : true;
+  }
+  function statDone() { try { return sessionStorage.getItem(STAT_DONE) === "1"; } catch (e) { return false; } }
+  function statMark() { try { sessionStorage.setItem(STAT_DONE, "1"); } catch (e) {} }
+
+  function ageBand(m) {
+    if (m < 12) return "0_11";
+    if (m < 24) return "12_23";
+    if (m < 36) return "24_35";
+    if (m < 60) return "36_59";
+    if (m < 84) return "60_83";
+    if (m < 120) return "84_119";
+    if (m < 156) return "120_155";
+    return "156_227";
+  }
+  function pBand(p) {
+    if (!(p >= 10)) return "b1";   /* 10% 미만 */
+    if (p < 25) return "b2";       /* 10~25% */
+    if (p < 75) return "b3";       /* 25~75% */
+    if (p < 90) return "b4";       /* 75~90% */
+    return "b5";                   /* 90% 이상 */
+  }
+  function statKeys(r) {
+    return [
+      "growth_calc",
+      "growth_sex_" + (r.sex === "girls" ? "girls" : "boys"),
+      "growth_age_" + ageBand(r.ageM),
+      "growth_h_" + pBand(r.krH.p),
+      "growth_w_" + pBand(r.krW.p)
+    ];
+  }
+  /* 입력이 1.8초 멈추면 그때의 구간을 한 번만 보낸다(타이핑 중간값은 보내지 않음) */
+  function scheduleStat() {
+    if (!statOn() || statDone()) return;
+    clearTimeout(statTimer);
+    statTimer = setTimeout(function () {
+      if (!statOn() || statDone() || !state.last) return;
+      statMark();
+      var keys = statKeys(state.last);
+      for (var i = 0; i < keys.length; i++) { if (window.mgStat) window.mgStat(keys[i]); }
+    }, 1800);
+  }
+
   /* ── 결과 계산 ─────────────────────────────────────────────── */
-  function evaluate() {
+  function evaluate(src) {
     var birth = parseISO(state.birth);
     var meas = parseISO(state.meas || todayISO());
     var h = parseFloat(state.height);
@@ -921,6 +1007,7 @@
       bmi: bmi, measISO: state.meas || todayISO()
     };
     render();
+    if (src !== "demo" && src !== "restore") scheduleStat();
   }
 
   /* ── 렌더 ─────────────────────────────────────────────────── */
@@ -1250,7 +1337,7 @@
       $("#height").value = "73.8"; state.height = "73.8";
       $("#weight").value = "9.1"; state.weight = "9.1";
       save();
-      evaluate();
+      evaluate("demo");
       $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -1261,6 +1348,7 @@
       });
       $("#meas").value = todayISO();
       state.meas = todayISO();
+      clearTimeout(statTimer);
       try { localStorage.removeItem("mg_growth_last"); } catch (e) {}
       $("#result").hidden = true;
       warn("");
@@ -1289,6 +1377,22 @@
     $("#imgDownload").addEventListener("click", downloadImage);
     $("#imgShare").addEventListener("click", shareImage);
     $("#printBtn").addEventListener("click", function () { window.print(); });
+
+    /* 익명 통계 켜기/끄기 */
+    var statBtn = $("#statToggle");
+    function paintStatBtn() {
+      var on = statOn();
+      statBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      $("#statToggleLabel").textContent = on ? "익명 통계 집계 켜짐" : "익명 통계 집계 꺼짐";
+    }
+    statBtn.addEventListener("click", function () {
+      var turnOff = statOn();
+      try { localStorage.setItem("mg_stat_optout", turnOff ? "1" : "0"); } catch (e) {}
+      if (turnOff) clearTimeout(statTimer);
+      paintStatBtn();
+      toast(turnOff ? "익명 통계를 보내지 않을게요" : "익명 통계를 다시 보낼게요");
+    });
+    paintStatBtn();
   }
 
   /* ── 시작 ─────────────────────────────────────────────────── */
@@ -1308,7 +1412,7 @@
     setSex(state.sex);
 
     bind();
-    if (state.birth && state.height && state.weight) evaluate();
+    if (state.birth && state.height && state.weight) evaluate("restore");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
@@ -1317,7 +1421,8 @@
   /* 테스트용 외부 노출 (읽기 전용) */
   window.__growth = {
     measure: measure, zOf: zOf, phi: phi, lmsAt: lmsAt, lmsAtCm: lmsAtCm,
-    seriesFor: seriesFor, valueAtZ: valueAtZ, chartSVG: chartSVG, data: D
+    seriesFor: seriesFor, valueAtZ: valueAtZ, chartSVG: chartSVG, data: D,
+    ageBand: ageBand, pBand: pBand, statKeys: statKeys
   };
 })();
 </script>

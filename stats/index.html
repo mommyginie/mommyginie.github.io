@@ -105,6 +105,14 @@
   .bar-fill.coral{background:linear-gradient(90deg,#F6A992,#EF6F52)}
   .bar-row .bv{text-align:right;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;color:#3C332D}
   .bar-row .bv.zero{color:#BBB0A6}
+  /* 구성비 막대 (성장도표: 성별·연령대·구간) */
+  .bar-row.dist{grid-template-columns:98px 1fr 74px;gap:8px}
+  .bar-row.dist .bl{font-size:11.5px}
+  .bar-row.dist .bl i{font-size:10px;margin-left:4px;font-weight:700;color:#A0937F}
+  .bar-row.dist .bv i{font-style:normal;font-size:10.5px;font-weight:800;color:#A0937F;margin-left:4px}
+  .gsub{font-size:10.5px;font-weight:700;color:#A0937F;letter-spacing:0}
+  .subhead{margin:12px 2px 0;font-size:12px;font-weight:900;color:#5C5149;letter-spacing:-.01em}
+  .note-sm{font-size:11.5px;color:#A99C92;font-weight:700;margin:8px 2px 4px;line-height:1.6;word-break:keep-all}
   .group-title{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--mint-deep);margin:10px 0 2px;letter-spacing:-.01em}
   .group-title:first-child{margin-top:2px}
   .group-title .dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
@@ -142,7 +150,7 @@
   <header class="top">
     <div>
       <div class="eyebrow">mommyginie.github.io</div>
-      <h1>이용 통계<small>영유아검진 · 달빛어린이병원</small></h1>
+      <h1>이용 통계<small>영유아검진 · 달빛어린이병원 · 성장도표</small></h1>
     </div>
     <span class="badge-private">🔒 비공개</span>
   </header>
@@ -218,9 +226,61 @@
       </div>
     </section>
 
+    <section class="block">
+      <div class="block-head">
+        <h2>성장도표 · 이용자 구성</h2>
+        <span class="hint" id="g-basis">익명 집계</span>
+      </div>
+      <p class="note-sm" style="margin:0 4px 8px">결과를 계산한 방문의 ‘성별 · 연령대’ 구성이에요. ‘예시로 채워보기’는 빠져 있어요.</p>
+      <section class="kpis" style="margin-bottom:10px">
+        <div class="kpi mint">
+          <div class="lab">📏 성장도표 방문</div>
+          <div class="num" id="k-g-visit">–<small>세션</small></div>
+          <div class="sub">누적 방문</div>
+        </div>
+        <div class="kpi butter">
+          <div class="lab">🧮 결과 계산</div>
+          <div class="num" id="k-g-calc">–<small>회</small></div>
+          <div class="sub">익명 집계</div>
+        </div>
+        <div class="kpi sky">
+          <div class="lab">🔗 공유</div>
+          <div class="num" id="k-g-share">–<small>회</small></div>
+          <div class="sub">공유 버튼</div>
+        </div>
+        <div class="kpi">
+          <div class="lab">🖼️ 결과 이미지</div>
+          <div class="num" id="k-g-img">–<small>회</small></div>
+          <div class="sub">이미지 열기</div>
+        </div>
+      </section>
+      <div class="card pad">
+        <div class="group-title"><span class="dot"></span>성별</div>
+        <div id="bars-g-sex"></div>
+        <div class="group-title"><span class="dot"></span>자녀 연령대 <span class="gsub">(개월)</span></div>
+        <div id="bars-g-age"></div>
+        <p class="note-sm" id="g-round"></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>성장도표 · 키·몸무게 구간</h2>
+        <span class="hint">우리나라 기준 백분위</span>
+      </div>
+      <div class="card pad">
+        <div class="group-title"><span class="dot"></span>키</div>
+        <div id="bars-g-h"></div>
+        <div class="group-title sky"><span class="dot"></span>몸무게</div>
+        <div id="bars-g-w"></div>
+        <p class="note-sm">같은 계산에서 나온 키·몸무게 백분위를 5구간으로 묶은 횟수예요. 정확한 cm·kg 값은 받지 않습니다.</p>
+      </div>
+    </section>
+
     <footer>
       <b>집계 방식</b> · 익명 카운터(abacus.jasoncameron.dev)에 이벤트 횟수만 저장합니다.
       이름·생년월일·검색어·위치 같은 개인정보는 전혀 보내지 않고, 방문자는 구분하지 않습니다.
+      성장도표는 ‘예시로 채워보기’를 뺀 실제 계산만, 성별·연령대·키·몸무게 ‘구간’의 횟수만 셉니다.
       숫자는 중복·봇·광고 차단의 영향을 받을 수 있어 참고용이에요.
       <br><span id="cacheNote"></span>
     </footer>
@@ -272,7 +332,38 @@
     { k: "moonlight_region_gyeongnam", n: "경남", h: 14 },
     { k: "moonlight_region_jeju", n: "제주", h: 4 }
   ];
-  var ALL_KEYS = ["checkup_visit", "checkup_pdf_export", "moonlight_visit"]
+  /* ── 성장도표(/growth/) 익명 집계 ──
+     growth/index.html 이 계산을 마쳤을 때 보내는 구간 카운터.
+     정확한 cm·kg·생년월일은 오지 않고 ‘성별 / 연령대 / 구간’ 횟수만 쌓인다. */
+  var G_SEX = [
+    { k: "growth_sex_boys", t: "남아" },
+    { k: "growth_sex_girls", t: "여아" }
+  ];
+  var G_AGE = [
+    { k: "growth_age_0_11", t: "돌 전", m: "0~11" },
+    { k: "growth_age_12_23", t: "1세", m: "12~23" },
+    { k: "growth_age_24_35", t: "2세", m: "24~35" },
+    { k: "growth_age_36_59", t: "3~4세", m: "36~59" },
+    { k: "growth_age_60_83", t: "5~6세", m: "60~83" },
+    { k: "growth_age_84_119", t: "초1~3", m: "84~119" },
+    { k: "growth_age_120_155", t: "초4~6", m: "120~155" },
+    { k: "growth_age_156_227", t: "중·고", m: "156~227" }
+  ];
+  var G_PCT = [
+    { m: "b1", t: "10% 미만" },
+    { m: "b2", t: "10~25%" },
+    { m: "b3", t: "25~75%" },
+    { m: "b4", t: "75~90%" },
+    { m: "b5", t: "90% 이상" }
+  ];
+  var G_KEYS = ["growth_visit", "growth_calc", "growth_share", "growth_img"]
+    .concat(G_SEX.map(function (x) { return x.k; }))
+    .concat(G_AGE.map(function (x) { return x.k; }))
+    .concat(G_PCT.map(function (x) { return "growth_h_" + x.m; }))
+    .concat(G_PCT.map(function (x) { return "growth_w_" + x.m; }));
+
+  var ALL_KEYS = G_KEYS
+    .concat(["checkup_visit", "checkup_pdf_export", "moonlight_visit"])
     .concat(HEALTH.map(function (x) { return x.k; }))
     .concat(ORAL.map(function (x) { return x.k; }))
     .concat(REGIONS.map(function (x) { return x.k; }));
@@ -356,9 +447,11 @@
     }
     var done = 0, failed = [];
     /* 카운터 API는 IP당 10초에 30회까지 → 25건 먼저, 나머지는 10.6초 뒤에 읽어 429 없이 모두 받는다. */
-    var wave1 = ALL_KEYS.slice(0, 25);
-    var wave2 = ALL_KEYS.slice(25);
-    var started = Date.now();
+    /* 카운터 API는 IP당 10초에 30회까지 → 25건씩 끊어 10.6초 간격으로 읽는다 */
+    var CHUNK = 25;
+    var chunks = [];
+    for (var ci = 0; ci < ALL_KEYS.length; ci += CHUNK) chunks.push(ALL_KEYS.slice(ci, ci + CHUNK));
+    var wi = 0;
     $("#statusText").textContent = "불러오는 중… 0/" + ALL_KEYS.length;
     $("#spin").className = "spin";
     $("#warn").className = "warn";
@@ -391,13 +484,19 @@
       });
     }
 
-    return runQueue(wave1).then(function () {
-      if (wave2.length) $("#statusText").textContent = "나머지 시·도 불러오는 중… " + done + "/" + ALL_KEYS.length;
-      var wait = Math.max(600, 10600 - (Date.now() - started));
-      return new Promise(function (r) { setTimeout(r, wait); });
-    }).then(function () {
-      return runQueue(wave2);
-    }).then(function () {
+    function nextChunk() {
+      if (wi >= chunks.length) return Promise.resolve();
+      var started = Date.now();
+      var list = chunks[wi++];
+      return runQueue(list).then(function () {
+        if (wi >= chunks.length) return null;
+        $("#statusText").textContent = "불러오는 중… " + done + "/" + ALL_KEYS.length;
+        var wait = Math.max(600, 10600 - (Date.now() - started));
+        return new Promise(function (r) { setTimeout(r, wait); }).then(nextChunk);
+      });
+    }
+
+    return nextChunk().then(function () {
       return { data: data, failed: failed };
     });
   }
@@ -439,6 +538,54 @@
     return h;
   }
 
+  /* 구성비 막대: 막대 길이는 최댓값 기준, 오른쪽 숫자는 횟수와 전체 대비 비율 */
+  function distHtml(items, list, cls, total, prefix) {
+    var max = 0;
+    list.forEach(function (it) {
+      var v = items[prefix + (it.k || it.m)];
+      if (v != null && v > max) max = v;
+    });
+    var h = "";
+    list.forEach(function (it) {
+      var key = prefix + (it.k || it.m);
+      var v = items[key];
+      var pct = max > 0 && v != null ? (v / max) * 100 : 0;
+      var share = total > 0 && v != null ? Math.round((v / total) * 100) : null;
+      h += '<div class="bar-row dist" data-k="' + key + '">' +
+           '<span class="bl">' + it.t + (it.m && it.k ? '<i>' + it.m + '</i>' : '') + '</span>' +
+           '<span class="bar-track"><span class="bar-fill ' + (cls || "") + '" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+           '<span class="bv' + (v ? "" : " zero") + '">' + (v == null ? "–" : v.toLocaleString("ko-KR")) +
+           (share == null ? "" : '<i>' + share + '%</i>') + '</span>' +
+           '</div>';
+    });
+    return h;
+  }
+
+  function growthTotal(items) {
+    if (items.growth_calc != null) return items.growth_calc;
+    var s = 0, any = false;
+    G_AGE.forEach(function (it) {
+      if (items[it.k] != null) { s += items[it.k]; any = true; }
+    });
+    return any ? s : null;
+  }
+
+  function renderGrowth(items) {
+    var total = growthTotal(items);
+    kpi("#k-g-visit", items.growth_visit, "세션");
+    kpi("#k-g-calc", total, "회");
+    kpi("#k-g-share", items.growth_share, "회");
+    kpi("#k-g-img", items.growth_img, "회");
+    $("#g-basis").textContent = total ? "계산 " + total.toLocaleString("ko-KR") + "회 기준" : "익명 집계";
+    $("#bars-g-sex").innerHTML = distHtml(items, G_SEX, "coral", total, "");
+    $("#bars-g-age").innerHTML = distHtml(items, G_AGE, "", total, "");
+    $("#bars-g-h").innerHTML = distHtml(items, G_PCT, "", total, "growth_h_");
+    $("#bars-g-w").innerHTML = distHtml(items, G_PCT, "sky", total, "growth_w_");
+    $("#g-round").textContent = total
+      ? "비율은 계산 " + total.toLocaleString("ko-KR") + "회 대비 반올림 값이라 합이 100%와 조금 다를 수 있어요."
+      : "";
+  }
+
   function stagesSum(items) {
     var s = 0, any = false;
     HEALTH.concat(ORAL).forEach(function (it) {
@@ -459,6 +606,7 @@
     $("#bars-health").innerHTML = barsHtml(items, HEALTH, "");
     $("#bars-oral").innerHTML = barsHtml(items, ORAL, "sky");
     $("#bars-region").innerHTML = regionsHtml(items);
+    renderGrowth(items);
   }
 
   function stamp(ts) {
