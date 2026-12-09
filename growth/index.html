@@ -1337,16 +1337,33 @@
     for (var k3 = 1; k3 < mid.length; k3++) ctx.lineTo(X(mid[k3][0]), Y(mid[k3][1]));
     ctx.strokeStyle = "#3FA796"; ctx.lineWidth = 2.8; ctx.lineJoin = "round"; ctx.stroke();
 
-    // 곡선 끝 백분위 라벨
-    ctx.font = "800 15px " + FONT;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
+    // 곡선 끝 백분위 라벨 (곡선이 한 점에 모여도 글자가 겹치지 않게 간격을 벌린다)
+    var ends = [];
     [97, 75, 50, 25, 3].forEach(function (pc) {
       var pts = curves[pc];
       if (!pts || !pts.length) return;
       var last = pts[pts.length - 1];
-      ctx.fillStyle = pc === 50 ? "#25786C" : "#7FAFA6";
-      ctx.fillText(String(pc), X(last[0]) + 7, Y(last[1]));
+      ends.push({ pc: pc, x: X(last[0]) + 7, y: Y(last[1]) });
+    });
+    ends.sort(function (a, b) { return a.y - b.y; });
+    var gap = 17, limTop = py0 + 2, limBot = py0 + ph - 2;
+    for (var e = 1; e < ends.length; e++) {
+      if (ends[e].y - ends[e - 1].y < gap) ends[e].y = ends[e - 1].y + gap;
+    }
+    if (ends.length && ends[ends.length - 1].y > limBot) {
+      var shiftY = ends[ends.length - 1].y - limBot;
+      ends.forEach(function (n) { n.y -= shiftY; });
+    }
+    if (ends.length && ends[0].y < limTop) {
+      var pushY = limTop - ends[0].y;
+      ends.forEach(function (n2) { n2.y += pushY; });
+    }
+    ctx.font = "800 15px " + FONT;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ends.forEach(function (n3) {
+      ctx.fillStyle = n3.pc === 50 ? "#25786C" : "#7FAFA6";
+      ctx.fillText(String(n3.pc), n3.x, n3.y);
     });
 
     // 우리 아이 위치
