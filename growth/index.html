@@ -92,7 +92,8 @@
   .lbl,label.lbl{display:block;font-size:13px;font-weight:800;color:#6B5B4E;margin-bottom:7px}
   .lbl .opt{font-weight:600;color:#A2938A;font-size:11.5px;margin-left:4px}
 
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seg>*{min-width:0}
   .seg-btn{
     border:1.5px solid var(--line);background:#FFFDFB;color:#6B5B4E;
     border-radius:14px;padding:13px 8px;font-size:15px;font-weight:800;cursor:pointer;
@@ -104,12 +105,17 @@
   }
   .seg-btn:active{transform:scale(.985)}
 
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row2>*{min-width:0}
+  .field{min-width:0}
   input[type=date],input[type=number]{
-    width:100%;border:1.5px solid var(--line);background:#FFFDFB;color:var(--ink);
+    display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    border:1.5px solid var(--line);background:#FFFDFB;color:var(--ink);
     border-radius:14px;padding:13px 12px;font-size:16px;font-weight:700;min-height:50px;
-    font-family:inherit;
+    font-family:inherit;overflow:hidden;
   }
+  /* iOS Safari는 input[type=date]를 내용 폭(intrinsic width)으로 그려 그리드 칸을 밀어냄 → 칸 안으로 가둠 */
+  input[type=date]{-webkit-appearance:none;appearance:none;text-align:center}
   input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(63,167,150,.12)}
   input::placeholder{color:#B9ABA1;font-weight:600}
   .unit{position:relative}
@@ -200,7 +206,8 @@
   .chart-cap{font-size:11.5px;color:#8A7A6F;line-height:1.65;padding:4px 6px 4px}
 
   /* ── actions ── */
-  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .actions>*{min-width:0}
   .btn{
     border:none;border-radius:15px;padding:14px 10px;font-size:14px;font-weight:900;
     cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;
@@ -266,10 +273,14 @@
     .guide details{break-inside:avoid}
     .guide summary::after{content:""}
   }
+  /* 아이폰(≤480px)에서는 날짜 두 칸을 한 줄로 쌓아 겹침·카드 밖 이탈을 원천 차단 */
+  @media (max-width:480px){
+    .row2.dates{grid-template-columns:minmax(0,1fr)}
+  }
   @media (max-width:360px){
     .big .pct{font-size:34px}
     .cmp th,.cmp td{padding:9px 6px;font-size:12px}
-    .actions{grid-template-columns:1fr}
+    .actions{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 </head>
@@ -304,7 +315,7 @@
       </div>
     </div>
 
-    <div class="row2">
+    <div class="row2 dates">
       <div class="field">
         <label class="lbl" for="birth">생년월일</label>
         <input type="date" id="birth" autocomplete="off">
