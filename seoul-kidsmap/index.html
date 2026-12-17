@@ -1078,7 +1078,8 @@
   $("#statX").addEventListener("click", closeStats);
   $("#statModal").addEventListener("click", function (e) { if (e.target === this) closeStats(); });
 
-  if (unlocked()) { markUnlocked(); openStats(); }
+  /* ?key=0129 로 들어왔을 때만 자동으로 열고, 이후에는 오른쪽 아래 📊 버튼으로 엽니다 */
+  if (unlocked()) { markUnlocked(); if (/[?&]key=/.test(location.search)) openStats(); }
 
   /* ── 익명 집계 켜기/끄기 (다른 도구와 같은 설정을 같이 씁니다) ── */
   (function () {
