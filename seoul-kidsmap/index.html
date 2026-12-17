@@ -455,7 +455,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261217d"></script>
+<script src="places.js?v=20261217e"></script>
 <script>
 (function () {
   "use strict";
@@ -600,7 +600,7 @@
     }).addTo(map);
   });
 
-  fetch("seoul-water.json?v=20261217d", { cache: "force-cache" })
+  fetch("seoul-water.json?v=20261217e", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (water) {
       L.geoJSON(water, {
@@ -671,15 +671,25 @@
 
   /* ── 자치구 경계 ───────────────────────────────────────── */
   function shapeStyle(name) {
-    var on = state.gu === name;
     return {
-      color: on ? "#E86F88" : "#FFFDF8",
-      weight: on ? 2.4 : 1.8,
+      color: "#FFFDF8",
+      weight: 1.8,
       opacity: 1,
-      fillColor: on ? "#F7DCE3" : (GU_TONE[name] || GU_TONE_DEFAULT),
-      fillOpacity: 1,
-      dashArray: on ? "6 4" : null
+      fillColor: GU_TONE[name] || GU_TONE_DEFAULT,
+      fillOpacity: 1
     };
+  }
+
+  var geoCache = null, selLayer = null;
+  function paintSel() {
+    if (selLayer) { map.removeLayer(selLayer); selLayer = null; }
+    if (state.gu === "all" || !geoCache) return;
+    var feats = geoCache.features.filter(function (x) { return x.properties.name === state.gu; });
+    if (!feats.length) return;
+    selLayer = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+      interactive: false,
+      style: { color: "#E86F88", weight: 2.4, opacity: 1, dashArray: "7 5", fillColor: "#E86F88", fillOpacity: 0.16 }
+    }).addTo(map);
   }
 
   function paintShapes() {
@@ -690,11 +700,13 @@
       var span = el && el.querySelector(".gl");
       if (span) span.classList.toggle("on", state.gu === name);
     });
+    paintSel();
   }
 
-  fetch("seoul-gu.json?v=20261217d", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217e", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
+      geoCache = geo;
       guLayer = L.geoJSON(geo, {
         attribution: "자치구 경계 © 통계청 SGIS",
         style: function (f) { return shapeStyle(f.properties.name); },
