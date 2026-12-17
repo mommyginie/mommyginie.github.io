@@ -175,10 +175,10 @@
   .pin.on{z-index:1000 !important}
   .gu-label{background:none;border:0}
   .gu-label .gl{
-    transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:baseline;gap:3px;
-    font-size:10.5px;font-weight:800;color:#6E6257;letter-spacing:-.03em;pointer-events:none;
-    text-shadow:0 0 2px #FFFDF8,0 0 3px #FFFDF8,0 0 5px #FFFDF8,0 0 6px #FFFDF8;
-    transition:opacity .2s ease;
+    transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:baseline;gap:2px;
+    font-size:10px;font-weight:800;color:#6B5F53;background:rgba(255,255,255,.92);
+    border-radius:999px;padding:1px 6px 1.5px;letter-spacing:-.02em;pointer-events:none;
+    box-shadow:0 1px 2.5px rgba(120,95,70,.16);transition:opacity .2s ease;
   }
   .river-label{background:none;border:0}
   .river-label .rl{
@@ -187,10 +187,10 @@
     pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.6);
   }
   .z-far .river-label .rl{font-size:10.5px}
-  .gu-label .gl i{font-style:normal;font-weight:800;color:#A08F7E;font-size:9.5px;letter-spacing:0}
-  .gu-label .gl.on{color:#D2546F}
-  .gu-label .gl.on i{color:#D2546F}
-  .gu-label.zero .gl{opacity:.55}
+  .gu-label .gl i{font-style:normal;font-weight:800;color:#A08F7E;font-size:9px;letter-spacing:0}
+  .gu-label .gl.on{background:var(--rose);color:#fff}
+  .gu-label .gl.on i{color:rgba(255,255,255,.85)}
+  .gu-label.zero .gl{opacity:.6}
   .z-far .gu-label .gl{font-size:10px}
   #map path.leaflet-interactive:focus,#map svg:focus{outline:none}
 
@@ -455,7 +455,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261217f"></script>
+<script src="places.js?v=20261217g"></script>
 <script>
 (function () {
   "use strict";
@@ -600,7 +600,7 @@
     }).addTo(map);
   });
 
-  fetch("seoul-water.json?v=20261217f", { cache: "force-cache" })
+  fetch("seoul-water.json?v=20261217g", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (water) {
       L.geoJSON(water, {
@@ -703,7 +703,7 @@
     paintSel();
   }
 
-  fetch("seoul-gu.json?v=20261217f", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217g", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
       geoCache = geo;
