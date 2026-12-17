@@ -150,7 +150,7 @@
   <header class="top">
     <div>
       <div class="eyebrow">mommyginie.github.io</div>
-      <h1>이용 통계<small>영유아검진 · 달빛어린이병원 · 성장도표 · 교육 가이드</small></h1>
+      <h1>이용 통계<small>영유아검진 · 달빛어린이병원 · 성장도표 · 교육 가이드 · 체험지도</small></h1>
     </div>
     <span class="badge-private">🔒 비공개</span>
   </header>
@@ -306,11 +306,46 @@
       </div>
     </section>
 
+    <section class="block">
+      <div class="block-head">
+        <h2>🗺️ 서울 영유아 체험지도 이용자 현황</h2>
+        <span class="hint">익명 · 세션당 1회</span>
+      </div>
+      <section class="kpis" style="margin-bottom:10px">
+        <div class="kpi mint">
+          <div class="lab">🗺️ 지도 방문</div>
+          <div class="num" id="k-kids-visit">–<small>세션</small></div>
+          <div class="sub">누적 방문</div>
+        </div>
+        <div class="kpi butter">
+          <div class="lab">👶 연령대 선택</div>
+          <div class="num" id="k-kids-age">–<small>회</small></div>
+          <div class="sub">칩 선택 합계</div>
+        </div>
+        <div class="kpi sky">
+          <div class="lab">🔎 기관 상세 열람</div>
+          <div class="num" id="k-kids-detail">–<small>회</small></div>
+          <div class="sub">핀·리스트 열기</div>
+        </div>
+        <div class="kpi">
+          <div class="lab">📝 후기 버튼</div>
+          <div class="num" id="k-kids-blog">–<small>회</small></div>
+          <div class="sub">블로그 이동 <span id="k-kids-naver">–</span> · 네이버지도</div>
+        </div>
+      </section>
+      <div class="card pad">
+        <div class="group-title"><span class="dot"></span>자녀 연령대 분포</div>
+        <div id="bars-kids-age"></div>
+        <p class="note-sm">체험지도의 ‘우리 아이 연령대는?’ 칩을 누른 획수예요. 같은 칩을 다시 눌러도 늘지 않아요.</p>
+      </div>
+    </section>
+
     <footer>
       <b>집계 방식</b> · 익명 카운터(abacus.jasoncameron.dev)에 이벤트 횟수만 저장합니다.
       이름·생년월일·검색어·위치 같은 개인정보는 전혀 보내지 않고, 방문자는 구분하지 않습니다.
       성장도표는 ‘예시로 채워보기’를 뺀 실제 계산만, 성별·연령대·키·몸무게 ‘구간’의 횟수만 셉니다.
       0~7세 교육 가이드는 방문 수와 ‘우리 아이 연령대’ 칩 선택 획수만 셉니다.
+      서울 영유아 체험지도는 방문 수·연령대 칩 선택·기관 상세 열람·후기 버튼 클릭 횟수만 셉니다.
       숫자는 중복·봇·광고 차단의 영향을 받을 수 있어 참고용이에요.
       <br><span id="cacheNote"></span>
     </footer>
@@ -405,8 +440,20 @@
   ];
   var EDU_KEYS = ["edu_guide_visit"].concat(EDU_AGE.map(function (x) { return x.k; }));
 
+  /* ── /seoul-kidsmap/ 익명 집계 ──
+     서울 영유아 체험지도의 방문 수·연령대 칩·상세 열람·후기 버튼 횟수. */
+  var KIDS_AGE = [
+    { k: "kidsmap_age_0_2", t: "0~2세" },
+    { k: "kidsmap_age_3_4", t: "3~4세" },
+    { k: "kidsmap_age_5_7", t: "5~7세" },
+    { k: "kidsmap_age_elem", t: "초등" }
+  ];
+  var KIDS_KEYS = ["kidsmap_visit", "kidsmap_detail", "kidsmap_blog", "kidsmap_naver"]
+    .concat(KIDS_AGE.map(function (x) { return x.k; }));
+
   var ALL_KEYS = G_KEYS
     .concat(EDU_KEYS)
+    .concat(KIDS_KEYS)
     .concat(["checkup_visit", "checkup_pdf_export", "moonlight_visit"])
     .concat(HEALTH.map(function (x) { return x.k; }))
     .concat(ORAL.map(function (x) { return x.k; }))
@@ -656,6 +703,20 @@
     $("#bars-edu-age").innerHTML = distHtml(items, EDU_AGE, "coral", total, "");
   }
 
+  function renderKids(items) {
+    var total = 0, any = false;
+    KIDS_AGE.forEach(function (it) {
+      if (items[it.k] != null) { total += items[it.k]; any = true; }
+    });
+    total = any ? total : null;
+    kpi("#k-kids-visit", items.kidsmap_visit, "세션");
+    kpi("#k-kids-age", total, "회");
+    kpi("#k-kids-detail", items.kidsmap_detail, "회");
+    kpi("#k-kids-blog", items.kidsmap_blog, "회");
+    $("#k-kids-naver").textContent = items.kidsmap_naver == null ? "–" : Number(items.kidsmap_naver).toLocaleString("ko-KR");
+    $("#bars-kids-age").innerHTML = distHtml(items, KIDS_AGE, "coral", total, "");
+  }
+
   function kpi(sel, v, unit) {
     $(sel).innerHTML = (v == null ? "–" : Number(v).toLocaleString("ko-KR")) + "<small>" + unit + "</small>";
   }
@@ -670,6 +731,7 @@
     $("#bars-region").innerHTML = regionsHtml(items);
     renderGrowth(items);
     renderEdu(items);
+    renderKids(items);
   }
 
   function stamp(ts) {

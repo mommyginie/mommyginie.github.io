@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>서울 영유아 체험지도 · 마미지니</title>
+<meta name="description" content="서울특별시교육청 『서울 영유아 체험지도』 101곳을 지도에서 한눈에. 7가지 주제 색깔별 별 핀, 자치구별 확대, 마미지니가 다녀온 15곳 후기까지.">
+<meta name="theme-color" content="#FAF7F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서울 영유아 체험지도 · 마미지니">
+<meta property="og:description" content="아이랑 서울 어디 갈까. 서울교육청 체험지도 101곳을 주제 색깔별 별로 보고, 우리 구만 확대해서 보세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+  :root{
+    --cream:#FAF7F2;
+    --cream-2:#F3EDE4;
+    --ink:#2B2927;
+    --sub:#7A7168;
+    --line:#EDE4D8;
+    --rose:#E86F88;
+    --rose-deep:#D2546F;
+    --rose-soft:#FDECF0;
+    --white:#fff;
+    --shadow:0 8px 24px rgba(74,58,44,.08);
+    --shadow-lg:0 18px 44px rgba(74,58,44,.16);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;letter-spacing:-.01em;
+  }
+  body.locked{overflow:hidden}
+  h1,h2,h3,p,ul,dl,dd{margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px 60px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* ── 헤더 ── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 4px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+  .brand .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:15px}
+  .brand small{display:block;font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.2}
+  .hero{padding:14px 2px 4px;max-width:660px}
+  .hero h1{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
+  .hero h1 .st{color:var(--rose)}
+  .hero .src{margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:600;line-height:1.55}
+  .hero .src b{color:var(--ink);font-weight:700}
+  .statline{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .statline span{
+    font-size:11.5px;font-weight:700;color:#6E655C;background:#fff;border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;
+  }
+  .statline span b{color:var(--ink);font-weight:800}
+  .statline span.pink{background:var(--rose-soft);border-color:#F7D5DE;color:var(--rose-deep)}
+  .statline span.pink b{color:var(--rose-deep)}
+
+  /* ── 연령대 (익명) ── */
+  .age{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px}
+  .age-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .age-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .age-head span{font-size:10.5px;font-weight:700;color:#A79D93}
+  .age-chips{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .age-chips button{
+    flex:1 1 auto;min-width:72px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);
+    background:#FCFAF7;font-size:12.5px;font-weight:700;color:#6E655C;text-align:center;
+  }
+  .age-chips button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+  .age-note{margin-top:8px;font-size:10.8px;color:#A79D93;font-weight:600;line-height:1.5}
+
+  /* ── 필터 ── */
+  .filters{margin-top:14px}
+  .search{
+    display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);
+    border-radius:14px;padding:11px 13px;
+  }
+  .search:focus-within{border-color:#E7C3CC;box-shadow:0 0 0 3px rgba(232,111,136,.10)}
+  .search span{font-size:14px;opacity:.6}
+  .search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14.5px;font-weight:600;color:var(--ink)}
+  .search input::placeholder{color:#B6ACA2;font-weight:600}
+  .search button{font-size:15px;color:#B6ACA2;padding:2px 4px}
+
+  .chipline{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chipline::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    padding:7px 11px;border-radius:999px;background:#fff;border:1.5px solid var(--line);
+    font-size:12.5px;font-weight:700;color:#6E655C;
+  }
+  .chip .star{color:var(--c,#2B2927);font-size:12px;line-height:1}
+  .chip i{font-style:normal;font-size:11px;font-weight:700;color:#A79D93}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip[aria-pressed="true"] i{color:rgba(255,255,255,.7)}
+  .chip[aria-pressed="true"] .star{color:var(--c,#fff)}
+  .chip.gu[aria-pressed="true"]{background:var(--rose);border-color:var(--rose)}
+
+  .filerow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 2px}
+  .filerow b{font-size:12.5px;font-weight:800;color:#6E655C;letter-spacing:.01em}
+  .filerow .mini{font-size:11.5px;font-weight:700;color:var(--rose-deep);background:var(--rose-soft);border-radius:999px;padding:4px 9px}
+  .toggle{
+    display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 13px;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;font-size:13px;font-weight:700;color:#6E655C;
+  }
+  .toggle .tb{flex:1;text-align:left}
+  .toggle .box{width:19px;height:19px;border-radius:6px;border:1.5px solid #DCD2C6;background:#FCFAF7;display:grid;place-items:center;font-size:12px;color:#fff}
+  .toggle[aria-pressed="true"]{border-color:#F1BFCC;background:var(--rose-soft);color:var(--rose-deep)}
+  .toggle[aria-pressed="true"] .box{background:var(--rose);border-color:var(--rose)}
+  .toggle i{font-style:normal;font-size:11px;font-weight:800;background:#fff;border-radius:999px;padding:2px 7px;color:var(--rose-deep)}
+
+  /* ── 지도 + 리스트 ── */
+  .layout{margin-top:14px;display:grid;gap:16px}
+  .mapcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  #map{height:52vh;min-height:320px;width:100%;background:#EFEAE2;z-index:0}
+  .mapbar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:7px;justify-content:space-between;pointer-events:none;z-index:500}
+  .mapbar .pill{
+    pointer-events:auto;font-size:11.5px;font-weight:700;color:#5E564E;background:rgba(255,255,255,.95);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(74,58,44,.10);
+    display:inline-flex;align-items:center;gap:5px;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  }
+  .mapbar .pill.btn{color:var(--rose-deep);border-color:#F3CBD5;background:#fff}
+  .mapbar .pill.btn:active{transform:scale(.97)}
+  .maphint{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:500;
+    font-size:11.5px;font-weight:700;color:#5E564E;background:rgba(255,255,255,.94);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;box-shadow:0 2px 8px rgba(74,58,44,.10);
+    transition:opacity .3s ease;
+  }
+  .maphint.off{opacity:0}
+
+  .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 10px}
+  .listhead b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .listhead b i{font-style:normal;color:var(--rose-deep);font-weight:800}
+  .listhead select{
+    font-size:11.5px;font-weight:700;color:#6E655C;background:#fff;border:1px solid var(--line);
+    border-radius:9px;padding:6px 8px;
+  }
+  .list{display:grid;gap:8px}
+  .pcard{
+    display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+    border-left:4px solid var(--c,#2B2927);border-radius:13px;padding:11px 13px;
+    transition:box-shadow .16s ease, transform .16s ease;
+  }
+  .pcard:active{transform:scale(.99)}
+  .pcard.on{box-shadow:0 0 0 2px var(--rose) inset, var(--shadow)}
+  .ptop{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .pbadge{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+    color:#fff;background:var(--c,#2B2927);border-radius:999px;padding:3px 8px;
+  }
+  .pbadge .star{font-size:9.5px;line-height:1}
+  .pblog{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--rose-deep);background:var(--rose-soft);border:1px solid #F8D3DC;border-radius:999px;padding:2px 7px}
+  .pgu{font-size:11px;font-weight:700;color:#A79D93}
+  .pname{display:block;margin-top:5px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .ptag{display:block;margin-top:2px;font-size:12px;color:var(--sub);font-weight:600;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .empty{padding:26px 10px;text-align:center;font-size:13px;font-weight:600;color:#A79D93;line-height:1.7}
+
+  /* ── 지도 마커 ── */
+  .pin{background:none;border:0}
+  .pin svg{display:block;overflow:visible;transform-origin:50% 50%;transition:transform .18s ease;filter:drop-shadow(0 1.5px 2px rgba(43,41,39,.32))}
+  .z-far .pin svg{transform:scale(.6)}
+  .pin.on svg{transform:scale(1.18)}
+  .z-far .pin.on svg{transform:scale(.9)}
+  .pin.on{z-index:1000 !important}
+  .gu-label{background:none;border:0}
+  .gu-label .gl{
+    transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
+    font-size:10.5px;font-weight:800;color:#5E564E;background:rgba(255,255,255,.78);
+    border-radius:999px;padding:1px 6px;letter-spacing:-.02em;pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .gu-label .gl i{font-style:normal;font-weight:800;color:#A79D93;font-size:9.5px}
+  .gu-label.on .gl{background:var(--rose);color:#fff}
+  .gu-label.on .gl i{color:rgba(255,255,255,.85)}
+  .gu-label.zero .gl{opacity:.45}
+  .z-far .gu-label .gl{font-size:10px}
+
+  /* ── 상세 바텀시트 ── */
+  .backdrop{position:fixed;inset:0;background:rgba(43,41,39,.42);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s ease}
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:950;background:#fff;
+    border-radius:22px 22px 0 0;box-shadow:var(--shadow-lg);
+    max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.32,.72,.32,1);
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet-grab{padding:9px 0 3px;display:grid;place-items:center;flex:0 0 auto}
+  .sheet-grab span{width:38px;height:4px;border-radius:99px;background:#E4DACD}
+  .sheet-x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#F5EFE8;color:#6E655C;font-size:14px;display:grid;place-items:center}
+  .sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:2px 18px 26px;-webkit-overflow-scrolling:touch}
+  @media(min-width:760px){
+    .sheet{left:50%;right:auto;transform:translate(-50%,102%);bottom:0;width:560px;border-radius:22px 22px 0 0}
+    .sheet.on{transform:translate(-50%,0)}
+  }
+  .sh-head{padding-top:4px}
+  .sh-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .sh-gu{font-size:11.5px;font-weight:800;color:#8E857B;background:#F6F1EA;border-radius:999px;padding:3px 9px}
+  .sh-head h2{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.32;margin-top:8px}
+  .sh-tag{margin-top:6px;font-size:13.5px;font-weight:700;color:var(--rose-deep);line-height:1.55}
+  .sh-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  .act{
+    display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#5E564E;
+    background:#F8F4EE;border:1px solid var(--line);border-radius:11px;padding:9px 12px;
+  }
+  .act.naver{background:#E9F5EC;border-color:#D2E9D8;color:#2F7C4F}
+  .act:active{transform:scale(.98)}
+  .sh-sec{margin-top:18px;padding-top:16px;border-top:1px solid #F1EAE0}
+  .sh-sec h3{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .sh-sec h3 .em{color:var(--rose-deep)}
+  .kv{margin-top:10px;display:grid;gap:9px}
+  .kv .row{display:grid;grid-template-columns:66px 1fr;gap:9px;align-items:start}
+  .kv .k{font-size:11.5px;font-weight:800;color:#A79D93;padding-top:2px}
+  .kv .v{font-size:13px;font-weight:600;color:#4A443E;line-height:1.62;word-break:keep-all}
+  .kv .v.tel a{color:var(--rose-deep);font-weight:800}
+  .desc{margin-top:9px;font-size:13px;font-weight:500;color:#544D46;line-height:1.78;word-break:keep-all}
+  .nuri{margin-top:11px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .nuri .lab{font-size:10.5px;font-weight:800;color:#A79D93}
+  .nuri .nc{font-size:11px;font-weight:700;color:#5E7A63;background:#EFF6F0;border:1px solid #DEEDE1;border-radius:999px;padding:3px 8px}
+  .ptit{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .ptit .pc{font-size:11.5px;font-weight:800;color:#4A443E;background:#F8F4EE;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  details.raw{margin-top:10px;background:#FCFAF7;border:1px solid #F0E8DC;border-radius:12px;padding:10px 12px}
+  details.raw summary{font-size:12px;font-weight:800;color:#6E655C;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  details.raw summary::-webkit-details-marker{display:none}
+  details.raw summary::after{content:"＋";font-size:13px;color:#B6ACA2}
+  details.raw[open] summary::after{content:"－"}
+  details.raw pre{
+    margin:10px 0 0;white-space:pre-wrap;word-break:keep-all;font-family:inherit;
+    font-size:12.2px;font-weight:500;color:#544D46;line-height:1.72;
+  }
+  .posts{margin-top:10px;display:grid;gap:6px}
+  .post{display:flex;align-items:baseline;gap:8px;background:#FDF8F5;border:1px solid #F6E7E1;border-radius:11px;padding:9px 11px}
+  .post b{font-size:12.5px;font-weight:800;color:#4A443E;line-height:1.45;flex:1;word-break:keep-all}
+  .post span{font-size:10.5px;font-weight:700;color:#B6ACA2;white-space:nowrap}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;
+    background:var(--rose);color:#fff;border-radius:13px;padding:13px;font-size:14px;font-weight:800;
+    box-shadow:0 6px 16px rgba(232,111,136,.28);
+  }
+  .cta:active{transform:scale(.99)}
+  .sh-foot{margin-top:18px;font-size:11px;font-weight:600;color:#B0A69C;line-height:1.6}
+
+  /* ── 푸터 ── */
+  footer.site{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:#9C9187;line-height:1.85;font-weight:600}
+  footer.site b{color:#6E655C;font-weight:800}
+  footer.site a{color:#8E857B;text-decoration:underline;text-underline-offset:2px}
+  footer.site .fl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  footer.site .fl a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:700;color:#6E655C}
+
+  /* ── 지니 전용 통계 ── */
+  .statbtn{
+    position:fixed;right:12px;bottom:12px;z-index:700;display:none;align-items:center;gap:6px;
+    background:var(--ink);color:#fff;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:800;
+    box-shadow:var(--shadow-lg);
+  }
+  .statbtn.on{display:inline-flex}
+  .statmodal{position:fixed;inset:0;z-index:980;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(43,41,39,.45)}
+  .statmodal.on{display:flex}
+  .statbox{background:#fff;border-radius:20px;width:100%;max-width:430px;max-height:86vh;overflow:auto;box-shadow:var(--shadow-lg)}
+  .statbox header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 10px;border-bottom:1px solid #F1EAE0;position:sticky;top:0;background:#fff}
+  .statbox header b{font-size:14px;font-weight:800}
+  .statbox header button{width:28px;height:28px;border-radius:50%;background:#F5EFE8;color:#6E655C;font-size:13px;display:grid;place-items:center}
+  .statbox .sb{padding:14px 16px 16px}
+  .statbox .sb .kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .statbox .sb .kpi{background:#FCF9F5;border:1px solid #F1EAE0;border-radius:12px;padding:10px 11px}
+  .statbox .sb .kpi .lab{font-size:10.5px;font-weight:800;color:#A79D93}
+  .statbox .sb .kpi .num{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+  .statbox .sb .kpi .num small{font-size:10.5px;font-weight:700;color:#B6ACA2;margin-left:2px}
+  .statbox .sb h4{font-size:12px;font-weight:800;color:#6E655C;margin:16px 0 8px}
+  .statbar{display:grid;grid-template-columns:62px 1fr 46px;gap:8px;align-items:center;margin-bottom:6px}
+  .statbar .l{font-size:11px;font-weight:700;color:#6E655C}
+  .statbar .t{height:7px;border-radius:99px;background:#F3ECE3;overflow:hidden}
+  .statbar .t i{display:block;height:100%;background:var(--rose);border-radius:99px}
+  .statbar .v{font-size:11px;font-weight:800;color:#8E857B;text-align:right}
+  .statbox footer{padding:10px 16px 14px;font-size:10.5px;color:#B0A69C;font-weight:600;line-height:1.6;border-top:1px solid #F6F0E7}
+  .statbox footer a{color:var(--rose-deep);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+  @media(min-width:720px){
+    .hero h1{font-size:31px}
+    #map{height:56vh}
+    .list{grid-template-columns:1fr 1fr}
+  }
+  @media(min-width:980px){
+    .wrap{padding:0 26px 70px}
+    .layout{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:22px}
+    .mapcol{position:sticky;top:16px}
+    #map{height:min(72vh,680px)}
+    .list{grid-template-columns:1fr}
+    .hero{padding-top:18px}
+    .age{max-width:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="/">
+      <span class="mark">🧸</span>
+      <span>마미지니<small>육아 도구함</small></span>
+    </a>
+    <a class="brand" href="https://blog.naver.com/0129jk" target="_blank" rel="noopener" style="font-size:11.5px;color:#8E857B;font-weight:700">블로그 ↗</a>
+  </div>
+
+  <header class="hero">
+    <h1><span class="st">★</span> 서울 영유아 체험지도</h1>
+    <p class="src"><b>서울특별시교육청 『서울 영유아 체험지도』</b> 기반 · 마미지니 큐레이션<br>
+      지도에서 <b>구를 누르면</b> 그 구만 확대되고, 주제 색깔별 <b>별</b>로 기관이 뜹니다.</p>
+    <div class="statline">
+      <span><b>101</b>곳</span>
+      <span><b>24</b>개 구</span>
+      <span><b>7</b>가지 주제색</span>
+      <span class="pink"><b>15</b>곳 마미지니 후기</span>
+    </div>
+  </header>
+
+  <section class="age" aria-labelledby="ageQ">
+    <div class="age-head">
+      <b id="ageQ">우리 아이 연령대는?</b>
+      <span>익명 · 누르기만</span>
+    </div>
+    <div class="age-chips" id="ageChips" role="group" aria-label="아이 연령대">
+      <button type="button" data-age="0_2" aria-pressed="false">0~2세</button>
+      <button type="button" data-age="3_4" aria-pressed="false">3~4세</button>
+      <button type="button" data-age="5_7" aria-pressed="false">5~7세</button>
+      <button type="button" data-age="elem" aria-pressed="false">초등</button>
+    </div>
+    <p class="age-note" id="ageNote">고른 연령대는 <b>숫자로만</b> 익명 집계되고 이 브라우저에만 기억돼요. 이름·연락처는 보내지 않습니다.</p>
+  </section>
+
+  <section class="filters" aria-label="필터">
+    <label class="search">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="기관명 · 프로그램 · 주소로 찾기" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="qClear" hidden aria-label="검색어 지우기">✕</button>
+    </label>
+
+    <div class="chipline" id="catChips" role="group" aria-label="주제 색"></div>
+
+    <div class="filerow">
+      <b>자치구</b>
+      <button type="button" class="mini" id="guReset" hidden>전체 구</button>
+    </div>
+    <div class="chipline" id="guChips" role="group" aria-label="자치구"></div>
+
+    <button type="button" class="toggle" id="blogToggle" aria-pressed="false">
+      <span class="box" aria-hidden="true">✓</span>
+      <span class="tb">📝 마미지니 후기 있는 곳만</span>
+      <i>15</i>
+    </button>
+  </section>
+
+  <div class="layout">
+    <div class="mapcol">
+      <div class="mapcard">
+        <div id="map" aria-label="서울 영유아 체험기관 지도"></div>
+        <div class="mapbar">
+          <span class="pill" id="mapPill">서울 25개 구</span>
+          <button type="button" class="pill btn" id="homeBtn">↺ 서울 전체 보기</button>
+        </div>
+        <div class="maphint" id="maphint">구를 눌러 확대 · 별을 눌러 자세히</div>
+      </div>
+    </div>
+
+    <div class="listcol">
+      <div class="listhead">
+        <b id="listTitle">전체 101곳</b>
+        <select id="sortSel" aria-label="정렬">
+          <option value="book">책 순서</option>
+          <option value="name">이름순</option>
+          <option value="blog">후기 먼저</option>
+          <option value="gu">구별</option>
+        </select>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="empty" id="empty" hidden></p>
+    </div>
+  </div>
+
+  <footer class="site">
+    <b>자료 출처</b> · 서울특별시교육청 『서울 영유아 체험지도』(발간등록번호 서울교육 2026-148) 수록 101곳(7개 주제 100곳 + 직속기관 1곳).
+    자치구 경계는 통계청 SGIS 기준 공개 데이터, 지도 타일은 Esri World Street Map · © OpenStreetMap contributors.<br>
+    운영일시·이용요금·예약 방식은 바뀔 수 있어요. 방문 전에 기관 홈페이지나 전화로 한 번 더 확인해 주세요.<br>
+    방문 수와 연령대 선택 횟수만 익명으로 집계합니다(이름·검색어·위치 저장 없음).
+    <div class="fl">
+      <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://blog.naver.com/0129jk" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="/">마미지니 도구함</a>
+    </div>
+    <div style="margin-top:10px">김진아 · 마미지니 © 2026</div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" aria-hidden="true">
+  <div class="sheet-grab"><span></span></div>
+  <button type="button" class="sheet-x" id="sheetX" aria-label="닫기">✕</button>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<button type="button" class="statbtn" id="statBtn">📊 방문 통계</button>
+<div class="statmodal" id="statModal">
+  <div class="statbox" role="dialog" aria-modal="true" aria-labelledby="statTitle">
+    <header>
+      <b id="statTitle">지니 전용 · 체험지도 통계</b>
+      <button type="button" id="statX" aria-label="닫기">✕</button>
+    </header>
+    <div class="sb" id="statBody"><p style="font-size:12px;color:#A79D93;font-weight:600">불러오는 중…</p></div>
+    <footer>익명 카운터(abacus.jasoncameron.dev) · 방문자를 구분하지 않고 횟수만 셉니다. · <a href="/stats/">전체 통계</a></footer>
+  </div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="places.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var PLACES = (window.KIDSMAP_PLACES || []).slice();
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+
+  /* ── 익명 통계 ─────────────────────────────────────────────
+     방문 수 · 연령대 선택 · 상세 열람 · 후기 클릭 횟수만 셉니다.
+     이름·검색어·위치 같은 개인정보는 보내지 않고, 전송이 실패해도 화면은 그대로예요. */
+  var STAT = (function () {
+    var BASE = "https://abacus.jasoncameron.dev/hit/mommyginie.github.io/";
+    var API = "https://abacus.jasoncameron.dev/get/mommyginie.github.io/";
+    var sent = {};
+    try { sent = JSON.parse(sessionStorage.getItem("mg_kidsmap_sent") || "{}") || {}; } catch (e) { sent = {}; }
+    function allowed() {
+      try { return localStorage.getItem("mg_stat_optout") !== "1"; } catch (e) { return true; }
+    }
+    function hit(key) {
+      if (!key || sent[key] || !allowed()) return;
+      sent[key] = 1;
+      try { sessionStorage.setItem("mg_kidsmap_sent", JSON.stringify(sent)); } catch (e) {}
+      try {
+        fetch(BASE + encodeURIComponent(key) + "?t=" + Date.now(), {
+          method: "GET", mode: "cors", credentials: "omit",
+          cache: "no-store", referrerPolicy: "no-referrer", keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    function get(key) {
+      return fetch(API + encodeURIComponent(key) + "?t=" + Date.now(), {
+        cache: "no-store", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer"
+      }).then(function (r) {
+        if (!r.ok) return 0;
+        return r.json().then(function (j) { return Number(j && j.value) || 0; });
+      }).catch(function () { return null; });
+    }
+    return { hit: hit, get: get };
+  })();
+
+  STAT.hit("kidsmap_visit");
+
+  /* ── 상태 ─────────────────────────────────────────────── */
+  var state = { cat: "all", gu: "all", blog: false, q: "", sort: "book", sel: null };
+  var CAT_ORDER = ["과학", "역사·전통", "문화·예술", "자연·환경", "안전", "사회·직업", "놀이·체험", "직속기관"];
+  var CATS = CAT_ORDER.map(function (name) {
+    var sample = null;
+    for (var i = 0; i < PLACES.length; i++) { if (PLACES[i].color_category === name) { sample = PLACES[i]; break; } }
+    return {
+      k: name, label: name,
+      hex: (sample && sample.color_hex) || (name === "직속기관" ? "#333333" : "#2B2927"),
+      n: PLACES.filter(function (p) { return p.color_category === name; }).length
+    };
+  }).filter(function (c) { return c.n > 0; });
+
+  var GU_ORDER = ["종로구","중구","용산구","성동구","광진구","동대문구","중랑구","성북구","강북구","도봉구","노원구","은평구","서대문구","마포구","양천구","강서구","구로구","금천구","영등포구","동작구","관악구","서초구","강남구","송파구","강동구"];
+  var GU_COUNT = {};
+  PLACES.forEach(function (p) { GU_COUNT[p.gu] = (GU_COUNT[p.gu] || 0) + 1; });
+  var GU_ALL = GU_ORDER.slice();
+  PLACES.forEach(function (p) { if (GU_ALL.indexOf(p.gu) < 0) GU_ALL.push(p.gu); });
+
+  var BLOG_N = PLACES.filter(function (p) { return p.blog_posts && p.blog_posts.length; }).length;
+
+  function hasBlog(p) { return !!(p.blog_posts && p.blog_posts.length); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/\s+/g, ""); }
+
+  function matches(p) {
+    if (state.cat !== "all" && p.color_category !== state.cat) return false;
+    if (state.gu !== "all" && p.gu !== state.gu) return false;
+    if (state.blog && !hasBlog(p)) return false;
+    if (state.q) {
+      var q = norm(state.q);
+      var hay = norm([p.name, p.gu, p.address, p.tagline, p.color_category,
+        (p.program_titles || []).join(" "), p.program_desc].join(" "));
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function sorted(list) {
+    var out = list.slice();
+    if (state.sort === "name") out.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+    else if (state.sort === "blog") out.sort(function (a, b) {
+      var d = (hasBlog(b) ? 1 : 0) - (hasBlog(a) ? 1 : 0);
+      return d !== 0 ? d : 0;
+    });
+    else if (state.sort === "gu") out.sort(function (a, b) {
+      var d = GU_ALL.indexOf(a.gu) - GU_ALL.indexOf(b.gu);
+      return d !== 0 ? d : a.name.localeCompare(b.name, "ko");
+    });
+    return out;
+  }
+
+  /* ── 지도 ─────────────────────────────────────────────── */
+  var map = L.map("map", {
+    zoomControl: false, scrollWheelZoom: true, minZoom: 10, maxZoom: 18,
+    zoomSnap: 0.5, attributionControl: true
+  }).setView([37.5665, 126.978], 11);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, minZoom: 9,
+    attribution: "지도 © Esri · © OpenStreetMap contributors"
+  }).addTo(map);
+
+  var CITY_BOUNDS = L.latLngBounds([37.42, 126.74], [37.72, 127.20]);
+  var guLayer = null, guShapes = {}, guLabels = {}, guBoundsObj = {};
+  var markers = {}, markerLayer = L.layerGroup().addTo(map);
+  var STAR_D = (function () {
+    var cx = 16, cy = 16, outer = 12.2, inner = 5.2, pts = 5, d = "";
+    for (var i = 0; i < pts * 2; i++) {
+      var r = i % 2 ? inner : outer;
+      var a = -Math.PI / 2 + i * Math.PI / pts;
+      d += (i ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2);
+    }
+    return d + "Z";
+  })();
+
+  function pinHTML(p) {
+    var blog = hasBlog(p);
+    var ring = blog
+      ? '<circle cx="16" cy="16" r="14.4" fill="none" stroke="#E86F88" stroke-width="1.9"/>' +
+        '<circle cx="26.4" cy="5.6" r="4.1" fill="#E86F88" stroke="#fff" stroke-width="1.5"/>'
+      : "";
+    return '<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">' +
+      ring + '<path d="' + STAR_D + '" fill="' + p.color_hex + '" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  }
+
+  function markerFor(p) {
+    var m = L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: "pin", html: pinHTML(p), iconSize: [32, 32], iconAnchor: [16, 16] }),
+      riseOnHover: true, keyboard: false, title: p.name, alt: p.name
+    });
+    m.on("click", function () { openPlace(p, true); });
+    return m;
+  }
+
+  function renderMarkers(list) {
+    markerLayer.clearLayers();
+    markers = {};
+    list.forEach(function (p) {
+      var m = markerFor(p);
+      markers[p.id] = m;
+      markerLayer.addLayer(m);
+    });
+    if (state.sel && markers[state.sel]) {
+      var el = markers[state.sel].getElement();
+      if (el) el.classList.add("on");
+    }
+    map.getContainer().classList.toggle("z-far", map.getZoom() < 12);
+  }
+
+  function highlight(id) {
+    Object.keys(markers).forEach(function (k) {
+      var el = markers[k].getElement();
+      if (el) el.classList.toggle("on", k === id);
+    });
+  }
+
+  /* ── 자치구 경계 ───────────────────────────────────────── */
+  function shapeStyle(name) {
+    var on = state.gu === name;
+    return {
+      color: on ? "#D2546F" : "#C9BCAE",
+      weight: on ? 2.4 : 1.1,
+      opacity: on ? 0.95 : 0.8,
+      fillColor: on ? "#E86F88" : "#FFFFFF",
+      fillOpacity: on ? 0.10 : 0.03,
+      dashArray: null
+    };
+  }
+
+  function paintShapes() {
+    Object.keys(guShapes).forEach(function (name) {
+      guShapes[name].setStyle(shapeStyle(name));
+      var lab = guLabels[name];
+      if (lab && lab.getElement()) {
+        var el = lab.getElement().firstChild;
+        if (el) el.classList.toggle("on", state.gu === name);
+      }
+    });
+  }
+
+  fetch("seoul-gu.json", { cache: "force-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (geo) {
+      guLayer = L.geoJSON(geo, {
+        style: function (f) { return shapeStyle(f.properties.name); },
+        onEachFeature: function (f, layer) {
+          var name = f.properties.name;
+          guShapes[name] = layer;
+          guBoundsObj[name] = L.latLngBounds([f.properties.bounds[0], f.properties.bounds[1]], [f.properties.bounds[2], f.properties.bounds[3]]);
+          var n = GU_COUNT[name] || 0;
+          var label = L.marker([f.properties.label_lat, f.properties.label_lng], {
+            icon: L.divIcon({
+              className: "gu-label" + (n ? "" : " zero"),
+              html: '<span class="gl">' + esc(name) + "<i>" + n + "</i></span>",
+              iconSize: [1, 1], iconAnchor: [0, 0]
+            }),
+            interactive: false, keyboard: false
+          }).addTo(map);
+          guLabels[name] = label;
+          layer.on("click", function (e) {
+            L.DomEvent.stopPropagation(e);
+            selectGu(state.gu === name ? "all" : name, true);
+          });
+          layer.on("mouseover", function () {
+            if (state.gu !== name) layer.setStyle({ color: "#E86F88", weight: 1.8, fillOpacity: 0.07 });
+            layer.getElement() && (layer.getElement().style.cursor = "pointer");
+          });
+          layer.on("mouseout", function () { layer.setStyle(shapeStyle(name)); });
+          layer.bindTooltip(name + (n ? " · " + n + "곳" : " · 수록 없음"), { sticky: true, direction: "top", className: "gu-tip" });
+        }
+      }).addTo(map);
+      map.fitBounds(CITY_BOUNDS, { padding: [10, 10] });
+      paintShapes();
+    })
+    .catch(function () {
+      map.fitBounds(CITY_BOUNDS, { padding: [10, 10] });
+    });
+
+  map.on("zoomend", function () {
+    map.getContainer().classList.toggle("z-far", map.getZoom() < 12);
+  });
+
+  var hintTimer = setTimeout(function () { $("#maphint").classList.add("off"); }, 7000);
+  map.on("dragstart zoomstart", function () { $("#maphint").classList.add("off"); clearTimeout(hintTimer); });
+
+  function selectGu(name, zoom) {
+    state.gu = name;
+    syncChips();
+    apply({ zoom: zoom });
+  }
+
+  /* ── 칩 그리기 ─────────────────────────────────────────── */
+  function syncChips() {
+    $$("#catChips .chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === state.cat));
+    });
+    $$("#guChips .chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-gu") === state.gu));
+    });
+    $("#guReset").hidden = state.gu === "all";
+    $("#blogToggle").setAttribute("aria-pressed", String(state.blog));
+    paintShapes();
+  }
+
+  function buildChips() {
+    var catHtml = '<button type="button" class="chip" data-cat="all" aria-pressed="true" style="--c:#2B2927">' +
+      '<span class="star" aria-hidden="true">★</span>전체<i>' + PLACES.length + "</i></button>";
+    CATS.forEach(function (c) {
+      catHtml += '<button type="button" class="chip" data-cat="' + esc(c.k) + '" aria-pressed="false" style="--c:' + c.hex + '">' +
+        '<span class="star" aria-hidden="true">★</span>' + esc(c.label) + "<i>" + c.n + "</i></button>";
+    });
+    $("#catChips").innerHTML = catHtml;
+
+    var guHtml = '<button type="button" class="chip gu" data-gu="all" aria-pressed="true">전체<i>' + PLACES.length + "</i></button>";
+    GU_ALL.forEach(function (g) {
+      var n = GU_COUNT[g] || 0;
+      guHtml += '<button type="button" class="chip gu" data-gu="' + esc(g) + '" aria-pressed="false"' + (n ? "" : ' style="opacity:.62"') + ">" + esc(g) + "<i>" + n + "</i></button>";
+    });
+    $("#guChips").innerHTML = guHtml;
+  }
+
+  $("#catChips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var k = b.getAttribute("data-cat");
+    state.cat = (state.cat === k || k === "all") ? "all" : k;
+    syncChips();
+    apply({ fit: true });
+  });
+  $("#guChips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var g = b.getAttribute("data-gu");
+    selectGu(state.gu === g ? "all" : g, true);
+  });
+  $("#guReset").addEventListener("click", function () { selectGu("all", true); });
+  $("#blogToggle").addEventListener("click", function () {
+    state.blog = !state.blog;
+    syncChips();
+    apply({ fit: true });
+  });
+  $("#sortSel").addEventListener("change", function () {
+    state.sort = this.value;
+    renderList();
+  });
+
+  var qTimer = null;
+  $("#q").addEventListener("input", function () {
+    var v = this.value;
+    $("#qClear").hidden = !v;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () {
+      state.q = v;
+      apply({ fit: !!v });
+    }, 160);
+  });
+  $("#qClear").addEventListener("click", function () {
+    $("#q").value = ""; state.q = ""; $("#qClear").hidden = true; apply({ fit: false }); $("#q").focus();
+  });
+
+  /* ── 리스트 ───────────────────────────────────────────── */
+  function cardHTML(p) {
+    return '<button type="button" class="pcard' + (state.sel === p.id ? " on" : "") + '" data-id="' + p.id + '" style="--c:' + p.color_hex + '">' +
+      '<span class="ptop">' +
+        '<span class="pbadge" style="--c:' + p.color_hex + ';background:' + p.color_hex + '"><span class="star" aria-hidden="true">★</span>' + esc(p.color_category) + "</span>" +
+        (hasBlog(p) ? '<span class="pblog">📝 마미지니 후기</span>' : "") +
+        '<span class="pgu">' + esc(p.gu) + "</span>" +
+      "</span>" +
+      '<span class="pname">' + esc(p.name) + "</span>" +
+      '<span class="ptag">' + esc(p.tagline) + "</span>" +
+      "</button>";
+  }
+
+  var currentList = [];
+  function renderList() {
+    currentList = sorted(PLACES.filter(matches));
+    $("#list").innerHTML = currentList.map(cardHTML).join("");
+    var title;
+    if (state.gu !== "all") title = esc(state.gu) + " <i>" + currentList.length + "</i>곳";
+    else if (state.cat !== "all") title = esc(state.cat) + " <i>" + currentList.length + "</i>곳";
+    else title = "전체 <i>" + currentList.length + "</i>곳";
+    $("#listTitle").innerHTML = title;
+    var empty = $("#empty");
+    if (!currentList.length) {
+      empty.hidden = false;
+      empty.innerHTML = (GU_COUNT[state.gu] === 0)
+        ? "<b>" + esc(state.gu) + "</b>는 이 책에 수록된 기관이 없어요.<br>옆 구를 눌러 보세요."
+        : "조건에 맞는 기관이 없어요.<br>검색어나 필터를 풀어 보세요.";
+    } else {
+      empty.hidden = true;
+    }
+  }
+
+  $("#list").addEventListener("click", function (e) {
+    var b = e.target.closest(".pcard"); if (!b) return;
+    var p = byId(b.getAttribute("data-id"));
+    if (p) openPlace(p, false);
+  });
+
+  function byId(id) {
+    for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
+    return null;
+  }
+
+  /* ── 필터 적용 ─────────────────────────────────────────── */
+  function apply(opts) {
+    opts = opts || {};
+    var list = PLACES.filter(matches);
+    renderList();
+    renderMarkers(list);
+
+    var pill = $("#mapPill");
+    if (state.gu !== "all") pill.textContent = state.gu + " · " + list.length + "곳";
+    else if (state.cat !== "all") pill.textContent = state.cat + " · " + list.length + "곳";
+    else if (state.blog) pill.textContent = "후기 있는 " + list.length + "곳";
+    else if (state.q) pill.textContent = list.length + "곳 찾음";
+    else pill.textContent = "서울 25개 구";
+
+    if (opts.zoom === true) {
+      if (state.gu !== "all" && guBoundsObj[state.gu]) {
+        map.fitBounds(guBoundsObj[state.gu], { padding: [16, 16], maxZoom: 14, animate: true, duration: 0.6 });
+      } else {
+        map.fitBounds(CITY_BOUNDS, { padding: [10, 10], animate: true, duration: 0.6 });
+      }
+    } else if (opts.fit === true) {
+      if (state.gu === "all" && state.cat === "all" && !state.blog && !state.q) {
+        map.fitBounds(CITY_BOUNDS, { padding: [10, 10], animate: true, duration: 0.5 });
+      } else if (list.length === 1) {
+        map.setView([list[0].lat, list[0].lng], 14, { animate: true });
+      } else if (list.length) {
+        var b = L.latLngBounds(list.map(function (p) { return [p.lat, p.lng]; }));
+        map.fitBounds(b, { padding: [40, 40], maxZoom: 14, animate: true, duration: 0.6 });
+      }
+    }
+  }
+
+  $("#homeBtn").addEventListener("click", function () {
+    state.gu = "all";
+    syncChips();
+    apply({ zoom: true });
+    $("#maphint").classList.add("off");
+  });
+
+  /* ── 상세 ─────────────────────────────────────────────── */
+  function naverURL(p) { return "https://map.naver.com/p/search/" + encodeURIComponent(p.name); }
+
+  function nuriChips(s) {
+    return String(s || "").split("|").map(function (x) { return x.replace(/\s+/g, " ").trim(); })
+      .filter(Boolean).map(function (x) { return '<span class="nc">' + esc(x) + "</span>"; }).join("");
+  }
+
+  function openPlace(p, fromMap) {
+    state.sel = p.id;
+    $$(".pcard").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-id") === p.id); });
+    highlight(p.id);
+    STAT.hit("kidsmap_detail");
+
+    var posts = (p.blog_posts || []).filter(function (x) { return x && x.url; });
+    var html = '<div class="sh-head">' +
+      '<div class="sh-badges">' +
+        '<span class="pbadge" style="background:' + p.color_hex + '"><span class="star" aria-hidden="true">★</span>' + esc(p.color_category) + "</span>" +
+        (posts.length ? '<span class="pblog">📝 마미지니 후기</span>' : "") +
+        '<span class="sh-gu">' + esc(p.gu) + "</span>" +
+      "</div>" +
+      '<h2 id="sName">' + esc(p.name) + "</h2>" +
+      '<p class="sh-tag">' + esc(p.tagline) + "</p>" +
+      "</div>" +
+      '<div class="sh-actions">' +
+        '<a class="act naver" href="' + naverURL(p) + '" target="_blank" rel="noopener" data-ev="naver">🗺️ 네이버 지도에서 보기</a>' +
+        (p.url ? '<a class="act" href="' + esc(p.url) + '" target="_blank" rel="noopener">🏠 공식 홈페이지</a>' : "") +
+        (p.phone ? '<a class="act" href="tel:' + esc(p.phone.replace(/[^0-9+\-]/g, "")) + '">☎️ ' + esc(p.phone) + "</a>" : "") +
+      "</div>" +
+      '<div class="sh-sec"><h3>기본 정보</h3><div class="kv">' +
+        '<div class="row"><span class="k">운영일시</span><span class="v">' + esc(p.hours) + "</span></div>" +
+        '<div class="row"><span class="k">이용방법</span><span class="v">' + esc(p.reservation) + "</span></div>" +
+        '<div class="row"><span class="k">이용요금</span><span class="v">' + esc(p.fee) + "</span></div>" +
+        '<div class="row"><span class="k">주소</span><span class="v">' + esc(p.address) + "</span></div>" +
+        (p.phone ? '<div class="row"><span class="k">연락처</span><span class="v tel"><a href="tel:' + esc(p.phone.replace(/[^0-9+\-]/g, "")) + '">' + esc(p.phone) + "</a></span></div>" : "") +
+      "</div></div>" +
+      '<div class="sh-sec"><h3>기관 소개</h3>' +
+        '<p class="desc">' + esc(p.program_desc) + "</p>" +
+        (p.nuri_course ? '<div class="nuri"><span class="lab">누리과정 연계</span>' + nuriChips(p.nuri_course) + "</div>" : "") +
+      "</div>";
+
+    if (p.programs_raw) {
+      var titles = (p.program_titles || []).map(function (t) { return '<span class="pc">' + esc(t) + "</span>"; }).join("");
+      html += '<div class="sh-sec"><h3>' + esc(p.programs_heading || "프로그램 소개") + "</h3>" +
+        (titles ? '<div class="ptit">' + titles + "</div>" : "") +
+        '<details class="raw"><summary>프로그램 안내 원문 보기</summary><pre>' + esc(p.programs_raw) + "</pre></details></div>";
+    }
+
+    if (posts.length) {
+      html += '<div class="sh-sec"><h3><span class="em">📝</span> 마미지니가 다녀왔어요</h3><div class="posts">' +
+        posts.map(function (x) {
+          return '<a class="post" href="' + esc(x.url) + '" target="_blank" rel="noopener" data-ev="blog">' +
+            "<b>" + esc(x.title || "후기 보기") + "</b><span>" + esc((x.date || "").slice(0, 7)) + "</span></a>";
+        }).join("") +
+        "</div>" +
+        '<a class="cta" href="' + esc(posts[0].url) + '" target="_blank" rel="noopener" data-ev="blog">📝 마미지니 후기 보러가기</a>' +
+        (p.blog_note ? '<p class="sh-foot" style="margin-top:8px">' + esc(p.blog_note) + "</p>" : "") +
+        "</div>";
+    }
+
+    html += '<p class="sh-foot">출처 · 서울특별시교육청 『서울 영유아 체험지도』 p.' + esc(p.page_no) + "<br>운영일시·요금은 바뀔 수 있으니 방문 전에 확인해 주세요.</p>";
+
+    $("#sheetBody").innerHTML = html;
+    var sheet = $("#sheet");
+    sheet.classList.add("on");
+    sheet.setAttribute("aria-hidden", "false");
+    $("#backdrop").classList.add("on");
+    document.body.classList.add("locked");
+    $("#sheetBody").scrollTop = 0;
+
+    if (!map.getBounds().pad(-0.28).contains([p.lat, p.lng])) {
+      map.panTo([p.lat, p.lng], { animate: true, duration: 0.4 });
+    }
+  }
+
+  function closeSheet() {
+    var sheet = $("#sheet");
+    sheet.classList.remove("on");
+    sheet.setAttribute("aria-hidden", "true");
+    $("#backdrop").classList.remove("on");
+    document.body.classList.remove("locked");
+  }
+  $("#sheetX").addEventListener("click", closeSheet);
+  $("#backdrop").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeSheet(); closeStats(); }
+  });
+  $("#sheetBody").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-ev]"); if (!a) return;
+    STAT.hit(a.getAttribute("data-ev") === "blog" ? "kidsmap_blog" : "kidsmap_naver");
+  });
+
+  /* ── 연령대 ───────────────────────────────────────────── */
+  var AGE_LABEL = { "0_2": "0~2세", "3_4": "3~4세", "5_7": "5~7세", "elem": "초등" };
+  var AGE_TIP = {
+    "0_2": "0~2세는 실내 위주가 편해요. 천체투영실·실내놀이터·수족관처럼 짧게 보고 나올 수 있는 곳을 먼저 보세요.",
+    "3_4": "3~4세는 직접 만지고 움직이는 체험이 잘 맞아요. 놀이·체험 주제(★ 갈색)부터 훑어보세요.",
+    "5_7": "5~7세는 예약형 프로그램이 열려요. 프로그램 안내 원문에서 이용연령을 꼭 확인하고 예약하세요.",
+    "elem": "초등은 프로그램 연령이 '초등학생'인 곳이 많아요. 검색창에 기관명을 넣어 바로 찾는 게 빨라요."
+  };
+  try {
+    var savedAge = localStorage.getItem("mg_kidsmap_age");
+    if (savedAge && AGE_LABEL[savedAge]) {
+      $$("#ageChips button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-age") === savedAge));
+      });
+      $("#ageNote").innerHTML = "<b>" + AGE_LABEL[savedAge] + "</b>로 기억하고 있어요. " + AGE_TIP[savedAge];
+    }
+  } catch (e) {}
+
+  $("#ageChips").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var k = b.getAttribute("data-age");
+    var on = b.getAttribute("aria-pressed") !== "true";
+    $$("#ageChips button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", String(on));
+    if (on) {
+      STAT.hit("kidsmap_age_" + k);
+      try { localStorage.setItem("mg_kidsmap_age", k); } catch (err) {}
+      $("#ageNote").innerHTML = "<b>" + AGE_LABEL[k] + "</b>로 기억할게요. " + AGE_TIP[k] +
+        "<br>고른 연령대는 숫자로만 익명 집계돼요.";
+    } else {
+      try { localStorage.removeItem("mg_kidsmap_age"); } catch (err) {}
+      $("#ageNote").innerHTML = "고른 연령대는 <b>숫자로만</b> 익명 집계되고 이 브라우저에만 기억돼요.";
+    }
+  });
+
+  /* ── 지니 전용 통계 (?key=0129) ────────────────────────── */
+  var PIN = "0129";
+  var UNLOCK = "mg_kidsmap_stats";
+  var STAT_KEYS = [
+    { k: "kidsmap_visit", t: "방문", u: "세션" },
+    { k: "kidsmap_detail", t: "상세 열람", u: "회" },
+    { k: "kidsmap_blog", t: "후기 클릭", u: "회" },
+    { k: "kidsmap_naver", t: "네이버 지도", u: "회" }
+  ];
+  var AGE_KEYS = [
+    { k: "kidsmap_age_0_2", t: "0~2세" },
+    { k: "kidsmap_age_3_4", t: "3~4세" },
+    { k: "kidsmap_age_5_7", t: "5~7세" },
+    { k: "kidsmap_age_elem", t: "초등" }
+  ];
+
+  function unlocked() {
+    var ok = false;
+    try { ok = sessionStorage.getItem(UNLOCK) === "1"; } catch (e) {}
+    if (!ok) {
+      var m = /[?&]key=([^&]+)/.exec(location.search || "");
+      if (m && decodeURIComponent(m[1]) === PIN) ok = true;
+    }
+    return ok;
+  }
+  function markUnlocked() {
+    try { sessionStorage.setItem(UNLOCK, "1"); } catch (e) {}
+    if (/[?&]key=/.test(location.search) && history.replaceState) {
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    }
+    $("#statBtn").classList.add("on");
+  }
+
+  function openStats() {
+    var modal = $("#statModal");
+    modal.classList.add("on");
+    var body = $("#statBody");
+    body.innerHTML = '<p style="font-size:12px;color:#A79D93;font-weight:600">불러오는 중…</p>';
+    var keys = STAT_KEYS.map(function (x) { return x.k; }).concat(AGE_KEYS.map(function (x) { return x.k; }));
+    Promise.all(keys.map(function (k) { return STAT.get(k); })).then(function (vals) {
+      var data = {};
+      keys.forEach(function (k, i) { data[k] = vals[i]; });
+      var h = '<div class="kpis">';
+      STAT_KEYS.forEach(function (x) {
+        h += '<div class="kpi"><div class="lab">' + x.t + '</div><div class="num">' +
+          (data[x.k] == null ? "–" : Number(data[x.k]).toLocaleString("ko-KR")) +
+          "<small>" + x.u + "</small></div></div>";
+      });
+      h += "</div>";
+      var total = 0, any = false;
+      AGE_KEYS.forEach(function (x) { if (data[x.k] != null) { total += data[x.k]; any = true; } });
+      var max = 0;
+      AGE_KEYS.forEach(function (x) { if ((data[x.k] || 0) > max) max = data[x.k] || 0; });
+      h += "<h4>우리 아이 연령대 · " + (any ? total.toLocaleString("ko-KR") + "회" : "아직 없음") + "</h4>";
+      AGE_KEYS.forEach(function (x) {
+        var v = data[x.k] || 0;
+        var pct = max > 0 ? (v / max) * 100 : 0;
+        var share = total > 0 ? Math.round((v / total) * 100) : 0;
+        h += '<div class="statbar"><span class="l">' + x.t + '</span><span class="t"><i style="width:' + pct.toFixed(1) + '%"></i></span><span class="v">' + (total > 0 ? share + "%" : "–") + "</span></div>";
+      });
+      h += '<p style="font-size:10.5px;color:#B0A69C;font-weight:600;line-height:1.6;margin-top:9px">이 화면은 <b>?key=0129</b>로만 열려요. 숫자는 중복·봇·광고 차단의 영향을 받아 참고용입니다.</p>';
+      body.innerHTML = h;
+    });
+  }
+  function closeStats() { $("#statModal").classList.remove("on"); }
+  $("#statBtn").addEventListener("click", openStats);
+  $("#statX").addEventListener("click", closeStats);
+  $("#statModal").addEventListener("click", function (e) { if (e.target === this) closeStats(); });
+
+  if (unlocked()) { markUnlocked(); openStats(); }
+
+  /* ── 시작 ─────────────────────────────────────────────── */
+  buildChips();
+  syncChips();
+  apply({});
+})();
+</script>
+</body>
+</html>
