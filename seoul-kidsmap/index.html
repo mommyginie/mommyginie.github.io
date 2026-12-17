@@ -455,7 +455,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261217e"></script>
+<script src="places.js?v=20261217f"></script>
 <script>
 (function () {
   "use strict";
@@ -600,7 +600,7 @@
     }).addTo(map);
   });
 
-  fetch("seoul-water.json?v=20261217e", { cache: "force-cache" })
+  fetch("seoul-water.json?v=20261217f", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (water) {
       L.geoJSON(water, {
@@ -703,7 +703,7 @@
     paintSel();
   }
 
-  fetch("seoul-gu.json?v=20261217e", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217f", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
       geoCache = geo;
@@ -1154,7 +1154,11 @@
   $("#statModal").addEventListener("click", function (e) { if (e.target === this) closeStats(); });
 
   /* ?key=0129 로 들어왔을 때만 자동으로 열고, 이후에는 오른쪽 아래 📊 버튼으로 엽니다 */
-  if (unlocked()) { markUnlocked(); if (/[?&]key=/.test(location.search)) openStats(); }
+  if (unlocked()) {
+    var cameFromKey = /[?&]key=/.test(location.search || "");
+    markUnlocked();
+    if (cameFromKey) openStats();
+  }
 
   /* ── 익명 집계 켜기/끄기 (다른 도구와 같은 설정을 같이 씁니다) ── */
   (function () {
