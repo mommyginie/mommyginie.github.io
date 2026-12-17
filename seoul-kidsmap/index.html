@@ -176,9 +176,9 @@
   .gu-label{background:none;border:0}
   .gu-label .gl{
     transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
-    font-size:10.5px;font-weight:800;color:#6B5F53;background:rgba(255,255,255,.9);
-    border-radius:999px;padding:1.5px 7px;letter-spacing:-.02em;pointer-events:none;
-    box-shadow:0 1px 3px rgba(120,95,70,.10);transition:opacity .2s ease;
+    font-size:10px;font-weight:800;color:#6B5F53;background:rgba(255,255,255,.86);
+    border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:1px 6px;letter-spacing:-.02em;pointer-events:none;
+    box-shadow:0 1px 3px rgba(120,95,70,.12);transition:opacity .2s ease;
   }
   .river-label{background:none;border:0}
   .river-label .rl{
@@ -455,7 +455,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261217b"></script>
+<script src="places.js?v=20261217c"></script>
 <script>
 (function () {
   "use strict";
@@ -580,6 +580,19 @@
   };
   var GU_TONE_DEFAULT = "#F7F1E6";
 
+  /* 구 이름표 위치 — 별 핀과 겹치지 않는 자리로 미리 골라 둔 좌표 */
+  var LABEL_POS = {
+    "종로구": [37.60057, 126.97477], "중구": [37.56431, 127.00499], "용산구": [37.53571, 126.9893],
+    "성동구": [37.5515, 127.04438], "광진구": [37.5368, 127.09274], "동대문구": [37.58424, 127.06541],
+    "중랑구": [37.5902, 127.10311], "성북구": [37.60604, 127.02801], "강북구": [37.64073, 127.01119],
+    "도봉구": [37.67639, 127.03846], "노원구": [37.64929, 127.07337], "은평구": [37.61012, 126.92396],
+    "서대문구": [37.5697, 126.94907], "마포구": [37.55546, 126.91201], "양천구": [37.52298, 126.85731],
+    "강서구": [37.5483, 126.82269], "구로구": [37.48177, 126.85596], "금천구": [37.46268, 126.91139],
+    "영등포구": [37.51241, 126.9181], "동작구": [37.49286, 126.94631], "관악구": [37.45341, 126.9501],
+    "서초구": [37.46392, 127.02729], "강남구": [37.48647, 127.07073], "송파구": [37.50626, 127.11437],
+    "강동구": [37.54344, 127.14106]
+  };
+
   /* 한강 이름표 — 물줄기 안쪽 좌표 */
   var RIVER_LABELS = [
     { lat: 37.5348, lng: 127.0205, rot: "-6deg" },
@@ -596,17 +609,17 @@
     }).addTo(map);
   });
 
-  fetch("seoul-water.json?v=20261217b", { cache: "force-cache" })
+  fetch("seoul-water.json?v=20261217c", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (water) {
       L.geoJSON(water, {
         pane: "waterHalo", interactive: false,
-        style: function () { return { color: "#D8EEF8", weight: 9, opacity: 0.55, fill: false }; }
+        style: function () { return { color: "#D8EEF8", weight: 10, opacity: 0.5, fill: false }; }
       }).addTo(map);
       L.geoJSON(water, {
         pane: "water", interactive: false,
         style: function () {
-          return { color: "#BCE0F1", weight: 1.2, opacity: 0.95, fillColor: "#D8EEF8", fillOpacity: 1 };
+          return { color: "#B4DDF1", weight: 1.2, opacity: 0.95, fillColor: "#D3EBF7", fillOpacity: 1 };
         },
         attribution: "한강 물길 © OpenStreetMap contributors"
       }).addTo(map);
@@ -688,7 +701,7 @@
     });
   }
 
-  fetch("seoul-gu.json?v=20261217b", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217c", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
       guLayer = L.geoJSON(geo, {
@@ -699,7 +712,8 @@
           guShapes[name] = layer;
           guBoundsObj[name] = L.latLngBounds([f.properties.bounds[0], f.properties.bounds[1]], [f.properties.bounds[2], f.properties.bounds[3]]);
           var n = GU_COUNT[name] || 0;
-          var label = L.marker([f.properties.label_lat, f.properties.label_lng], {
+          var lp = LABEL_POS[name] || [f.properties.label_lat, f.properties.label_lng];
+          var label = L.marker(lp, {
             icon: L.divIcon({
               className: "gu-label" + (n ? "" : " zero"),
               html: '<span class="gl">' + esc(name) + "<i>" + n + "</i></span>",
