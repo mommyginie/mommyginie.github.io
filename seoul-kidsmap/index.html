@@ -211,15 +211,30 @@
     background:#F8F4EE;border:1px solid var(--line);border-radius:11px;padding:9px 12px;
   }
   .act.naver{background:#E9F5EC;border-color:#D2E9D8;color:#2F7C4F}
+  .act.site{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 6px 14px rgba(232,111,136,.22)}
+  .act.site .host{font-weight:600;font-size:10.5px;opacity:.9;margin-left:2px}
+  .act.off{background:#F5EFE8;border-color:#EADFD2;color:#A79D93;box-shadow:none}
   .act:active{transform:scale(.98)}
   .sh-sec{margin-top:18px;padding-top:16px;border-top:1px solid #F1EAE0}
   .sh-sec h3{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
   .sh-sec h3 .em{color:var(--rose-deep)}
+  .pnote{margin-top:6px;font-size:11.5px;font-weight:600;color:#A79D93;line-height:1.55}
+  .progs{margin-top:10px;display:grid;gap:9px}
+  .prog{background:#FCFAF7;border:1px solid #F1E7DB;border-radius:14px;padding:12px 13px}
+  .prog .pt{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.45;letter-spacing:-.02em}
+  .prog dl{margin:9px 0 0;display:grid;gap:6px}
+  .pf{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:start}
+  .pf dt{font-size:11px;font-weight:800;color:#A79D93;padding-top:2px}
+  .pf dd{margin:0;font-size:12.5px;font-weight:600;color:#4A443E;line-height:1.64;word-break:keep-all}
+  .pf dd .li{display:block;padding-left:9px;text-indent:-9px}
+  .sitebox{margin-top:10px;display:grid;gap:6px}
+  .sitebox a{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#2F6EA8;word-break:break-all}
   .kv{margin-top:10px;display:grid;gap:9px}
   .kv .row{display:grid;grid-template-columns:66px 1fr;gap:9px;align-items:start}
   .kv .k{font-size:11.5px;font-weight:800;color:#A79D93;padding-top:2px}
   .kv .v{font-size:13px;font-weight:600;color:#4A443E;line-height:1.62;word-break:keep-all}
   .kv .v.tel a{color:var(--rose-deep);font-weight:800}
+  .kv .v a{color:#2F6EA8;font-weight:700;word-break:break-all}
   .desc{margin-top:9px;font-size:13px;font-weight:500;color:#544D46;line-height:1.78;word-break:keep-all}
   .nuri{margin-top:11px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .nuri .lab{font-size:10.5px;font-weight:800;color:#A79D93}
@@ -832,6 +847,27 @@
   /* ── 상세 ─────────────────────────────────────────────── */
   function naverURL(p) { return "https://map.naver.com/p/search/" + encodeURIComponent(p.name); }
 
+  function hostOf(u) {
+    try { return String(u).replace(/^https?:\/\/(www\.)?/, "").split("/")[0]; } catch (e) { return ""; }
+  }
+  function siteLinks(p) {
+    var urls = p.urls && p.urls.length ? p.urls : (p.url ? [p.url] : []);
+    if (!urls.length) return null;
+    return urls.map(function (u, i) {
+      return '<a href="' + esc(u) + '" target="_blank" rel="noopener">🌐 ' + esc(hostOf(u)) + (i > 0 ? " (추가)" : "") + "</a>";
+    }).join("<br>");
+  }
+
+  function fieldRows(fields) {
+    return fields.map(function (f) {
+      var lines = String(f[1] || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+      var body = lines.map(function (l) {
+        return '<span class="li">' + (l.charAt(0) === "•" ? esc(l) : esc(l)) + "</span>";
+      }).join("");
+      return '<div class="pf"><dt>' + esc(f[0]) + "</dt><dd>" + body + "</dd></div>";
+    }).join("");
+  }
+
   function nuriChips(s) {
     return String(s || "").split("|").map(function (x) { return x.replace(/\s+/g, " ").trim(); })
       .filter(Boolean).map(function (x) { return '<span class="nc">' + esc(x) + "</span>"; }).join("");
@@ -854,8 +890,10 @@
       '<p class="sh-tag">' + esc(p.tagline) + "</p>" +
       "</div>" +
       '<div class="sh-actions">' +
-        '<a class="act naver" href="' + naverURL(p) + '" target="_blank" rel="noopener" data-ev="naver">🗺️ 네이버 지도에서 보기</a>' +
-        (p.url ? '<a class="act" href="' + esc(p.url) + '" target="_blank" rel="noopener">🏠 공식 홈페이지</a>' : "") +
+        (p.urls && p.urls.length
+          ? '<a class="act site" href="' + esc(p.urls[0]) + '" target="_blank" rel="noopener">🌐 공식 홈페이지 <span class="host">' + esc(hostOf(p.urls[0])) + "</span></a>"
+          : '<span class="act off">🌐 홈페이지 미운영</span>') +
+        '<a class="act naver" href="' + naverURL(p) + '" target="_blank" rel="noopener" data-ev="naver">🗺️ 네이버 지도</a>' +
         (p.phone ? '<a class="act" href="tel:' + esc(p.phone.replace(/[^0-9+\-]/g, "")) + '">☎️ ' + esc(p.phone) + "</a>" : "") +
       "</div>" +
       '<div class="sh-sec"><h3>기본 정보</h3><div class="kv">' +
@@ -864,17 +902,32 @@
         '<div class="row"><span class="k">이용요금</span><span class="v">' + esc(p.fee) + "</span></div>" +
         '<div class="row"><span class="k">주소</span><span class="v">' + esc(p.address) + "</span></div>" +
         (p.phone ? '<div class="row"><span class="k">연락처</span><span class="v tel"><a href="tel:' + esc(p.phone.replace(/[^0-9+\-]/g, "")) + '">' + esc(p.phone) + "</a></span></div>" : "") +
+        '<div class="row"><span class="k">홈페이지</span><span class="v">' +
+          (p.urls && p.urls.length ? siteLinks(p)
+            : '<span style="color:#B0A69C">책자에 ‘미운영’으로 적힌 곳이에요</span>') +
+        "</span></div>" +
       "</div></div>" +
       '<div class="sh-sec"><h3>기관 소개</h3>' +
         '<p class="desc">' + esc(p.program_desc) + "</p>" +
         (p.nuri_course ? '<div class="nuri"><span class="lab">누리과정 연계</span>' + nuriChips(p.nuri_course) + "</div>" : "") +
       "</div>";
 
-    if (p.programs_raw) {
-      var titles = (p.program_titles || []).map(function (t) { return '<span class="pc">' + esc(t) + "</span>"; }).join("");
-      html += '<div class="sh-sec"><h3>' + esc(p.programs_heading || "프로그램 소개") + "</h3>" +
-        (titles ? '<div class="ptit">' + titles + "</div>" : "") +
-        '<details class="raw"><summary>프로그램 안내 원문 보기</summary><pre>' + esc(p.programs_raw) + "</pre></details></div>";
+    var progs = p.programs || [];
+    if (progs.length) {
+      html += '<div class="sh-sec"><h3>대표 프로그램</h3>' +
+        '<p class="pnote">책자에 실린 ‘' + esc(p.programs_heading || "프로그램 소개") + '’ 원문을 항목별로 정리했어요.</p>' +
+        '<div class="progs">' + progs.map(function (b) {
+          return '<article class="prog">' +
+            (b.t ? '<b class="pt">' + esc(b.t) + "</b>" : "") +
+            (b.f && b.f.length ? "<dl>" + fieldRows(b.f) + "</dl>" : "") +
+            "</article>";
+        }).join("") + "</div>" +
+        (p.programs_raw ? '<details class="raw"><summary>책자 원문 그대로 보기</summary><pre>' + esc(p.programs_raw) + "</pre></details>" : "") +
+        "</div>";
+    } else if ((p.program_titles || []).length) {
+      var tonly = p.program_titles.map(function (t) { return '<span class="pc">' + esc(t) + "</span>"; }).join("");
+      html += '<div class="sh-sec"><h3>대표 프로그램</h3><div class="ptit">' + tonly + "</div>" +
+        '<p class="pnote">프로그램 설명은 책자에 따로 실려 있지 않아요. 자세한 내용은 홈페이지나 전화로 확인해 주세요.</p></div>';
     }
 
     if (posts.length) {
