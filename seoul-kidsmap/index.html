@@ -443,7 +443,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js"></script>
+<script src="places.js?v=20261217"></script>
 <script>
 (function () {
   "use strict";
@@ -631,7 +631,7 @@
     });
   }
 
-  fetch("seoul-gu.json", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
       guLayer = L.geoJSON(geo, {
