@@ -163,7 +163,7 @@
   /* ── 지도 마커 ── */
   .pin{background:none;border:0}
   .pin svg{display:block;overflow:visible;transform-origin:50% 50%;transition:transform .18s ease;filter:drop-shadow(0 1.5px 2px rgba(43,41,39,.32))}
-  .z-far .pin svg{transform:scale(.6)}
+  .z-far .pin svg{transform:scale(.66)}
   .pin.on svg{transform:scale(1.18)}
   .z-far .pin.on svg{transform:scale(.9)}
   .pin.on{z-index:1000 !important}
@@ -522,7 +522,7 @@
   /* ── 지도 ─────────────────────────────────────────────── */
   var map = L.map("map", {
     zoomControl: false, scrollWheelZoom: true, minZoom: 10, maxZoom: 18,
-    zoomSnap: 0.5, attributionControl: true
+    zoomSnap: 0.25, attributionControl: true
   }).setView([37.5665, 126.978], 11);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
@@ -589,11 +589,11 @@
     var on = state.gu === name;
     return {
       color: on ? "#D2546F" : "#C9BCAE",
-      weight: on ? 2.4 : 1.1,
-      opacity: on ? 0.95 : 0.8,
+      weight: on ? 2.6 : 1.1,
+      opacity: on ? 1 : 0.7,
       fillColor: on ? "#E86F88" : "#FFFFFF",
-      fillOpacity: on ? 0.10 : 0.03,
-      dashArray: null
+      fillOpacity: on ? 0.14 : 0.02,
+      dashArray: on ? "7 4" : null
     };
   }
 
@@ -601,8 +601,8 @@
     Object.keys(guShapes).forEach(function (name) {
       guShapes[name].setStyle(shapeStyle(name));
       var lab = guLabels[name];
-      if (lab && lab.getElement()) {
-        var el = lab.getElement().firstChild;
+      if (lab) {
+        var el = lab.getElement();
         if (el) el.classList.toggle("on", state.gu === name);
       }
     });
@@ -640,6 +640,7 @@
         }
       }).addTo(map);
       map.fitBounds(CITY_BOUNDS, { padding: [10, 10] });
+      if (map.getZoom() < 10.75) map.setZoom(10.75);
       paintShapes();
     })
     .catch(function () {
