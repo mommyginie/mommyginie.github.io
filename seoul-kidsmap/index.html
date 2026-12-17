@@ -116,7 +116,12 @@
   /* ── 지도 + 리스트 ── */
   .layout{margin-top:14px;display:grid;gap:16px}
   .mapcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-  #map{height:52vh;min-height:320px;width:100%;background:#EFEAE2;z-index:0}
+  #map{height:52vh;min-height:320px;width:100%;background:#F3EADC;z-index:0}
+  /* 일러스트 지도: 타일 없이 크림 종이 바탕 */
+  #map.leaflet-container{background:#F3EADC;background-image:radial-gradient(120% 90% at 30% 12%,#FBF5EB 0%,#F5EDE0 52%,#EFE5D4 100%);font-family:inherit}
+  #map .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.72);color:#9A8F84;border-radius:6px 0 0 0;padding:1px 5px}
+  #map .leaflet-control-attribution a{color:#8B7F73}
+  #map .leaflet-control-zoom a{color:#6E655C;border-color:#EDE4D8}
   .mapbar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:7px;justify-content:space-between;pointer-events:none;z-index:500}
   .mapbar .pill{
     pointer-events:auto;font-size:11.5px;font-weight:700;color:#5E564E;background:rgba(255,255,255,.95);
@@ -171,10 +176,17 @@
   .gu-label{background:none;border:0}
   .gu-label .gl{
     transform:translate(-50%,-50%);white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
-    font-size:10.5px;font-weight:800;color:#5E564E;background:rgba(255,255,255,.78);
-    border-radius:999px;padding:1px 6px;letter-spacing:-.02em;pointer-events:none;
-    transition:opacity .2s ease;
+    font-size:10.5px;font-weight:800;color:#6B5F53;background:rgba(255,255,255,.9);
+    border-radius:999px;padding:1.5px 7px;letter-spacing:-.02em;pointer-events:none;
+    box-shadow:0 1px 3px rgba(120,95,70,.10);transition:opacity .2s ease;
   }
+  .river-label{background:none;border:0}
+  .river-label .rl{
+    transform:translate(-50%,-50%) rotate(var(--rot,-8deg));display:inline-block;white-space:nowrap;
+    font-size:11.5px;font-weight:800;letter-spacing:.24em;color:#8CC0D6;opacity:.9;
+    pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.6);
+  }
+  .z-far .river-label .rl{font-size:10.5px}
   .gu-label .gl i{font-style:normal;font-weight:800;color:#A79D93;font-size:9.5px}
   .gu-label .gl.on{background:var(--rose);color:#fff}
   .gu-label .gl.on i{color:rgba(255,255,255,.85)}
@@ -410,7 +422,7 @@
 
   <footer class="site">
     <b>자료 출처</b> · 서울특별시교육청 『서울 영유아 체험지도』(발간등록번호 서울교육 2026-148) 수록 101곳(7개 주제 100곳 + 직속기관 1곳).
-    자치구 경계는 통계청 SGIS 기준 공개 데이터, 지도 타일은 Esri World Street Map · © OpenStreetMap contributors.<br>
+    자치구 경계는 통계청 SGIS 기준 공개 데이터, 한강 물길은 © OpenStreetMap contributors.<br>
     운영일시·이용요금·예약 방식은 바뀔 수 있어요. 방문 전에 기관 홈페이지나 전화로 한 번 더 확인해 주세요.<br>
     방문 수와 연령대 선택 횟수만 익명으로 집계합니다(이름·검색어·위치 저장 없음).
     <div class="fl">
@@ -443,7 +455,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261217"></script>
+<script src="places.js?v=20261217b"></script>
 <script>
 (function () {
   "use strict";
@@ -543,18 +555,63 @@
     return out;
   }
 
-  /* ── 지도 ─────────────────────────────────────────────── */
+  /* ── 지도 (일러스트 · 타일 없음) ──────────────────── */
   var map = L.map("map", {
-    zoomControl: false, scrollWheelZoom: true, minZoom: 10, maxZoom: 18,
+    zoomControl: false, scrollWheelZoom: true, minZoom: 10, maxZoom: 16,
     zoomSnap: 0.25, attributionControl: true
   }).setView([37.5665, 126.978], 11);
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 19, minZoom: 9,
-    attribution: "지도 © Esri · © OpenStreetMap contributors"
-  }).addTo(map);
+
+  /* 한강은 서울 자치구 면보다 위에 깔고, 별 핀과 구 이름표는 그보다 더 위에 놓습니다 */
+  map.createPane("waterHalo"); map.getPane("waterHalo").style.zIndex = 445;
+  map.createPane("water");     map.getPane("water").style.zIndex = 450;
 
   var CITY_BOUNDS = L.latLngBounds([37.42, 126.74], [37.72, 127.20]);
+
+  /* 구별 파스텔 톤 — 서로 붙은 구가 같은 색이 되지 않도록 미리 짜둔 배색 */
+  var GU_TONE = {
+    "종로구": "#FBF2E3", "중구": "#F6E9DE", "용산구": "#F9EAD8", "성동구": "#FBE7EC",
+    "광진구": "#FBF2E3", "동대문구": "#F0EDDF", "중랑구": "#F6E9DE", "성북구": "#FBE7EC",
+    "강북구": "#F4EFDD", "도봉구": "#F0EDDF", "노원구": "#EFE9DF", "은평구": "#EFE9DF",
+    "서대문구": "#F9EAD8", "마포구": "#F0EDDF", "양천구": "#F4EFDD", "강서구": "#F1EAF1",
+    "구로구": "#FBF2E3", "금천구": "#F4EFDD", "영등포구": "#E9F0E0", "동작구": "#F4EFDD",
+    "관악구": "#F0EDDF", "서초구": "#FBE7EC", "강남구": "#EFE9DF", "송파구": "#F0EDDF",
+    "강동구": "#E9F0E0"
+  };
+  var GU_TONE_DEFAULT = "#F7F1E6";
+
+  /* 한강 이름표 — 물줄기 안쪽 좌표 */
+  var RIVER_LABELS = [
+    { lat: 37.5348, lng: 127.0205, rot: "-6deg" },
+    { lat: 37.5642, lng: 126.8705, rot: "-26deg" }
+  ];
+  RIVER_LABELS.forEach(function (r) {
+    L.marker([r.lat, r.lng], {
+      icon: L.divIcon({
+        className: "river-label",
+        html: '<span class="rl" style="--rot:' + r.rot + '">한강</span>',
+        iconSize: [1, 1], iconAnchor: [0, 0]
+      }),
+      interactive: false, keyboard: false
+    }).addTo(map);
+  });
+
+  fetch("seoul-water.json?v=20261217b", { cache: "force-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (water) {
+      L.geoJSON(water, {
+        pane: "waterHalo", interactive: false,
+        style: function () { return { color: "#D8EEF8", weight: 9, opacity: 0.55, fill: false }; }
+      }).addTo(map);
+      L.geoJSON(water, {
+        pane: "water", interactive: false,
+        style: function () {
+          return { color: "#BCE0F1", weight: 1.2, opacity: 0.95, fillColor: "#D8EEF8", fillOpacity: 1 };
+        },
+        attribution: "한강 물길 © OpenStreetMap contributors"
+      }).addTo(map);
+    })
+    .catch(function () {});
   var guLayer = null, guShapes = {}, guLabels = {}, guBoundsObj = {};
   var markers = {}, markerLayer = L.layerGroup().addTo(map);
   var STAR_D = (function () {
@@ -612,12 +669,12 @@
   function shapeStyle(name) {
     var on = state.gu === name;
     return {
-      color: on ? "#D2546F" : "#B6A695",
-      weight: on ? 2.6 : 1.3,
-      opacity: on ? 1 : 0.85,
-      fillColor: on ? "#E86F88" : "#FFFFFF",
-      fillOpacity: on ? 0.14 : 0.02,
-      dashArray: on ? "7 4" : null
+      color: on ? "#E86F88" : "#FFFDF8",
+      weight: on ? 2.4 : 1.8,
+      opacity: 1,
+      fillColor: on ? "#F7DCE3" : (GU_TONE[name] || GU_TONE_DEFAULT),
+      fillOpacity: 1,
+      dashArray: on ? "6 4" : null
     };
   }
 
@@ -631,10 +688,11 @@
     });
   }
 
-  fetch("seoul-gu.json?v=20261217", { cache: "force-cache" })
+  fetch("seoul-gu.json?v=20261217b", { cache: "force-cache" })
     .then(function (r) { return r.json(); })
     .then(function (geo) {
       guLayer = L.geoJSON(geo, {
+        attribution: "자치구 경계 © 통계청 SGIS",
         style: function (f) { return shapeStyle(f.properties.name); },
         onEachFeature: function (f, layer) {
           var name = f.properties.name;
@@ -655,7 +713,7 @@
             selectGu(state.gu === name ? "all" : name, true);
           });
           layer.on("mouseover", function () {
-            if (state.gu !== name) layer.setStyle({ color: "#E86F88", weight: 1.9, fillOpacity: 0.07 });
+            if (state.gu !== name) layer.setStyle({ color: "#E8B9C6", weight: 2.4 });
             layer.getElement() && (layer.getElement().style.cursor = "pointer");
           });
           layer.on("mouseout", function () { layer.setStyle(shapeStyle(name)); });
