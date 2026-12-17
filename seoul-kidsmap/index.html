@@ -713,17 +713,29 @@
   });
 
   var qTimer = null;
+  var qPrev = "";
+  function runSearch(v) {
+    state.q = v;
+    /* 검색은 서울 전체에서 찾도록 — 글자를 넣기 시작하면 구·주제·후기 필터를 풀어 둡니다 */
+    if (v && !qPrev) {
+      state.gu = "all";
+      state.cat = "all";
+      state.blog = false;
+      syncChips();
+    }
+    qPrev = v;
+    apply({ fit: !!v });
+  }
   $("#q").addEventListener("input", function () {
     var v = this.value;
     $("#qClear").hidden = !v;
     clearTimeout(qTimer);
-    qTimer = setTimeout(function () {
-      state.q = v;
-      apply({ fit: !!v });
-    }, 160);
+    qTimer = setTimeout(function () { runSearch(v); }, 160);
   });
   $("#qClear").addEventListener("click", function () {
-    $("#q").value = ""; state.q = ""; $("#qClear").hidden = true; apply({ fit: false }); $("#q").focus();
+    $("#q").value = ""; qPrev = ""; state.q = ""; $("#qClear").hidden = true;
+    apply({ fit: false });
+    $("#q").focus();
   });
 
   /* ── 리스트 ───────────────────────────────────────────── */
