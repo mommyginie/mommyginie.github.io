@@ -4,9 +4,25 @@
 .row{display:flex;gap:10px;align-items:flex-start;justify-content:center;padding:8px}
 iframe{border:0;background:#fff;width:390px;height:844px;border-radius:10px}
 .lab{text-align:center;padding:4px}
+#diag{position:fixed;left:8px;top:8px;background:#000c;padding:8px;border-radius:8px;font:11px/1.5 monospace;white-space:pre;z-index:9}
 </style></head>
 <body>
+<div id="diag">diag…</div>
 <div class="row">
   <div><div class="lab">iPhone 390px</div><iframe src="index.html"></iframe></div>
 </div>
+<script>
+(async function () {
+  var out = [];
+  try { out.push("optout=" + JSON.stringify(localStorage.getItem("mg_stat_optout"))); }
+  catch (e) { out.push("optout=ERR " + e); }
+  try { out.push("sent=" + (sessionStorage.getItem("mg_kidsmap_sent") || "none")); }
+  catch (e) { out.push("sent=ERR"); }
+  try {
+    var r = await fetch("https://abacus.jasoncameron.dev/hit/mommyginie.github.io/kidsmap_diag_" + Date.now(), { mode: "cors", cache: "no-store" });
+    out.push("abacus hit status=" + r.status + " body=" + (await r.text()).slice(0, 60));
+  } catch (e) { out.push("abacus hit FAILED: " + e); }
+  document.getElementById("diag").textContent = out.join("\n");
+})();
+</script>
 </body></html>
