@@ -175,10 +175,11 @@
     transition:opacity .2s ease;
   }
   .gu-label .gl i{font-style:normal;font-weight:800;color:#A79D93;font-size:9.5px}
-  .gu-label.on .gl{background:var(--rose);color:#fff}
-  .gu-label.on .gl i{color:rgba(255,255,255,.85)}
+  .gu-label .gl.on{background:var(--rose);color:#fff}
+  .gu-label .gl.on i{color:rgba(255,255,255,.85)}
   .gu-label.zero .gl{opacity:.45}
   .z-far .gu-label .gl{font-size:10px}
+  #map path.leaflet-interactive:focus,#map svg:focus{outline:none}
 
   /* ── 상세 바텀시트 ── */
   .backdrop{position:fixed;inset:0;background:rgba(43,41,39,.42);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -588,9 +589,9 @@
   function shapeStyle(name) {
     var on = state.gu === name;
     return {
-      color: on ? "#D2546F" : "#C9BCAE",
-      weight: on ? 2.6 : 1.1,
-      opacity: on ? 1 : 0.7,
+      color: on ? "#D2546F" : "#B6A695",
+      weight: on ? 2.6 : 1.3,
+      opacity: on ? 1 : 0.85,
       fillColor: on ? "#E86F88" : "#FFFFFF",
       fillOpacity: on ? 0.14 : 0.02,
       dashArray: on ? "7 4" : null
@@ -601,10 +602,9 @@
     Object.keys(guShapes).forEach(function (name) {
       guShapes[name].setStyle(shapeStyle(name));
       var lab = guLabels[name];
-      if (lab) {
-        var el = lab.getElement();
-        if (el) el.classList.toggle("on", state.gu === name);
-      }
+      var el = lab && lab.getElement();
+      var span = el && el.querySelector(".gl");
+      if (span) span.classList.toggle("on", state.gu === name);
     });
   }
 
@@ -632,11 +632,10 @@
             selectGu(state.gu === name ? "all" : name, true);
           });
           layer.on("mouseover", function () {
-            if (state.gu !== name) layer.setStyle({ color: "#E86F88", weight: 1.8, fillOpacity: 0.07 });
+            if (state.gu !== name) layer.setStyle({ color: "#E86F88", weight: 1.9, fillOpacity: 0.07 });
             layer.getElement() && (layer.getElement().style.cursor = "pointer");
           });
           layer.on("mouseout", function () { layer.setStyle(shapeStyle(name)); });
-          layer.bindTooltip(name + (n ? " · " + n + "곳" : " · 수록 없음"), { sticky: true, direction: "top", className: "gu-tip" });
         }
       }).addTo(map);
       map.fitBounds(CITY_BOUNDS, { padding: [10, 10] });
