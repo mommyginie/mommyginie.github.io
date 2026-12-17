@@ -252,6 +252,11 @@
   footer.site a{color:#8E857B;text-decoration:underline;text-underline-offset:2px}
   footer.site .fl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   footer.site .fl a{text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-weight:700;color:#6E655C}
+  .statopt{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;color:#6E655C}
+  .statopt .sw{width:26px;height:15px;border-radius:99px;background:#DCD2C6;position:relative;transition:background .16s ease}
+  .statopt .sw::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .16s ease}
+  .statopt[aria-pressed="true"] .sw{background:#8FBF9B}
+  .statopt[aria-pressed="true"] .sw::after{transform:translateX(11px)}
 
   /* ── 지니 전용 통계 ── */
   .statbtn{
@@ -396,6 +401,7 @@
       <a href="https://blog.naver.com/0129jk" target="_blank" rel="noopener">네이버 블로그</a>
       <a href="/">마미지니 도구함</a>
     </div>
+    <button type="button" class="statopt" id="statOpt" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span id="statOptLabel">익명 통계 집계 켜짐</span></button>
     <div style="margin-top:10px">김진아 · 마미지니 © 2026</div>
   </footer>
 </div>
@@ -1018,6 +1024,26 @@
   $("#statModal").addEventListener("click", function (e) { if (e.target === this) closeStats(); });
 
   if (unlocked()) { markUnlocked(); openStats(); }
+
+  /* ── 익명 집계 켜기/끄기 (다른 도구와 같은 설정을 같이 씁니다) ── */
+  (function () {
+    var btn = $("#statOpt"), lab = $("#statOptLabel");
+    function isOn() {
+      try { return localStorage.getItem("mg_stat_optout") !== "1"; } catch (e) { return true; }
+    }
+    function paint() {
+      var on = isOn();
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      lab.textContent = on ? "익명 통계 집계 켜짐" : "익명 통계 집계 꺼짐";
+    }
+    btn.addEventListener("click", function () {
+      var turnOff = isOn();
+      try { localStorage.setItem("mg_stat_optout", turnOff ? "1" : "0"); } catch (e) {}
+      paint();
+      lab.textContent = turnOff ? "익명 통계 집계 꺼짐 · 다시 누르면 켜져요" : "익명 통계 집계 켜짐";
+    });
+    paint();
+  })();
 
   /* ── 시작 ─────────────────────────────────────────────── */
   buildChips();
