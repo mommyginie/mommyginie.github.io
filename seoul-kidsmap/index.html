@@ -38,7 +38,8 @@
   h1,h2,h3,p,ul,dl,dd{margin:0}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 16px 60px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px 60px;display:flex;flex-direction:column}
+  .topbar{order:1} .hero{order:2} .filters{order:3} .layout{order:4} .age{order:8} footer.site{order:9}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   /* ── 헤더 ── */
@@ -47,7 +48,7 @@
   .brand .mark{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:15px}
   .brand small{display:block;font-size:10.5px;font-weight:600;color:var(--sub);line-height:1.2}
   .hero{padding:14px 2px 4px;max-width:660px}
-  .hero h1{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
+  .hero h1{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
   .hero h1 .st{color:var(--rose)}
   .hero .src{margin-top:8px;font-size:12.5px;color:var(--sub);font-weight:600;line-height:1.55}
   .hero .src b{color:var(--ink);font-weight:700}
@@ -293,6 +294,7 @@
   }
   @media(min-width:980px){
     .wrap{padding:0 26px 70px}
+    .age{order:3} .filters{order:4} .layout{order:5}
     .layout{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:22px}
     .mapcol{position:sticky;top:16px}
     #map{height:min(72vh,680px)}
