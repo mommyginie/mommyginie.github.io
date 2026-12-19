@@ -340,12 +340,47 @@
       </div>
     </section>
 
+    <section class="block">
+      <div class="block-head">
+        <h2>🧸 전국 장난감도서관 지도 이용자 현황</h2>
+        <span class="hint">익명 · 세션당 1회</span>
+      </div>
+      <section class="kpis" style="margin-bottom:10px">
+        <div class="kpi mint">
+          <div class="lab">🧸 지도 방문</div>
+          <div class="num" id="k-toy-visit">–<small>세션</small></div>
+          <div class="sub">누적 방문</div>
+        </div>
+        <div class="kpi butter">
+          <div class="lab">👶 연령대 선택</div>
+          <div class="num" id="k-toy-age">–<small>회</small></div>
+          <div class="sub">칩 선택 합계</div>
+        </div>
+        <div class="kpi sky">
+          <div class="lab">📞 전화 버튼</div>
+          <div class="num" id="k-toy-call">–<small>회</small></div>
+          <div class="sub">tel: 클릭</div>
+        </div>
+        <div class="kpi">
+          <div class="lab">🧭 길찾기</div>
+          <div class="num" id="k-toy-navi">–<small>회</small></div>
+          <div class="sub">상세 열람 <span id="k-toy-detail">–</span> · 지도 링크</div>
+        </div>
+      </section>
+      <div class="card pad">
+        <div class="group-title"><span class="dot"></span>자녀 연령대 분포</div>
+        <div id="bars-toy-age"></div>
+        <p class="note-sm">장난감도서관 지도의 ‘우리 아이 연령대는?’ 칩을 누른 획수예요. 같은 칩을 다시 눌러도 늘지 않아요.</p>
+      </div>
+    </section>
+
     <footer>
       <b>집계 방식</b> · 익명 카운터(abacus.jasoncameron.dev)에 이벤트 횟수만 저장합니다.
       이름·생년월일·검색어·위치 같은 개인정보는 전혀 보내지 않고, 방문자는 구분하지 않습니다.
       성장도표는 ‘예시로 채워보기’를 뺀 실제 계산만, 성별·연령대·키·몸무게 ‘구간’의 횟수만 셉니다.
       0~7세 교육 가이드는 방문 수와 ‘우리 아이 연령대’ 칩 선택 획수만 셉니다.
       서울 영유아 체험지도는 방문 수·연령대 칩 선택·기관 상세 열람·후기 버튼 클릭 횟수만 셉니다.
+      전국 장난감도서관 지도는 방문 수·연령대 칩 선택·시설 상세 열람·전화/길찾기 버튼 클릭 횟수만 셉니다.
       숫자는 중복·봇·광고 차단의 영향을 받을 수 있어 참고용이에요.
       <br><span id="cacheNote"></span>
     </footer>
@@ -451,9 +486,21 @@
   var KIDS_KEYS = ["kidsmap_visit", "kidsmap_detail", "kidsmap_blog", "kidsmap_naver"]
     .concat(KIDS_AGE.map(function (x) { return x.k; }));
 
+  /* ── /toylib/ 익명 집계 ──
+     전국 장난감도서관 지도의 방문 수·연령대 칩·상세 열람·전화/길찾기 클릭 횟수. */
+  var TOY_AGE = [
+    { k: "toylib_age_0_2", t: "0~2세" },
+    { k: "toylib_age_3_4", t: "3~4세" },
+    { k: "toylib_age_5_7", t: "5~7세" },
+    { k: "toylib_age_elem", t: "초등" }
+  ];
+  var TOY_KEYS = ["toylib_visit", "toylib_detail", "toylib_call", "toylib_navi"]
+    .concat(TOY_AGE.map(function (x) { return x.k; }));
+
   var ALL_KEYS = G_KEYS
     .concat(EDU_KEYS)
     .concat(KIDS_KEYS)
+    .concat(TOY_KEYS)
     .concat(["checkup_visit", "checkup_pdf_export", "moonlight_visit"])
     .concat(HEALTH.map(function (x) { return x.k; }))
     .concat(ORAL.map(function (x) { return x.k; }))
@@ -717,6 +764,20 @@
     $("#bars-kids-age").innerHTML = distHtml(items, KIDS_AGE, "coral", total, "");
   }
 
+  function renderToy(items) {
+    var total = 0, any = false;
+    TOY_AGE.forEach(function (it) {
+      if (items[it.k] != null) { total += items[it.k]; any = true; }
+    });
+    total = any ? total : null;
+    kpi("#k-toy-visit", items.toylib_visit, "세션");
+    kpi("#k-toy-age", total, "회");
+    kpi("#k-toy-call", items.toylib_call, "회");
+    kpi("#k-toy-navi", items.toylib_navi, "회");
+    $("#k-toy-detail").textContent = items.toylib_detail == null ? "–" : Number(items.toylib_detail).toLocaleString("ko-KR");
+    $("#bars-toy-age").innerHTML = distHtml(items, TOY_AGE, "coral", total, "");
+  }
+
   function kpi(sel, v, unit) {
     $(sel).innerHTML = (v == null ? "–" : Number(v).toLocaleString("ko-KR")) + "<small>" + unit + "</small>";
   }
@@ -732,6 +793,7 @@
     renderGrowth(items);
     renderEdu(items);
     renderKids(items);
+    renderToy(items);
   }
 
   function stamp(ts) {
