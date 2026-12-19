@@ -134,6 +134,7 @@
   #map .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.72);color:#9A8F84;border-radius:6px 0 0 0;padding:1px 5px}
   #map .leaflet-control-attribution a{color:#8B7F73}
   #map .leaflet-control-zoom a{color:#6E655C;border-color:#EBE1D4}
+  #map .leaflet-tile-pane{filter:saturate(.72) contrast(.94) brightness(1.04) sepia(.10)}
   .mapbar{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:7px;justify-content:space-between;pointer-events:none;z-index:500}
   .mapbar .pill{pointer-events:auto;font-size:11.5px;font-weight:700;color:#5E564E;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:6px 11px;box-shadow:0 2px 8px rgba(60,48,38,.10);display:inline-flex;align-items:center;gap:5px;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .mapbar .pill.btn{color:var(--rose-deep);border-color:#F3CBD5;background:#fff}
@@ -382,7 +383,7 @@
       일부 서울 장난감도서관의 주소·좌표는 카카오 지도 검색 결과를 이용했어요.
     </div>
     운영시간·연회비·대여 규정은 지자체·시설마다 다르고 바뀔 수 있어요. <b>방문 전에 시설 홈페이지나 전화로 한 번 더 확인해 주세요.</b>
-    지도 위치는 도로명주소·지도 검색 기반이라 실제 출입구와 조금 다를 수 있어요. 지도 타일 © OpenStreetMap contributors · © CARTO.<br>
+    지도 위치는 도로명주소·지도 검색 기반이라 실제 출입구와 조금 다를 수 있어요. 지도 타일 © OpenStreetMap contributors.<br>
     방문 수와 연령대 선택 횟수만 익명으로 집계합니다(이름·검색어·위치 저장 없음).
     <div class="fl">
       <a href="https://www.instagram.com/mommy_ginie/" target="_blank" rel="noopener">인스타그램</a>
@@ -575,10 +576,10 @@
   /* ── 지도 ─────────────────────────────────────────────── */
   var map = L.map("map", { zoomControl: false, scrollWheelZoom: true, minZoom: 6, maxZoom: 18, zoomSnap: 0.5 }).setView([36.3, 127.8], 7);
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  var TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   var tiles = L.tileLayer(TILE_URL, {
-    subdomains: "abcd", maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    maxZoom: 19, crossOrigin: true,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
   }).addTo(map);
   var KOREA_BOUNDS = L.latLngBounds([33.1, 124.4], [38.7, 132.0]);
   var markerLayer = L.layerGroup().addTo(map);
