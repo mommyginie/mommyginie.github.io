@@ -415,7 +415,7 @@
 </div>
 
 <script src="vendor/leaflet.js"></script>
-<script src="places.js?v=20261219a"></script>
+<script src="places.js?v=20261219b"></script>
 <script>
 (function () {
   "use strict";
@@ -632,8 +632,10 @@
   /* ── 카드 렌더 ────────────────────────────────────────── */
   function telHref(p) {
     if (!p.p) return "";
-    var first = p.p.split(/[~,]/)[0].replace(/[^0-9]/g, "");
-    return first.length >= 8 ? "tel:" + first : "";
+    var first = p.p.split(/[~,]/)[0].trim();
+    var m = first.match(/^(0\d{1,2}-\d{3,4}-\d{4})/);
+    var digits = m ? m[1].replace(/[^0-9]/g, "") : first.replace(/[^0-9]/g, "");
+    return digits.length >= 8 ? "tel:" + digits : "";
   }
   function kakaoLink(p) {
     if (p.la != null && p.lo != null) {
